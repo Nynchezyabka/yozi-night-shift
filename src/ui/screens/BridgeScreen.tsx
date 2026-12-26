@@ -1,5 +1,6 @@
 import { GAME_CONFIG, SYSTEMS, isSystemAvailable } from '../../game/content/config';
 import { ROLES } from '../../game/content/yozi';
+import { sectorViews } from '../../game/exploration';
 import type { PlayerState, ScreenId } from '../../game/types';
 import { ROZITTA_LINES } from '../../content/quotes';
 import { UI_COPY } from '../../content/copy';
@@ -17,6 +18,9 @@ interface BridgeScreenProps {
 export function BridgeScreen({ state, onNavigate }: BridgeScreenProps) {
   const starter = state.crew[0];
   const shiftNumber = state.progress.shiftsCompleted + 1;
+  const sector = sectorViews(state)[0];
+  const artifactsFound = sectorViews(state).reduce((sum, view) => sum + view.foundCount, 0);
+  const artifactsTotal = sectorViews(state).reduce((sum, view) => sum + view.totalCount, 0);
 
   return (
     <div className="stack">
@@ -92,8 +96,13 @@ export function BridgeScreen({ state, onNavigate }: BridgeScreenProps) {
         <p className="yozi-card__meta" style={{ margin: '6px 0 0' }}>
           {UI_COPY.bridge.shifts}: {state.progress.shiftsCompleted}
         </p>
+        {sector ? (
+          <p className="yozi-card__meta" style={{ margin: '6px 0 0' }}>
+            {UI_COPY.bridge.sectorLine(sector.def.name, sector.locations.filter((l) => l.status === 'complete').length, sector.locations.length)}
+          </p>
+        ) : null}
         <p className="yozi-card__meta" style={{ margin: '6px 0 0' }}>
-          {UI_COPY.bridge.sectors}
+          {UI_COPY.bridge.artifacts}: {artifactsFound} из {artifactsTotal}
         </p>
       </Panel>
     </div>

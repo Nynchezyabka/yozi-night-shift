@@ -24,7 +24,7 @@ with sync_playwright() as p:
 
     # Holodeck and Excursion availability on the bridge.
     r["bridge_holodeck_enabled"] = page.get_by_role("button", name=re.compile("Голопалуба")).is_enabled()
-    r["bridge_excursion_disabled"] = page.get_by_role("button", name=re.compile("Экскурсия")).is_disabled()
+    r["bridge_excursion_enabled"] = page.get_by_role("button", name=re.compile("Экскурсия")).is_enabled()  # stage 3 opened it
 
     # --- Replicator ---
     page.get_by_role("button", name=re.compile("Репликатор")).click()

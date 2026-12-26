@@ -19,14 +19,16 @@ export type CareAction =
 
 export type CareActionType = CareAction['type'];
 
-export type NoticeCode = 'unknownRecipe';
+export type NoticeCode = 'unknownRecipe' | 'unknownLocation' | 'unknownArtifact' | 'artifactNotHere';
 
 /** Visual events for the UI. Text is resolved by the UI from codes and keys. */
 export type Visual =
   | { kind: 'reaction'; text: string }
   | { kind: 'notice'; code: NoticeCode }
   | { kind: 'reward'; resource: 'research'; amount: number }
-  | { kind: 'shiftEnded'; shiftNumber: number; starCardId: string };
+  | { kind: 'shiftEnded'; shiftNumber: number; starCardId: string }
+  | { kind: 'artifact'; artifactId: string }
+  | { kind: 'sectorComplete'; sectorId: string };
 
 export interface CareContent {
   recipes: readonly RecipeDef[];
@@ -50,11 +52,11 @@ export function hasCompletedThisShift(state: PlayerState, actionType: CareAction
   return wasRecorded(state, idempotencyKey(state.currentShiftId, actionType));
 }
 
-function wasRecorded(state: PlayerState, key: string): boolean {
+export function wasRecorded(state: PlayerState, key: string): boolean {
   return state.completedActions.some((record) => record.idempotencyKey === key);
 }
 
-function unchanged(state: PlayerState, visuals: Visual[], events: GameEventType[] = []): CareResult {
+export function unchanged(state: PlayerState, visuals: Visual[], events: GameEventType[] = []): CareResult {
   return { state, visuals, events };
 }
 
@@ -75,15 +77,15 @@ function makeRecord(
   };
 }
 
-function reactionVisual(key: ReactionKey, state: PlayerState): Visual {
+export function reactionVisual(key: ReactionKey, state: PlayerState): Visual {
   return { kind: 'reaction', text: reactionFor(key, state.crew[0]?.personalityKey) };
 }
 
-function researchReward(amount: number): Visual {
+export function researchReward(amount: number): Visual {
   return { kind: 'reward', resource: 'research', amount };
 }
 
-function withResearch(state: PlayerState, amount: number): PlayerState['progress'] {
+export function withResearch(state: PlayerState, amount: number): PlayerState['progress'] {
   return { ...state.progress, researchPoints: state.progress.researchPoints + amount };
 }
 

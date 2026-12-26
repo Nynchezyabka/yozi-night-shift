@@ -5,7 +5,15 @@ export const SCHEMA_VERSION = 2;
 
 export type SystemId = 'replicator' | 'recirculation' | 'watch' | 'excursion' | 'holodeck';
 
-export type ScreenId = 'bridge' | 'crew' | 'replicator' | 'recirculation' | 'watch' | 'holodeck';
+export type ScreenId =
+  | 'bridge'
+  | 'crew'
+  | 'replicator'
+  | 'recirculation'
+  | 'watch'
+  | 'holodeck'
+  | 'map'
+  | 'journal';
 
 /** Soft specialisations from GDD "Роли йози". Never derived from player habits. */
 export type YoziRoleKey = 'science' | 'engineering' | 'pilot';

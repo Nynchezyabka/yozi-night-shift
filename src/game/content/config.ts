@@ -17,7 +17,7 @@ export interface SystemDef {
 export const GAME_CONFIG = {
   shipName: 'Корабль-Дерево',
   shipSubtitle: 'Ночная смена',
-  currentStage: 2,
+  currentStage: 3,
   maxDisplayNameLength: 24,
   lockedLabel: 'Откроется позже',
 } as const;
@@ -30,6 +30,8 @@ export const REWARDS = {
   replicatorFirstUse: { researchPoints: 1 },
   recirculationRefill: { researchPoints: 1 },
   shiftEnd: { researchPoints: 2 },
+  artifactFound: { researchPoints: 1 },
+  sectorComplete: { researchPoints: 2 },
 } as const;
 
 export type RewardTable = { readonly [K in keyof typeof REWARDS]: { readonly researchPoints: number } };
@@ -71,7 +73,7 @@ export const SYSTEMS: readonly SystemDef[] = [
     hint: 'Карта и сектора',
     availableInStage: 3,
     lockedReason: 'Экспедиции появятся на этапе исследования.',
-    screen: null,
+    screen: 'map',
   },
   {
     id: 'holodeck',

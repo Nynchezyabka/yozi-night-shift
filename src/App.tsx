@@ -9,6 +9,8 @@ import { UI_COPY } from './content/copy';
 import { BridgeScreen } from './ui/screens/BridgeScreen';
 import { CrewScreen } from './ui/screens/CrewScreen';
 import { HolodeckScreen } from './ui/screens/HolodeckScreen';
+import { JournalScreen } from './ui/screens/JournalScreen';
+import { MapScreen } from './ui/screens/MapScreen';
 import { IntroScreen } from './ui/screens/IntroScreen';
 import { RecirculationScreen } from './ui/screens/RecirculationScreen';
 import { ReplicatorScreen } from './ui/screens/ReplicatorScreen';
@@ -120,7 +122,7 @@ function Game({ store, notice }: { store: GameStore; notice: string | null }) {
   const [screen, setScreen] = useState<ScreenId>('bridge');
   const [dismissed, setDismissed] = useState(false);
   const onboarding = state.progress.onboardingStep !== 'done';
-  const isSystemScreen = screen !== 'bridge' && screen !== 'crew';
+  const isSystemScreen = screen !== 'bridge' && screen !== 'crew' && screen !== 'journal';
 
   const visibleNotice =
     saveStatus.kind === 'error' ? ROZITTA_LINES.saveError : !dismissed && notice ? notice : null;
@@ -156,6 +158,8 @@ function Game({ store, notice }: { store: GameStore; notice: string | null }) {
           {screen === 'recirculation' ? <RecirculationScreen state={state} perform={store.perform} /> : null}
           {screen === 'watch' ? <WatchScreen state={state} perform={store.perform} /> : null}
           {screen === 'holodeck' ? <HolodeckScreen /> : null}
+          {screen === 'map' ? <MapScreen state={state} perform={store.perform} /> : null}
+          {screen === 'journal' ? <JournalScreen state={state} /> : null}
 
           {isSystemScreen ? null : (
             <nav className="nav" aria-label="Основная навигация">
@@ -171,7 +175,7 @@ function Game({ store, notice }: { store: GameStore; notice: string | null }) {
                   </Button>
                 </li>
                 <li className="nav__item">
-                  <Button variant="ghost" disabled title={GAME_CONFIG.lockedLabel} aria-label={`Журнал — ${GAME_CONFIG.lockedLabel.toLowerCase()}`}>
+                  <Button variant="ghost" onClick={() => setScreen('journal')} aria-current={screen === 'journal' ? 'page' : undefined}>
                     Журнал
                   </Button>
                 </li>

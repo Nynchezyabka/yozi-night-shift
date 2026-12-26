@@ -30,7 +30,7 @@ with sync_playwright() as p:
     results["bridge_has_nav"] = page.get_by_role("navigation", name="Основная навигация").is_visible()
     locked = page.locator("button.system:disabled").count()
     results["locked_system_buttons"] = locked
-    results["journal_nav_disabled"] = page.get_by_role("button", name="Журнал").is_disabled()
+    results["journal_nav_enabled"] = page.get_by_role("button", name="Журнал").is_enabled()  # stage 3 opened it
     page.screenshot(path=f"{OUT}/03_bridge.png", full_page=True)
     overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
     results["horizontal_overflow_on_390"] = overflow

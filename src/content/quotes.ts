@@ -24,6 +24,11 @@ export const ROZITTA_LINES = {
   holodeckIntro: 'Перерыв — не обязанность. Можно подышать минуту-другую, Дерево не против.',
   holodeckRunning: 'Тихо. Дерево шумит где-то далеко.',
   holodeckDone: 'Перерыв окончен. Если захочешь, можно ещё.',
+  mapIntro: 'Карта сектора перед тобой. Выбери точку, я присмотрю за архивом.',
+  unknownLocation: 'Такой точки на карте нет.',
+  unknownArtifact: 'Такой находки в архиве нет.',
+  artifactNotHere: 'Эта находка в другой точке. Выбери её на карте.',
+  journalIntro: 'Вот архив. Всё, что нашли, остаётся здесь.',
 } as const;
 
 export function fillTemplate(template: string, values: Record<string, string>): string {

@@ -450,3 +450,29 @@ body {
     box-shadow: 0 0 18px 4px rgba(127, 232, 208, 0.45);
   }
 }
+
+/* ---- Stage 3: exploration and journal ---- */
+.star-map {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+}
+
+.recipe:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.artifact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--panel-border);
+}

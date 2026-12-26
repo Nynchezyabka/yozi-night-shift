@@ -1,6 +1,7 @@
 // Tiny framework-agnostic store. UI subscribes via useSyncExternalStore.
 // Every real change is saved immediately (autosave after each meaningful action).
-import { applyCareAction, type CareAction, type Visual } from './actions';
+import type { Visual } from './actions';
+import { applyPlayAction, type PlayAction } from './play';
 import { reduce, type GameAction } from './state';
 import { saveState, type KeyValueStorage } from './persistence';
 import type { PlayerState } from './types';
@@ -12,8 +13,8 @@ export interface GameStore {
   getSaveStatus(): SaveStatus;
   /** Onboarding and session actions. */
   dispatch(action: GameAction): void;
-  /** Care actions. Returns visual events for the UI; no change means no save and no notification. */
-  perform(action: CareAction): Visual[];
+  /** Care and exploration actions. Returns visual events; no change means no save and no notification. */
+  perform(action: PlayAction): Visual[];
   subscribe(listener: () => void): () => void;
 }
 
@@ -39,7 +40,7 @@ export function createGameStore(initial: PlayerState, storage: KeyValueStorage):
       commit(reduce(state, action));
     },
     perform(action) {
-      const result = applyCareAction(state, action);
+      const result = applyPlayAction(state, action);
       commit(result.state);
       return result.visuals;
     },
