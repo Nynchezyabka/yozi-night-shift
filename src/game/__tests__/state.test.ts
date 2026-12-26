@@ -75,11 +75,17 @@ describe('reduce', () => {
 });
 
 describe('content config', () => {
-  it('keeps stage-gated systems locked until their stage', () => {
+  it('opens stage-2 systems now and keeps later systems locked', () => {
     const replicator = SYSTEMS.find((s) => s.id === 'replicator');
     const holodeck = SYSTEMS.find((s) => s.id === 'holodeck');
-    expect(replicator && isSystemAvailable(replicator)).toBe(false);
-    expect(holodeck && isSystemAvailable(holodeck)).toBe(false);
+    const excursion = SYSTEMS.find((s) => s.id === 'excursion');
+    expect(replicator && isSystemAvailable(replicator)).toBe(true);
+    expect(holodeck && isSystemAvailable(holodeck)).toBe(true);
+    expect(excursion && isSystemAvailable(excursion)).toBe(false);
+  });
+
+  it('starts with zero research progress', () => {
+    expect(fresh().progress.researchPoints).toBe(0);
   });
 
   it('formats shift ids with stable zero padding', () => {

@@ -60,3 +60,27 @@ describe('createGameStore', () => {
     expect(store.getSaveStatus()).toEqual({ kind: 'error', message: 'quota exceeded' });
   });
 });
+
+describe('createGameStore.perform', () => {
+  it('returns visuals, saves a real change and stays silent on a repeat', () => {
+    const storage = memory();
+    const store = createGameStore(createNewPlayerState({ now: NOW, playerId: 'p' }), storage);
+    store.dispatch({ type: 'onboarding/setName', name: null, now: NOW });
+    store.dispatch({ type: 'onboarding/finish', now: NOW });
+
+    let notifications = 0;
+    store.subscribe(() => {
+      notifications += 1;
+    });
+
+    const first = store.perform({ type: 'recirculation/refill', now: NOW });
+    expect(first.some((visual) => visual.kind === 'reward')).toBe(true);
+    expect(notifications).toBe(1);
+    expect(storage.data.get(STORAGE_KEY)).toContain('"researchPoints":1');
+
+    const repeat = store.perform({ type: 'recirculation/refill', now: NOW });
+    expect(repeat.every((visual) => visual.kind === 'reaction')).toBe(true);
+    expect(notifications).toBe(1);
+    expect(store.getState().progress.researchPoints).toBe(1);
+  });
+});

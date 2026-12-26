@@ -93,3 +93,22 @@ describe('corrupt or incompatible saves', () => {
     if (result.status === 'recovered') expect(result.backupKey).toBeNull();
   });
 });
+
+describe('schema migration v1 → v2', () => {
+  it('upgrades an old save and keeps all existing data', () => {
+    const current = createNewPlayerState({ now: NOW, playerId: 'p-old' });
+    const legacy = {
+      ...current,
+      schemaVersion: 1,
+      displayName: 'Лиса',
+      progress: { onboardingStep: 'done', shiftsCompleted: 3 },
+    };
+
+    const state = parseState(JSON.stringify(legacy));
+    expect(state.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(state.progress.researchPoints).toBe(0);
+    expect(state.progress.shiftsCompleted).toBe(3);
+    expect(state.displayName).toBe('Лиса');
+    expect(state.crew).toEqual(current.crew);
+  });
+});

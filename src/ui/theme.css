@@ -311,3 +311,142 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- Stage 2: care systems ---- */
+.back-row {
+  margin-bottom: -8px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tab {
+  flex: 1;
+  min-height: var(--touch);
+  border-radius: 999px;
+  border: 1px solid var(--panel-border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab[aria-pressed='true'] {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #140c24;
+  font-weight: 600;
+}
+
+.recipes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.recipe {
+  width: 100%;
+  min-height: var(--touch);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--panel-border);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.recipe[aria-pressed='true'] {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.recipe__name {
+  font-weight: 600;
+}
+
+.recipe__desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.tank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.tank__svg {
+  width: 120px;
+  height: 80px;
+}
+
+.reward-chip {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(245, 196, 81, 0.15);
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+.option-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn[aria-pressed='true'] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.timer {
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  margin: 8px 0;
+  color: var(--mint);
+}
+
+.star-card {
+  margin-top: 10px;
+  padding: 14px;
+  text-align: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--gold);
+  background: linear-gradient(160deg, #2a1d4a, #140c24);
+}
+
+.star-card__title {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.panel.is-busy {
+  animation: synth-glow 0.7s ease-in-out infinite;
+}
+
+@keyframes synth-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(127, 232, 208, 0);
+  }
+  50% {
+    box-shadow: 0 0 18px 4px rgba(127, 232, 208, 0.45);
+  }
+}

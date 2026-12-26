@@ -1,11 +1,11 @@
 // Core domain types. Pure data: no React, no DOM, no storage access.
 // Shape follows 07_Техническая_спецификация.md (PlayerState / Yozi / JournalEntry / ActionRecord).
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export type SystemId = 'replicator' | 'recirculation' | 'watch' | 'excursion' | 'holodeck';
 
-export type ScreenId = 'bridge' | 'crew';
+export type ScreenId = 'bridge' | 'crew' | 'replicator' | 'recirculation' | 'watch' | 'holodeck';
 
 /** Soft specialisations from GDD "Роли йози". Never derived from player habits. */
 export type YoziRoleKey = 'science' | 'engineering' | 'pilot';
@@ -51,6 +51,8 @@ export interface PlayerSettings {
 export interface PlayerProgress {
   onboardingStep: OnboardingStep;
   shiftsCompleted: number;
+  /** Single non-spending research indicator (03 «Экономика»). Only ever grows. */
+  researchPoints: number;
 }
 
 export interface PlayerState {

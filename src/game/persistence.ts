@@ -19,8 +19,14 @@ export type SaveResult = { ok: true } | { ok: false; error: string };
 
 type Migration = (raw: Record<string, unknown>) => Record<string, unknown>;
 
-/** Migrations keyed by the version they upgrade FROM. Empty until a schema change exists. */
-const MIGRATIONS: Record<number, Migration> = {};
+/** Migrations keyed by the version they upgrade FROM. Each must return the next schemaVersion. */
+const MIGRATIONS: Record<number, Migration> = {
+  // v1 → v2: research progress appears; existing saves start at zero, nothing else changes.
+  1: (raw) => {
+    const progress = isRecord(raw.progress) ? raw.progress : {};
+    return { ...raw, schemaVersion: 2, progress: { ...progress, researchPoints: 0 } };
+  },
+};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

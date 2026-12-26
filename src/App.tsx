@@ -5,9 +5,14 @@ import { loadState, type KeyValueStorage } from './game/persistence';
 import { createGameStore, type GameStore } from './game/store';
 import type { ScreenId } from './game/types';
 import { ROZITTA_LINES } from './content/quotes';
+import { UI_COPY } from './content/copy';
 import { BridgeScreen } from './ui/screens/BridgeScreen';
 import { CrewScreen } from './ui/screens/CrewScreen';
+import { HolodeckScreen } from './ui/screens/HolodeckScreen';
 import { IntroScreen } from './ui/screens/IntroScreen';
+import { RecirculationScreen } from './ui/screens/RecirculationScreen';
+import { ReplicatorScreen } from './ui/screens/ReplicatorScreen';
+import { WatchScreen } from './ui/screens/WatchScreen';
 import { Button } from './ui/components/Button';
 
 const nowIso = () => new Date().toISOString();
@@ -115,6 +120,7 @@ function Game({ store, notice }: { store: GameStore; notice: string | null }) {
   const [screen, setScreen] = useState<ScreenId>('bridge');
   const [dismissed, setDismissed] = useState(false);
   const onboarding = state.progress.onboardingStep !== 'done';
+  const isSystemScreen = screen !== 'bridge' && screen !== 'crew';
 
   const visibleNotice =
     saveStatus.kind === 'error' ? ROZITTA_LINES.saveError : !dismissed && notice ? notice : null;
@@ -136,27 +142,42 @@ function Game({ store, notice }: { store: GameStore; notice: string | null }) {
         <IntroScreen state={state} dispatch={store.dispatch} />
       ) : (
         <>
+          {isSystemScreen ? (
+            <div className="back-row">
+              <Button variant="ghost" onClick={() => setScreen('bridge')}>
+                {UI_COPY.backToBridge}
+              </Button>
+            </div>
+          ) : null}
+
           {screen === 'bridge' ? <BridgeScreen state={state} onNavigate={setScreen} /> : null}
           {screen === 'crew' ? <CrewScreen state={state} /> : null}
-          <nav className="nav" aria-label="Основная навигация">
-            <ul className="nav__list" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-              <li className="nav__item">
-                <Button variant="ghost" onClick={() => setScreen('bridge')} aria-current={screen === 'bridge' ? 'page' : undefined}>
-                  Мостик
-                </Button>
-              </li>
-              <li className="nav__item">
-                <Button variant="ghost" onClick={() => setScreen('crew')} aria-current={screen === 'crew' ? 'page' : undefined}>
-                  Экипаж
-                </Button>
-              </li>
-              <li className="nav__item">
-                <Button variant="ghost" disabled title={GAME_CONFIG.lockedLabel} aria-label={`Журнал — ${GAME_CONFIG.lockedLabel.toLowerCase()}`}>
-                  Журнал
-                </Button>
-              </li>
-            </ul>
-          </nav>
+          {screen === 'replicator' ? <ReplicatorScreen state={state} perform={store.perform} /> : null}
+          {screen === 'recirculation' ? <RecirculationScreen state={state} perform={store.perform} /> : null}
+          {screen === 'watch' ? <WatchScreen state={state} perform={store.perform} /> : null}
+          {screen === 'holodeck' ? <HolodeckScreen /> : null}
+
+          {isSystemScreen ? null : (
+            <nav className="nav" aria-label="Основная навигация">
+              <ul className="nav__list" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                <li className="nav__item">
+                  <Button variant="ghost" onClick={() => setScreen('bridge')} aria-current={screen === 'bridge' ? 'page' : undefined}>
+                    Мостик
+                  </Button>
+                </li>
+                <li className="nav__item">
+                  <Button variant="ghost" onClick={() => setScreen('crew')} aria-current={screen === 'crew' ? 'page' : undefined}>
+                    Экипаж
+                  </Button>
+                </li>
+                <li className="nav__item">
+                  <Button variant="ghost" disabled title={GAME_CONFIG.lockedLabel} aria-label={`Журнал — ${GAME_CONFIG.lockedLabel.toLowerCase()}`}>
+                    Журнал
+                  </Button>
+                </li>
+              </ul>
+            </nav>
+          )}
         </>
       )}
     </>

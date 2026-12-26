@@ -1,46 +1,69 @@
 // Externalised balance and presentation config. Components read from here;
-// they never hard-code labels, unlock thresholds or copy.
-import type { SystemId } from '../types';
+// they never hard-code labels, unlock thresholds or balance numbers.
+import type { ScreenId, SystemId } from '../types';
 
 export interface SystemDef {
   id: SystemId;
   label: string;
   hint: string;
-  /** Development stage in which the system becomes playable. */
+  /** Development stage in which the system becomes playable (08 «Этапы»). */
   availableInStage: number;
   /** Shown on disabled buttons so the reason is always visible. */
   lockedReason: string;
+  /** Screen opened from the bridge; null while the system has no screen yet. */
+  screen: ScreenId | null;
 }
 
 export const GAME_CONFIG = {
   shipName: 'Корабль-Дерево',
   shipSubtitle: 'Ночная смена',
-  currentStage: 1,
+  currentStage: 2,
   maxDisplayNameLength: 24,
   lockedLabel: 'Откроется позже',
 } as const;
+
+/**
+ * Balance. Research progress is one non-spending indicator (03 «Экономика»).
+ * Each action is rewarded at most once per shift; repeats only give a reaction.
+ */
+export const REWARDS = {
+  replicatorFirstUse: { researchPoints: 1 },
+  recirculationRefill: { researchPoints: 1 },
+  shiftEnd: { researchPoints: 2 },
+} as const;
+
+export type RewardTable = { readonly [K in keyof typeof REWARDS]: { readonly researchPoints: number } };
+
+/** Presentation timings. Reduced motion shortens CSS animations separately. */
+export const SYNTH_ANIMATION_MS = 700;
+
+/** Optional holodeck pause durations in minutes. */
+export const HOLODECK_DURATIONS_MIN = [5, 10, 15] as const;
 
 export const SYSTEMS: readonly SystemDef[] = [
   {
     id: 'replicator',
     label: 'Репликатор',
-    hint: 'Перекусы для экипажа',
+    hint: 'Перекусы и напитки для экипажа',
     availableInStage: 2,
-    lockedReason: 'Станет доступен в следующем обновлении.',
+    lockedReason: 'Станет доступен позже.',
+    screen: 'replicator',
   },
   {
     id: 'recirculation',
     label: 'Рециркуляция',
-    hint: 'Вода и пополнение бака',
+    hint: 'Пополнить бак',
     availableInStage: 2,
-    lockedReason: 'Станет доступна в следующем обновлении.',
+    lockedReason: 'Станет доступна позже.',
+    screen: 'recirculation',
   },
   {
     id: 'watch',
     label: 'Вахта',
-    hint: 'Завершить смену',
+    hint: 'Сдать вахту и закончить смену',
     availableInStage: 2,
-    lockedReason: 'Станет доступна в следующем обновлении.',
+    lockedReason: 'Станет доступна позже.',
+    screen: 'watch',
   },
   {
     id: 'excursion',
@@ -48,13 +71,15 @@ export const SYSTEMS: readonly SystemDef[] = [
     hint: 'Карта и сектора',
     availableInStage: 3,
     lockedReason: 'Экспедиции появятся на этапе исследования.',
+    screen: null,
   },
   {
     id: 'holodeck',
     label: 'Голопалуба',
-    hint: 'Тихая пауза',
-    availableInStage: 4,
-    lockedReason: 'Необязательная пауза появится позже.',
+    hint: 'Необязательный перерыв',
+    availableInStage: 2,
+    lockedReason: 'Станет доступна позже.',
+    screen: 'holodeck',
   },
 ];
 

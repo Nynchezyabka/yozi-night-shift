@@ -53,7 +53,7 @@ export function createNewPlayerState(input: NewPlayerInput): PlayerState {
     createdAt: input.now,
     lastSeenAt: input.now,
     currentShiftId: currentShiftId(0),
-    progress: { onboardingStep: 'name', shiftsCompleted: 0 },
+    progress: { onboardingStep: 'name', shiftsCompleted: 0, researchPoints: 0 },
     unlockedSectors: [],
     unlockedShipFeatures: [],
     crew: [starter],
