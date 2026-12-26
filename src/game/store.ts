@@ -1,0 +1,41 @@
+// Tiny framework-agnostic store. UI subscribes via useSyncExternalStore.
+// Every real change is saved immediately (autosave after each meaningful action).
+import { reduce, type GameAction } from './state';
+import { saveState, type KeyValueStorage } from './persistence';
+import type { PlayerState } from './types';
+
+export type SaveStatus = { kind: 'idle' } | { kind: 'saved' } | { kind: 'error'; message: string };
+
+export interface GameStore {
+  getState(): PlayerState;
+  getSaveStatus(): SaveStatus;
+  dispatch(action: GameAction): void;
+  subscribe(listener: () => void): () => void;
+}
+
+export function createGameStore(initial: PlayerState, storage: KeyValueStorage): GameStore {
+  let state = initial;
+  let saveStatus: SaveStatus = { kind: 'idle' };
+  const listeners = new Set<() => void>();
+
+  const emit = () => listeners.forEach((listener) => listener());
+
+  return {
+    getState: () => state,
+    getSaveStatus: () => saveStatus,
+    dispatch(action) {
+      const next = reduce(state, action);
+      if (next === state) return;
+      state = next;
+      const result = saveState(storage, state);
+      saveStatus = result.ok ? { kind: 'saved' } : { kind: 'error', message: result.error };
+      emit();
+    },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
+}

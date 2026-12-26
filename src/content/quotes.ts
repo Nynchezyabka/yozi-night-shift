@@ -1,0 +1,22 @@
+// Rozitta's lines. Content only: no logic here. Tone rules: observational, grumpy-but-kind,
+// never blaming, never mentioning missed days, debts or damage.
+
+export const ROZITTA_LINES = {
+  introWelcome:
+    'Привет, ночной офицер. Я Розитта, архивариус этого Дерева. Ночью тут тихо, и записи сами себя не подпишут.',
+  introAskName: 'Как к тебе обращаться? Можно пропустить, Дерево не обидится.',
+  introMeetCrew: 'Знакомься. Это {name}. Пока стесняется, но уже тянется к тёплому свету.',
+  bridgeGreeting: 'С возвращением. Архив на месте.',
+  bridgeFirstVisit: 'Мостик на месте. Начнём с малого: посмотри на экипаж.',
+  crewEmpty: 'Экипаж пока пуст. Я всё ещё ищу первого йози.',
+  systemLocked: 'Эта часть Дерева ещё спит. Скоро оживёт.',
+  saveRecovered:
+    'Архив не читался, поэтому я отложила его копию в сторону. Начнём новый, старое не потеряно.',
+  storageUnavailable:
+    'Браузер не разрешил сохранение. Игра работает, но архив не сохранится между визитами.',
+  saveError: 'Не получилось записать архив. Проверь место в браузере и попробуй ещё раз.',
+} as const;
+
+export function fillTemplate(template: string, values: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '');
+}
