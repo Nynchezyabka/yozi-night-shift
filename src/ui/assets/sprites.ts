@@ -1,13 +1,13 @@
 // Original pixel-art grids. Each character is one pixel; '.' is transparent.
 // Rozitta follows the reference design (frog archivist, big pixel-picture eyes, witch-hat silhouette)
-// re-dressed as a robo-frog in a sandy panama hat with a gold pin, patchwork vest, steel rivets, mint chest lights.
+// re-dressed as a robo-frog in a small green tie-dye panama with a gold pin, patchwork vest, steel rivets, mint chest lights.
 // Drawn by hand for this project; no pixels are copied from the reference repository.
 
 export const ROZITTA_ROWS: readonly string[] = [
   '......kgk.......',
-  '.....khhhhk.....',
-  '....khhghhhk....',
-  '.khhhhhhhhhhhhk.',
+  '.....klhtlk.....',
+  '.....kthghk.....',
+  '...khthlhtlhk...',
   '.kppppppppppppk.',
   '.kkkkkkppkkkkkk.',
   '.kkwwwkppkwwwkk.',
@@ -36,7 +36,9 @@ export const ROZITTA_PALETTE: Record<string, string> = {
   p: '#f0874a', // warm orange robo-body (tone moved from pink to the reference's warmer frog)
   d: '#c9652f', // shaded plating and seam
   r: '#9fb3d9', // steel rivets
-  h: '#e0c08a', // sandy panama hat
+  h: '#4fb86a', // green tie-dye panama
+  l: '#c5f07a', // lime tie-dye swirl
+  t: '#8e6bd6', // purple tie-dye swirl
   q: '#f49ac1', // pink vest patch
   y: '#ffd166', // yellow vest patch
   m: '#7fe8d0', // mint chest lights
