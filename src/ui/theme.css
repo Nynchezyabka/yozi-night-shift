@@ -103,7 +103,33 @@ body {
   align-items: flex-end;
 }
 
+.rozitta__stage {
+  position: relative;
+  flex: 0 0 auto;
+  width: 96px;
+  height: 92px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.rozitta__cloud {
+  position: absolute;
+  left: -10px;
+  bottom: -6px;
+  width: 116px;
+  height: auto;
+  fill: #7fe8d0;
+  opacity: 0.5;
+}
+
+.rozitta__bit {
+  fill: #f5c451;
+  opacity: 0.9;
+}
+
 .rozitta__sprite {
+  position: relative;
   flex: 0 0 auto;
   /* Pale rim around the dark outline so Rozitta reads on the night background. Static, no motion. */
   filter: drop-shadow(1px 0 0 #f5e6d0) drop-shadow(-1px 0 0 #f5e6d0) drop-shadow(0 1px 0 #f5e6d0) drop-shadow(0 -1px 0 #f5e6d0);

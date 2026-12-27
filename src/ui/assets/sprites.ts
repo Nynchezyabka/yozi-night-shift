@@ -1,6 +1,6 @@
 // Original pixel-art grids. Each character is one pixel; '.' is transparent.
 // Rozitta follows the reference design (frog archivist, big pixel-picture eyes, witch-hat silhouette)
-// re-dressed as a space officer: navy cap with gold band, warm orange robo-body with mint chest lights.
+// re-dressed as a robo-frog officer: navy cap with gold band, warm orange plated body, steel rivets, mint chest lights.
 // Drawn by hand for this project; no pixels are copied from the reference repository.
 
 export const ROZITTA_ROWS: readonly string[] = [
@@ -15,17 +15,18 @@ export const ROZITTA_ROWS: readonly string[] = [
   '.kk' + 'www' + 'k' + 'pp' + 'k' + 'www' + 'kk.',
   '.' + 'k'.repeat(6) + 'pp' + 'k'.repeat(6) + '.',
   '.k' + 'ppp' + 'k'.repeat(6) + 'ppp' + 'k.',
-  '.k' + 'p'.repeat(12) + 'k.',
+  '.k' + 'd' + 'p'.repeat(10) + 'd' + 'k.',
   '..k' + 'pp' + 'm'.repeat(6) + 'pp' + 'k..',
-  '..k' + 'p'.repeat(10) + 'k..',
+  '..k' + 'r' + 'd'.repeat(8) + 'r' + 'k..',
   '.k' + 'p' + 'k' + 'p'.repeat(8) + 'k' + 'p' + 'k.',
   '..' + 'kkkk' + '....' + 'kkkk' + '..',
 ];
 
 /** Eye interiors (3x3) per mood. Written into rows 6-8 at columns 3-5 and 10-12. */
+// Game-only pixel icons (no third-party logos): idle = a warm sparkle, happy = a bright burst.
 export const ROZITTA_EYE_PICTURES = {
-  idle: ['www', 'wcw', 'www'],
-  happy: ['wcw', 'ccc', 'wcw'],
+  idle: ['wcw', 'cgc', 'wcw'],
+  happy: ['gcg', 'cgc', 'gcg'],
 } as const;
 
 export type RozittaMood = keyof typeof ROZITTA_EYE_PICTURES;
@@ -33,6 +34,8 @@ export type RozittaMood = keyof typeof ROZITTA_EYE_PICTURES;
 export const ROZITTA_PALETTE: Record<string, string> = {
   k: '#2a1438', // outline
   p: '#f0874a', // warm orange robo-body (tone moved from pink to the reference's warmer frog)
+  d: '#c9652f', // shaded plating and seam
+  r: '#9fb3d9', // steel rivets
   m: '#7fe8d0', // mint chest lights
   n: '#2b3a6b', // navy officer cap
   g: '#f5c451', // gold band and antenna
