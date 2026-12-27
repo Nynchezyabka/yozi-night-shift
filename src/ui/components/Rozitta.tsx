@@ -1,10 +1,16 @@
-import { rozittaGrid, ROZITTA_PALETTE, type RozittaMood } from '../assets/sprites';
-import { PixelSprite } from './PixelSprite';
+import { ART, artUrl } from '../assets/art';
+
+export type RozittaMood = 'idle' | 'happy';
 
 interface RozittaProps {
   message: string;
   mood?: RozittaMood;
 }
+
+const MOOD_ART: Record<RozittaMood, string> = {
+  idle: ART.rozittaIdle,
+  happy: ART.rozittaHappy,
+};
 
 /**
  * Pixel data cloud behind the robo-frog. Decorative only.
@@ -30,14 +36,12 @@ export function Rozitta({ message, mood = 'idle' }: RozittaProps) {
     <div className="rozitta">
       <div className="rozitta__stage">
         <DataCloud />
-        <div className="rozitta__sprite">
-          <PixelSprite
-            rows={rozittaGrid(mood)}
-            palette={ROZITTA_PALETTE}
-            pixelSize={5}
-            label="Розитта, архивариус"
-          />
-        </div>
+        <img
+          className="rozitta__art"
+          src={artUrl(MOOD_ART[mood])}
+          alt="Розитта, архивариус"
+          draggable={false}
+        />
       </div>
       <p className="rozitta__bubble" role="status" aria-live="polite">
         {message}

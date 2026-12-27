@@ -92,9 +92,24 @@ body {
 .ship-tree {
   display: block;
   width: 100%;
-  max-width: 320px;
+  max-width: 340px;
   height: auto;
   margin: 0 auto;
+  transform-origin: center bottom;
+  transition: transform 400ms ease;
+}
+
+.yozi-art {
+  display: block;
+  width: 88px;
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ship-tree {
+    transition: none;
+  }
 }
 
 .rozitta {
@@ -106,8 +121,8 @@ body {
 .rozitta__stage {
   position: relative;
   flex: 0 0 auto;
-  width: 96px;
-  height: 92px;
+  width: 150px;
+  height: 150px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -126,6 +141,16 @@ body {
 .rozitta__bit {
   fill: #f5c451;
   opacity: 0.9;
+}
+
+.rozitta__art {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 150px;
+  width: auto;
+  transform: translateX(-50%);
+  user-select: none;
 }
 
 .rozitta__sprite {
