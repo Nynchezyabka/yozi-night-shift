@@ -1,25 +1,25 @@
 // Original pixel-art grids. Each character is one pixel; '.' is transparent.
 // Rozitta follows the reference design (frog archivist, big pixel-picture eyes, witch-hat silhouette)
-// re-dressed as a robo-frog officer: navy cap with gold band, warm orange plated body, steel rivets, mint chest lights.
+// re-dressed as a robo-frog in a sandy panama hat with a gold pin, patchwork vest, steel rivets, mint chest lights.
 // Drawn by hand for this project; no pixels are copied from the reference repository.
 
 export const ROZITTA_ROWS: readonly string[] = [
   '......kgk.......',
-  '.....knnnnk.....',
-  '....knnnnnnk....',
-  '.k' + 'g'.repeat(12) + 'k.',
-  '.k' + 'p'.repeat(12) + 'k.',
-  '.' + 'k'.repeat(6) + 'pp' + 'k'.repeat(6) + '.',
-  '.kk' + 'www' + 'k' + 'pp' + 'k' + 'www' + 'kk.',
-  '.kk' + 'www' + 'k' + 'pp' + 'k' + 'www' + 'kk.',
-  '.kk' + 'www' + 'k' + 'pp' + 'k' + 'www' + 'kk.',
-  '.' + 'k'.repeat(6) + 'pp' + 'k'.repeat(6) + '.',
-  '.k' + 'ppp' + 'k'.repeat(6) + 'ppp' + 'k.',
-  '.k' + 'd' + 'p'.repeat(10) + 'd' + 'k.',
-  '..k' + 'pp' + 'm'.repeat(6) + 'pp' + 'k..',
-  '..k' + 'r' + 'd'.repeat(8) + 'r' + 'k..',
-  '.k' + 'p' + 'k' + 'p'.repeat(8) + 'k' + 'p' + 'k.',
-  '..' + 'kkkk' + '....' + 'kkkk' + '..',
+  '.....khhhhk.....',
+  '....khhghhhk....',
+  '.khhhhhhhhhhhhk.',
+  '.kppppppppppppk.',
+  '.kkkkkkppkkkkkk.',
+  '.kkwwwkppkwwwkk.',
+  '.kkwwwkppkwwwkk.',
+  '.kkwwwkppkwwwkk.',
+  '.kkkkkkppkkkkkk.',
+  '.kpppkkkkkkpppk.',
+  '.kdpqypnqpyqpdk.',
+  '..knpmmmmmmpnk..',
+  '..kryqpdnqpdrk..',
+  '.kpkppppppppkpk.',
+  '..kkkk....kkkk..',
 ];
 
 /** Eye interiors (3x3) per mood. Written into rows 6-8 at columns 3-5 and 10-12. */
@@ -36,6 +36,9 @@ export const ROZITTA_PALETTE: Record<string, string> = {
   p: '#f0874a', // warm orange robo-body (tone moved from pink to the reference's warmer frog)
   d: '#c9652f', // shaded plating and seam
   r: '#9fb3d9', // steel rivets
+  h: '#e0c08a', // sandy panama hat
+  q: '#f49ac1', // pink vest patch
+  y: '#ffd166', // yellow vest patch
   m: '#7fe8d0', // mint chest lights
   n: '#2b3a6b', // navy officer cap
   g: '#f5c451', // gold band and antenna
