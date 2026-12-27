@@ -116,6 +116,32 @@ export function App() {
   );
 }
 
+/** Navigation icons: simple line glyphs, decorative (labels carry the meaning). */
+const NAV_ICON = {
+  bridge: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3 11.5 12 4l9 7.5" />
+      <path d="M5.5 10v9.5h13V10" />
+      <path d="M10 19.5v-5h4v5" />
+    </svg>
+  ),
+  crew: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="9" cy="8.5" r="3.2" />
+      <path d="M3.5 19.5c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5" />
+      <circle cx="17" cy="9.5" r="2.4" />
+      <path d="M16 14.6c2.4.1 4 1.7 4.6 4.4" />
+    </svg>
+  ),
+  journal: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M6 4.5h10.5a1.5 1.5 0 0 1 1.5 1.5v13.5H7.5A1.5 1.5 0 0 1 6 18Z" />
+      <path d="M6 18a1.5 1.5 0 0 1 1.5-1.5H18" />
+      <path d="M9.5 8.5h5M9.5 11.5h5" />
+    </svg>
+  ),
+};
+
 function Game({ store, notice }: { store: GameStore; notice: string | null }) {
   const state = useSyncExternalStore(store.subscribe, store.getState);
   const saveStatus = useSyncExternalStore(store.subscribe, store.getSaveStatus);
@@ -166,16 +192,19 @@ function Game({ store, notice }: { store: GameStore; notice: string | null }) {
               <ul className="nav__list" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                 <li className="nav__item">
                   <Button variant="ghost" onClick={() => setScreen('bridge')} aria-current={screen === 'bridge' ? 'page' : undefined}>
+                    <span className="nav__icon">{NAV_ICON.bridge}</span>
                     Мостик
                   </Button>
                 </li>
                 <li className="nav__item">
                   <Button variant="ghost" onClick={() => setScreen('crew')} aria-current={screen === 'crew' ? 'page' : undefined}>
+                    <span className="nav__icon">{NAV_ICON.crew}</span>
                     Экипаж
                   </Button>
                 </li>
                 <li className="nav__item">
                   <Button variant="ghost" onClick={() => setScreen('journal')} aria-current={screen === 'journal' ? 'page' : undefined}>
+                    <span className="nav__icon">{NAV_ICON.journal}</span>
                     Журнал
                   </Button>
                 </li>

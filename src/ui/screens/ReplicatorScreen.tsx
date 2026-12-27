@@ -89,7 +89,7 @@ export function ReplicatorScreen({ state, perform }: ReplicatorScreenProps) {
       <Panel className={busy ? 'is-busy' : undefined}>
         <div className="row-actions" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
           <p className="yozi-card__meta" style={{ margin: 0 }} aria-live="polite">
-            {busy ? UI_COPY.replicator.synthesizing : (reward ?? (selected ? selected.name : UI_COPY.replicator.pickFirst))}
+            {busy ? UI_COPY.replicator.synthesizing : (reward ?? (selected ? selected.name : null))}
           </p>
           <Button
             variant="primary"
