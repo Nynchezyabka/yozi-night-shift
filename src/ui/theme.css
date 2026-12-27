@@ -105,6 +105,8 @@ body {
 
 .rozitta__sprite {
   flex: 0 0 auto;
+  /* Pale rim around the dark outline so Rozitta reads on the night background. Static, no motion. */
+  filter: drop-shadow(1px 0 0 #f5e6d0) drop-shadow(-1px 0 0 #f5e6d0) drop-shadow(0 1px 0 #f5e6d0) drop-shadow(0 -1px 0 #f5e6d0);
 }
 
 .rozitta__bubble {

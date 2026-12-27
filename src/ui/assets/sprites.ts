@@ -1,6 +1,6 @@
 // Original pixel-art grids. Each character is one pixel; '.' is transparent.
 // Rozitta follows the reference design (frog archivist, big pixel-picture eyes, witch-hat silhouette)
-// re-dressed as a space officer: navy cap with gold band, pink robo-body with mint chest lights.
+// re-dressed as a space officer: navy cap with gold band, warm orange robo-body with mint chest lights.
 // Drawn by hand for this project; no pixels are copied from the reference repository.
 
 export const ROZITTA_ROWS: readonly string[] = [
@@ -32,7 +32,7 @@ export type RozittaMood = keyof typeof ROZITTA_EYE_PICTURES;
 
 export const ROZITTA_PALETTE: Record<string, string> = {
   k: '#2a1438', // outline
-  p: '#f49ac1', // pink robo-body
+  p: '#f0874a', // warm orange robo-body (tone moved from pink to the reference's warmer frog)
   m: '#7fe8d0', // mint chest lights
   n: '#2b3a6b', // navy officer cap
   g: '#f5c451', // gold band and antenna
