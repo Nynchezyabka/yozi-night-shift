@@ -8,6 +8,7 @@ import {
 } from './exploration';
 import { applyRhythmAction, type RhythmAction } from './rhythm';
 import type { PlayerState } from './types';
+import { recordGameEvidence, refreshPatterns } from './watch';
 
 export type PlayAction = CareAction | ExplorationAction | RhythmAction;
 
@@ -25,6 +26,46 @@ export function applyPlayAction(
   state: PlayerState,
   action: PlayAction,
   content: PlayContent = DEFAULT_PLAY_CONTENT,
+): CareResult {
+  const result = routeAction(state, action, content);
+  // A performed action counts as evidence for the 5-day watch (03), even when its reward was already
+  // taken this shift. Rejected actions (notices) and presses during «Пауза дневника» do not count.
+  const rejected = result.visuals.some((visual) => visual.kind === 'notice');
+  const pausedPress = action.type === 'galley/use' && state.diaryPaused;
+  if (rejected || pausedPress) return result;
+  return { ...result, state: watchAfter(result.state, action) };
+}
+
+/** Game evidence per action kind. Pure diary records (rhythm) feed the watch directly from rhythmEvents. */
+function watchAfter(state: PlayerState, action: PlayAction): PlayerState {
+  let next = state;
+  switch (action.type) {
+    case 'galley/use':
+      next = recordGameEvidence(next, action.now, { kind: `galley:${action.itemId}`, warmStop: action.itemId === 'warm_drink' });
+      break;
+    case 'recirculation/refill':
+      next = recordGameEvidence(next, action.now, { kind: 'recirculation' });
+      break;
+    case 'watch/endShift':
+      next = recordGameEvidence(next, action.now, { kind: 'shiftEnd' });
+      break;
+    case 'expedition/land':
+    case 'expedition/find':
+      next = recordGameEvidence(next, action.now, { kind: 'expedition', expedition: true });
+      break;
+    case 'radiogram/read':
+      next = recordGameEvidence(next, action.now, { kind: 'radiogram' });
+      break;
+    default:
+      break;
+  }
+  return refreshPatterns(next, action.now);
+}
+
+function routeAction(
+  state: PlayerState,
+  action: PlayAction,
+  content: PlayContent,
 ): CareResult {
   // «Пауза дневника» (D-099): the buttons still react, but nothing new is written.
   if (state.diaryPaused && (action.type === 'sleep/start' || action.type === 'sleep/end' || action.type === 'rhythm/add')) {

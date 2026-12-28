@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { GAME_CONFIG, SYSTEMS, isSystemAvailable } from '../../game/content/config';
 import { ROLES } from '../../game/content/yozi';
+import { leadRole } from '../../game/watch';
 import { sectorViews } from '../../game/exploration';
 import type { CareAction, Visual } from '../../game/actions';
 import type { RhythmAction } from '../../game/rhythm';
@@ -114,7 +115,10 @@ export function BridgeScreen({ state, onNavigate, perform }: BridgeScreenProps) 
                 {starter.name}
               </span>
               <span className="yozi-card__meta" style={{ display: 'block' }}>
-                {ROLES[starter.roleKey].label}
+                {(() => {
+                  const lead = leadRole(state, nowIso());
+                  return lead ? ROLES[lead].label : UI_COPY.patterns.fallbackRole;
+                })()}
               </span>
             </span>
           </div>

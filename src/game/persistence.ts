@@ -29,7 +29,20 @@ const MIGRATIONS: Record<number, Migration> = {
   // v2 → v3: the bridge journal of rhythm and the morning radiogram queue start empty.
   // Old «Репликатор» records stay as they are; they are only history now.
   2: (raw) => ({ ...raw, schemaVersion: 3, rhythmEvents: [], radiogramQueue: [] }),
+  // v3 → v4: roles are no longer fixed on the yozi; they come from 5-day patterns (03).
+  3: (raw) => ({
+    ...raw,
+    schemaVersion: 4,
+    crew: Array.isArray(raw.crew) ? raw.crew.map(withoutFixedRole) : raw.crew,
+    gameDays: {},
+    unlockedRoles: [],
+  }),
 };
+
+function withoutFixedRole(yozi: unknown): unknown {
+  if (!isRecord(yozi)) return yozi;
+  return Object.fromEntries(Object.entries(yozi).filter(([key]) => key !== 'roleKey'));
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -46,6 +59,8 @@ export function assertValidState(value: unknown): asserts value is PlayerState {
   if (!Array.isArray(value.completedActions)) throw new Error('completedActions missing');
   if (!Array.isArray(value.rhythmEvents)) throw new Error('rhythmEvents missing');
   if (!Array.isArray(value.radiogramQueue)) throw new Error('radiogramQueue missing');
+  if (!isRecord(value.gameDays)) throw new Error('gameDays missing');
+  if (!Array.isArray(value.unlockedRoles)) throw new Error('unlockedRoles missing');
 }
 
 /** Parses raw JSON text, runs migrations up to SCHEMA_VERSION and validates. */

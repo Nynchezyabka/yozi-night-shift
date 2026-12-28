@@ -17,7 +17,7 @@ export interface SystemDef {
 export const GAME_CONFIG = {
   shipName: 'Корабль-Дерево',
   shipSubtitle: 'Ночная смена',
-  /** Stage 3 (5-day watches, roles) is not built yet; stage 4 content is already in place. */
+  /** Stage 4 is current: exploration is open. Stage 3 (5-day watches, roles) is built on top (03). */
   currentStage: 4,
   maxDisplayNameLength: 24,
   lockedLabel: 'Откроется позже',
@@ -39,6 +39,21 @@ export type RewardTable = { readonly [K in keyof typeof REWARDS]: { readonly res
 
 /** Presentation timings. Reduced motion shortens CSS animations separately. */
 export const SYNTH_ANIMATION_MS = 700;
+
+/**
+ * 5-day watches (03 «Йози и 5-дневные вахты»). These are balance parameters, not final requirements.
+ * A pattern needs several different days inside the window; one event never opens one.
+ */
+export const WATCH_WINDOW_DAYS = 5;
+export const WATCH_CONFIG = {
+  windowDays: WATCH_WINDOW_DAYS,
+  /** Active days inside the window before a pattern counts. */
+  minActiveDays: 3,
+  /** Distinct game action kinds on one day that count as a busy watch (Гремлин авралов). */
+  gremlinMinKinds: 3,
+  /** Daily game evidence older than this is dropped from the save. */
+  keepDays: 14,
+} as const;
 
 /** Optional holodeck pause durations in minutes. */
 export const HOLODECK_DURATIONS_MIN = [5, 10, 15] as const;

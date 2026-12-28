@@ -5,7 +5,7 @@ import { applyRhythmAction, normalizeDraft, RHYTHM_NOTE_MAX_LENGTH, validateDraf
 import { createNewPlayerState } from '../state';
 import { applyPlayAction } from '../play';
 import { parseState, saveState, STORAGE_KEY, type KeyValueStorage } from '../persistence';
-import type { PlayerState } from '../types';
+import { SCHEMA_VERSION, type PlayerState } from '../types';
 
 const NOW = '2026-12-26T21:00:00.000Z';
 const SLEEP_START = '2026-12-26T22:00:00.000Z';
@@ -206,7 +206,7 @@ describe('play router and persistence', () => {
     delete legacy.rhythmEvents;
     delete legacy.radiogramQueue;
     const migrated = parseState(JSON.stringify(legacy));
-    expect(migrated.schemaVersion).toBe(3);
+    expect(migrated.schemaVersion).toBe(SCHEMA_VERSION);
     expect(migrated.rhythmEvents).toEqual([]);
     expect(migrated.radiogramQueue).toEqual([]);
   });

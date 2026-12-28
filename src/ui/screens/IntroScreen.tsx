@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { GAME_CONFIG } from '../../game/content/config';
-import { PERSONALITIES, ROLES } from '../../game/content/yozi';
+import { PERSONALITIES } from '../../game/content/yozi';
+import { UI_COPY } from '../../content/copy';
 import type { GameAction } from '../../game/state';
 import type { PlayerState } from '../../game/types';
 import { fillTemplate, ROZITTA_LINES } from '../../content/quotes';
@@ -83,9 +84,7 @@ export function IntroScreen({ state, dispatch }: IntroScreenProps) {
                 <YoziAvatar yozi={starter} />
                 <div>
                   <p className="yozi-card__name">{starter.name}</p>
-                  <p className="yozi-card__meta">
-                    Роль: {ROLES[starter.roleKey].label}. {ROLES[starter.roleKey].description}
-                  </p>
+                  <p className="yozi-card__meta">{UI_COPY.patterns.fallbackRole}</p>
                   <p className="yozi-card__meta">
                     Характер: {PERSONALITIES[starter.personalityKey]?.label ?? '—'}
                   </p>

@@ -1,7 +1,7 @@
 // Core domain types. Pure data: no React, no DOM, no storage access.
 // Shape follows 07_Техническая_спецификация.md (PlayerState / Yozi / JournalEntry / ActionRecord).
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export type SystemId = 'galley' | 'recirculation' | 'watch' | 'excursion' | 'holodeck';
 
@@ -16,8 +16,8 @@ export type ScreenId =
   | 'journal'
   ;
 
-/** Soft specialisations from GDD "Роли йози". Never derived from player habits. */
-export type YoziRoleKey = 'science' | 'engineering' | 'pilot';
+/** Soft roles from 03 «Роли йози». Opened by 5-day patterns; not exclusive; never fixed classes. */
+export type YoziRoleKey = 'cook_gardener' | 'branch_scout' | 'alarm_gremlin';
 
 export type OnboardingStep = 'name' | 'meet' | 'done';
 
@@ -26,7 +26,6 @@ export interface YoziState {
   id: string;
   name: string;
   speciesKey: string;
-  roleKey: YoziRoleKey;
   personalityKey: string;
   appearance: { paletteKey: string };
   accessories: string[];
@@ -73,6 +72,14 @@ export interface RhythmEvent {
   updatedAt: string;
 }
 
+/** Game evidence for one local calendar day. Booleans and kinds only: no counters are shown or scored. */
+export interface DayEvidence {
+  warmStop: boolean;
+  expedition: boolean;
+  /** Distinct game action kinds that happened on this day, e.g. "galley:warm_drink". */
+  kinds: string[];
+}
+
 export interface PlayerSettings {
   reducedMotion: 'system' | 'on' | 'off';
 }
@@ -100,6 +107,10 @@ export interface PlayerState {
   rhythmEvents: RhythmEvent[];
   /** Sleep event ids whose morning radiogram is waiting to be read, oldest first. */
   radiogramQueue: string[];
+  /** Local day key (YYYY-MM-DD) → game evidence for the 5-day watch. */
+  gameDays: Record<string, DayEvidence>;
+  /** Roles that were ever opened. Never removed: a quiet window does not close them. */
+  unlockedRoles: YoziRoleKey[];
   /** «Пауза дневника» (D-099): new diary records are not saved while true. */
   diaryPaused: boolean;
   completedActions: ActionRecord[];

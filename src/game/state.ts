@@ -3,6 +3,7 @@
 import { GAME_CONFIG } from './content/config';
 import { STARTING_YOZI, type YoziTemplate } from './content/yozi';
 import { SCHEMA_VERSION, type PlayerState, type YoziState } from './types';
+import { refreshPatterns } from './watch';
 
 export type GameAction =
   | { type: 'onboarding/setName'; name: string | null; now: string }
@@ -38,7 +39,6 @@ export function createNewPlayerState(input: NewPlayerInput): PlayerState {
     id: input.yoziId ?? 'yozi-starter-01',
     name: template.defaultName,
     speciesKey: template.speciesKey,
-    roleKey: template.roleKey,
     personalityKey: template.personalityKey,
     appearance: { paletteKey: template.paletteKey },
     accessories: [],
@@ -61,6 +61,8 @@ export function createNewPlayerState(input: NewPlayerInput): PlayerState {
     journalEntries: [],
     rhythmEvents: [],
     radiogramQueue: [],
+    gameDays: {},
+    unlockedRoles: [],
     diaryPaused: false,
     completedActions: [],
     settings: { reducedMotion: 'system' },
@@ -84,7 +86,8 @@ export function reduce(state: PlayerState, action: GameAction): PlayerState {
       return { ...state, lastSeenAt: action.now, progress: { ...state.progress, onboardingStep: 'done' } };
     }
     case 'session/visit': {
-      return { ...state, lastSeenAt: action.now };
+      // Daily recalculation on every visit: the window moves even without actions.
+      return refreshPatterns({ ...state, lastSeenAt: action.now }, action.now);
     }
     default: {
       const _exhaustive: never = action;
