@@ -1,7 +1,6 @@
-// Event names from 07_Техническая_спецификация.md. Declared now so later stages share one vocabulary.
-// Stage 1 emits none of them yet; they are types only.
+// Event names from 07_Техническая_спецификация.md. Emitted by engines and returned with results.
 export const GAME_EVENT_TYPES = [
-  'REPLICATOR_USED',
+  'GALLEY_ACTION_COMPLETED',
   'RECIRCULATION_REFILLED',
   'SHIFT_ENDED',
   'EXPEDITION_STARTED',
@@ -12,6 +11,10 @@ export const GAME_EVENT_TYPES = [
   'COSMETIC_UNLOCKED',
   'JOURNAL_ENTRY_ADDED',
   'ENGINEERING_REQUEST_SAVED',
+  'RHYTHM_EVENT_ADDED',
+  'RHYTHM_EVENT_UPDATED',
+  'RHYTHM_EVENT_DELETED',
+  'RADIOGRAM_READ',
 ] as const;
 
 export type GameEventType = (typeof GAME_EVENT_TYPES)[number];

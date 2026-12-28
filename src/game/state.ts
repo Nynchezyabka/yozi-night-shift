@@ -59,6 +59,8 @@ export function createNewPlayerState(input: NewPlayerInput): PlayerState {
     crew: [starter],
     inventory: [],
     journalEntries: [],
+    rhythmEvents: [],
+    radiogramQueue: [],
     completedActions: [],
     settings: { reducedMotion: 'system' },
   };

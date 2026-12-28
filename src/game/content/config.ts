@@ -17,7 +17,8 @@ export interface SystemDef {
 export const GAME_CONFIG = {
   shipName: 'Корабль-Дерево',
   shipSubtitle: 'Ночная смена',
-  currentStage: 3,
+  /** Stage 3 (5-day watches, roles) is not built yet; stage 4 content is already in place. */
+  currentStage: 4,
   maxDisplayNameLength: 24,
   lockedLabel: 'Откроется позже',
 } as const;
@@ -27,9 +28,10 @@ export const GAME_CONFIG = {
  * Each action is rewarded at most once per shift; repeats only give a reaction.
  */
 export const REWARDS = {
-  replicatorFirstUse: { researchPoints: 1 },
+  galleyFirstUse: { researchPoints: 1 },
   recirculationRefill: { researchPoints: 1 },
   shiftEnd: { researchPoints: 2 },
+  radiogramRead: { researchPoints: 1 },
   artifactFound: { researchPoints: 1 },
   sectorComplete: { researchPoints: 2 },
 } as const;
@@ -44,12 +46,12 @@ export const HOLODECK_DURATIONS_MIN = [5, 10, 15] as const;
 
 export const SYSTEMS: readonly SystemDef[] = [
   {
-    id: 'replicator',
-    label: 'Репликатор',
-    hint: 'Перекусы и напитки для экипажа',
+    id: 'galley',
+    label: 'Камбуз Дерева',
+    hint: 'Тёплое, перекус, плотная тарелка или вода',
     availableInStage: 2,
     lockedReason: 'Станет доступен позже.',
-    screen: 'replicator',
+    screen: 'galley',
   },
   {
     id: 'recirculation',
@@ -71,7 +73,7 @@ export const SYSTEMS: readonly SystemDef[] = [
     id: 'excursion',
     label: 'Экскурсия',
     hint: 'Карта и сектора',
-    availableInStage: 3,
+    availableInStage: 4,
     lockedReason: 'Экспедиции появятся на этапе исследования.',
     screen: 'map',
   },

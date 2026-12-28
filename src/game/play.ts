@@ -6,9 +6,10 @@ import {
   type ExplorationAction,
   type ExplorationContent,
 } from './exploration';
+import { applyRhythmAction, type RhythmAction } from './rhythm';
 import type { PlayerState } from './types';
 
-export type PlayAction = CareAction | ExplorationAction;
+export type PlayAction = CareAction | ExplorationAction | RhythmAction;
 
 export interface PlayContent {
   care: CareContent;
@@ -29,10 +30,15 @@ export function applyPlayAction(
     case 'expedition/land':
     case 'expedition/find':
       return applyExplorationAction(state, action, content.exploration);
-    case 'replicator/use':
+    case 'galley/use':
     case 'recirculation/refill':
     case 'watch/endShift':
       return applyCareAction(state, action, content.care);
+    case 'rhythm/add':
+    case 'rhythm/update':
+    case 'rhythm/delete':
+    case 'radiogram/read':
+      return applyRhythmAction(state, action, content.care);
     default: {
       const _exhaustive: never = action;
       return _exhaustive;

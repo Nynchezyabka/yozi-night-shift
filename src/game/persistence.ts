@@ -26,6 +26,9 @@ const MIGRATIONS: Record<number, Migration> = {
     const progress = isRecord(raw.progress) ? raw.progress : {};
     return { ...raw, schemaVersion: 2, progress: { ...progress, researchPoints: 0 } };
   },
+  // v2 → v3: the bridge journal of rhythm and the morning radiogram queue start empty.
+  // Old «Репликатор» records stay as they are; they are only history now.
+  2: (raw) => ({ ...raw, schemaVersion: 3, rhythmEvents: [], radiogramQueue: [] }),
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -41,6 +44,8 @@ export function assertValidState(value: unknown): asserts value is PlayerState {
   if (!isRecord(value.progress)) throw new Error('progress missing');
   if (!Array.isArray(value.journalEntries)) throw new Error('journalEntries missing');
   if (!Array.isArray(value.completedActions)) throw new Error('completedActions missing');
+  if (!Array.isArray(value.rhythmEvents)) throw new Error('rhythmEvents missing');
+  if (!Array.isArray(value.radiogramQueue)) throw new Error('radiogramQueue missing');
 }
 
 /** Parses raw JSON text, runs migrations up to SCHEMA_VERSION and validates. */

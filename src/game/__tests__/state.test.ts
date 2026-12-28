@@ -76,11 +76,11 @@ describe('reduce', () => {
 
 describe('content config', () => {
   it('opens systems by their stage and keeps later stages locked', () => {
-    const replicator = SYSTEMS.find((s) => s.id === 'replicator');
+    const galley = SYSTEMS.find((s) => s.id === 'galley');
     const excursion = SYSTEMS.find((s) => s.id === 'excursion');
-    expect(replicator && isSystemAvailable(replicator)).toBe(true);
+    expect(galley && isSystemAvailable(galley)).toBe(true);
     expect(excursion && isSystemAvailable(excursion)).toBe(true);
-    expect(excursion && isSystemAvailable({ ...excursion, availableInStage: 4 })).toBe(false);
+    expect(excursion && isSystemAvailable({ ...excursion, availableInStage: GAME_CONFIG.currentStage + 1 })).toBe(false);
   });
 
   it('starts with zero research progress', () => {

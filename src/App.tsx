@@ -13,7 +13,8 @@ import { JournalScreen } from './ui/screens/JournalScreen';
 import { MapScreen } from './ui/screens/MapScreen';
 import { IntroScreen } from './ui/screens/IntroScreen';
 import { RecirculationScreen } from './ui/screens/RecirculationScreen';
-import { ReplicatorScreen } from './ui/screens/ReplicatorScreen';
+import { GalleyScreen } from './ui/screens/GalleyScreen';
+import { RhythmScreen } from './ui/screens/RhythmScreen';
 import { WatchScreen } from './ui/screens/WatchScreen';
 import { Button } from './ui/components/Button';
 
@@ -178,9 +179,10 @@ function Game({ store, notice }: { store: GameStore; notice: string | null }) {
             </div>
           ) : null}
 
-          {screen === 'bridge' ? <BridgeScreen state={state} onNavigate={setScreen} /> : null}
+          {screen === 'bridge' ? <BridgeScreen state={state} onNavigate={setScreen} perform={store.perform} /> : null}
           {screen === 'crew' ? <CrewScreen state={state} /> : null}
-          {screen === 'replicator' ? <ReplicatorScreen state={state} perform={store.perform} /> : null}
+          {screen === 'galley' ? <GalleyScreen state={state} perform={store.perform} /> : null}
+          {screen === 'rhythm' ? <RhythmScreen state={state} perform={store.perform} /> : null}
           {screen === 'recirculation' ? <RecirculationScreen state={state} perform={store.perform} /> : null}
           {screen === 'watch' ? <WatchScreen state={state} perform={store.perform} /> : null}
           {screen === 'holodeck' ? <HolodeckScreen /> : null}

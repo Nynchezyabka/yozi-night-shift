@@ -1,9 +1,14 @@
+import { useState } from 'react';
 import { GAME_CONFIG, SYSTEMS, isSystemAvailable } from '../../game/content/config';
 import { ROLES } from '../../game/content/yozi';
 import { sectorViews } from '../../game/exploration';
+import type { Visual } from '../../game/actions';
+import type { RhythmAction } from '../../game/rhythm';
 import type { PlayerState, ScreenId } from '../../game/types';
 import { ROZITTA_LINES } from '../../content/quotes';
 import { UI_COPY } from '../../content/copy';
+import { radiogramFrom } from '../visuals';
+import { Button } from '../components/Button';
 import { Panel } from '../components/Panel';
 import { Rozitta } from '../components/Rozitta';
 import { ShipTree } from '../components/ShipTree';
@@ -12,15 +17,31 @@ import { YoziAvatar } from '../components/YoziAvatar';
 interface BridgeScreenProps {
   state: PlayerState;
   onNavigate: (screen: ScreenId) => void;
+  perform: (action: RhythmAction) => Visual[];
 }
 
+const nowIso = () => new Date().toISOString();
+
 /** Bridge: ship and crew first, then the available actions, then progress. Order follows 05 hierarchy. */
-export function BridgeScreen({ state, onNavigate }: BridgeScreenProps) {
+export function BridgeScreen({ state, onNavigate, perform }: BridgeScreenProps) {
   const starter = state.crew[0];
   const shiftNumber = state.progress.shiftsCompleted + 1;
   const sector = sectorViews(state)[0];
   const artifactsFound = sectorViews(state).reduce((sum, view) => sum + view.foundCount, 0);
   const artifactsTotal = sectorViews(state).reduce((sum, view) => sum + view.totalCount, 0);
+  const unread = state.radiogramQueue.length > 0;
+  const [radiogram, setRadiogram] = useState<string | null>(null);
+
+  function readRadiogram() {
+    const text = radiogramFrom(perform({ type: 'radiogram/read', now: nowIso() }));
+    if (text) setRadiogram(text);
+  }
+
+  const greeting = unread
+    ? ROZITTA_LINES.radiogramWaiting
+    : state.progress.shiftsCompleted > 0
+      ? ROZITTA_LINES.bridgeGreeting
+      : ROZITTA_LINES.bridgeFirstVisit;
 
   return (
     <div className="stack">
@@ -32,9 +53,33 @@ export function BridgeScreen({ state, onNavigate }: BridgeScreenProps) {
         </p>
       </Panel>
 
-      <Rozitta
-        message={state.progress.shiftsCompleted > 0 ? ROZITTA_LINES.bridgeGreeting : ROZITTA_LINES.bridgeFirstVisit}
-      />
+      <Rozitta message={radiogram ?? greeting} mood={radiogram ? 'happy' : 'idle'} />
+
+      {unread || radiogram ? (
+        <Panel title={UI_COPY.radiogram.title}>
+          {radiogram ? (
+            <>
+              <p className="star-card__title" role="status" style={{ margin: 0 }}>
+                {radiogram}
+              </p>
+              <p className="yozi-card__meta" style={{ margin: '8px 0 0' }}>
+                {UI_COPY.radiogram.note}
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="yozi-card__meta" style={{ margin: '0 0 10px' }}>
+                {UI_COPY.radiogram.unread}
+              </p>
+              <div className="row-actions">
+                <Button variant="primary" onClick={readRadiogram}>
+                  {UI_COPY.radiogram.read}
+                </Button>
+              </div>
+            </>
+          )}
+        </Panel>
+      ) : null}
 
       <Panel title={UI_COPY.bridge.crewTitle}>
         {starter ? (
@@ -87,6 +132,17 @@ export function BridgeScreen({ state, onNavigate }: BridgeScreenProps) {
             );
           })}
         </ul>
+      </Panel>
+
+      <Panel title={UI_COPY.bridge.rhythmTitle}>
+        <p className="yozi-card__meta" style={{ margin: '0 0 10px' }}>
+          {UI_COPY.bridge.rhythmHint}
+        </p>
+        <div className="row-actions">
+          <Button variant="secondary" onClick={() => onNavigate('rhythm')}>
+            {UI_COPY.bridge.rhythmOpen}
+          </Button>
+        </div>
       </Panel>
 
       <Panel title={UI_COPY.bridge.progressTitle}>

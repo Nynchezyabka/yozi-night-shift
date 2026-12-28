@@ -1,3 +1,5 @@
+# Stage 2 acceptance (08 v0.3): real events and game actions are separate; several meals per day are kept;
+# a sleep record does not come from ending a shift; skipped days create no negative change.
 import json, re
 from playwright.sync_api import sync_playwright, expect
 
@@ -16,59 +18,79 @@ with sync_playwright() as p:
     page.on("console", lambda m: errors.append(f"{m.type}: {m.text}") if m.type in ("error", "warning") else None)
     page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
 
-    # Fresh start: skip name, meet, bridge.
     page.goto(URL, wait_until="networkidle")
     page.get_by_role("button", name="Пропустить").click()
     page.get_by_role("button", name="На мостик").click()
     expect(page.get_by_role("heading", name="Системы корабля")).to_be_visible()
+    r["bridge_has_rhythm_entry"] = page.get_by_role("button", name="Записи ритма").count() == 1
 
-    # Holodeck and Excursion availability on the bridge.
-    r["bridge_holodeck_enabled"] = page.get_by_role("button", name=re.compile("Голопалуба")).is_enabled()
-    r["bridge_excursion_enabled"] = page.get_by_role("button", name=re.compile("Экскурсия")).is_enabled()  # stage 3 opened it
-
-    # --- Replicator ---
-    page.get_by_role("button", name=re.compile("Репликатор")).click()
-    expect(page.get_by_role("heading", name="Репликатор")).to_be_visible()
-    synth = page.get_by_role("button", name="Синтезировать")
-    r["synth_disabled_without_recipe"] = synth.is_disabled()
-    page.get_by_role("button", name=re.compile("Светлячковые ягоды")).click()
-    synth.click()
+    # --- Камбуз Дерева: four actions, reward once per shift, each first use journaled ---
+    page.get_by_role("button", name=re.compile("Камбуз Дерева")).click()
+    expect(page.get_by_role("heading", name="Камбуз Дерева")).to_be_visible()
+    r["galley_action_count"] = page.locator("button.recipe").count()
+    page.get_by_role("button", name=re.compile("Что-то тёплое")).click()
     expect(page.get_by_text("Прогресс исследований +1")).to_be_visible()
-    page.screenshot(path=f"{OUT}/06_replicator_reward.png", full_page=True)
-    page.wait_for_timeout(800)  # synth animation window
-    page.get_by_role("button", name=re.compile("Светлячковые ягоды")).click()
-    synth.click()
-    page.wait_for_timeout(800)
+    page.screenshot(path=f"{OUT}/06_galley_reward.png", full_page=True)
+    for _ in range(3):
+        page.get_by_role("button", name=re.compile("Что-то тёплое")).click()
+        page.wait_for_timeout(300)
     s = save(page)
-    r["research_after_repeat_synth"] = s["progress"]["researchPoints"]
-    r["journal_after_repeat"] = len(s["journalEntries"])
-    r["replicator_reaction_text_shown"] = page.locator("p.rozitta__bubble").inner_text() != ""
+    r["research_after_repeat_galley"] = s["progress"]["researchPoints"]
+    r["journal_after_repeat_galley"] = len(s["journalEntries"])
+    r["galley_wrote_no_rhythm_record"] = len(s["rhythmEvents"]) == 0
+    page.get_by_role("button", name=re.compile("Быстрый перекус")).click()
+    page.wait_for_timeout(200)
+    r["journal_after_second_item"] = len(save(page)["journalEntries"])
     page.get_by_role("button", name="← На мостик").click()
 
-    # --- Recirculation ---
-    page.get_by_role("button", name=re.compile("Рециркуляция")).click()
-    refill = page.get_by_role("button", name="Пополнить бак")
-    refill.click()
-    expect(page.get_by_text("Прогресс исследований +1").first).to_be_visible()
-    r["refill_disabled_after_use"] = page.get_by_role("button", name="Пополнить бак").is_disabled()
-    r["refill_reason_shown"] = page.get_by_text("Бак на эту смену уже пополнен").count() > 0
+    # --- Бортовой журнал ритма: several meals + a sleep record; no evaluations ---
+    page.get_by_role("button", name="Записи ритма").click()
+    expect(page.get_by_role("heading", name="Бортовой журнал ритма")).to_be_visible()
+    page.get_by_role("button", name="Еда", exact=True).click()
+    page.get_by_role("button", name="Сохранить").click()
+    page.wait_for_timeout(200)
+    page.get_by_role("button", name="Сохранить").click()
+    page.wait_for_timeout(200)
+    page.get_by_role("button", name="Сон", exact=True).click()
+    page.get_by_label("Начало сна (необязательно)").fill("2026-12-26T22:00")
+    page.get_by_label("Конец сна (необязательно)").fill("2026-12-27T06:30")
+    page.get_by_role("button", name="Сохранить").click()
+    page.wait_for_timeout(200)
+    s = save(page)
+    r["meal_records_saved"] = len([e for e in s["rhythmEvents"] if e["type"] == "meal"])
+    r["sleep_records_saved"] = len([e for e in s["rhythmEvents"] if e["type"] == "sleep"])
+    r["radiogram_queued_after_sleep"] = len(s["radiogramQueue"])
+    r["shift_unchanged_by_rhythm"] = s["currentShiftId"] == "shift-0001"
+    r["no_score_words_in_rhythm"] = page.locator("main, body").first.inner_text().lower().find("оценк") == -1
+    page.screenshot(path=f"{OUT}/09_rhythm_journal.png", full_page=True)
+
+    # Edit the first meal, then delete the sleep record.
+    page.get_by_role("button", name="Изменить").first.click()
+    expect(page.get_by_role("heading", name="Изменить запись")).to_be_visible()
+    page.get_by_role("button", name="Отмена").click()
+    # Delete only the sleep record we added with the range: it must also drop its radiogram.
+    sleep_items = page.locator("li", has_text="Сон ·")
+    before_sleep = len(save(page)["radiogramQueue"])
+    r["sleep_items_listed"] = sleep_items.count()
+    sleep_items.first.get_by_role("button", name="Удалить").click()
+    page.get_by_role("button", name="Точно удалить?").click()
+    page.wait_for_timeout(200)
+    r["radiogram_removed_with_sleep"] = len(save(page)["radiogramQueue"]) == before_sleep - 1
+    page.get_by_role("button", name="Сон", exact=True).click()
+    page.get_by_label("Начало сна (необязательно)").fill("2026-12-26T22:00")
+    page.get_by_label("Конец сна (необязательно)").fill("2026-12-27T06:30")
+    page.get_by_role("button", name="Сохранить").click()
+    page.wait_for_timeout(200)
     page.get_by_role("button", name="← На мостик").click()
 
-    # --- Holodeck ---
-    page.get_by_role("button", name=re.compile("Голопалуба")).click()
-    page.get_by_role("button", name="Начать перерыв").click()
-    timer = page.get_by_role("timer")
-    expect(timer).to_be_visible()
-    r["holodeck_timer_start"] = timer.inner_text()
-    page.wait_for_timeout(1300)
-    r["holodeck_timer_ticks"] = timer.inner_text()
-    r["holodeck_state_unchanged"] = save(page)["progress"]["researchPoints"] == 2
-    page.get_by_role("button", name="Закончить раньше").click()
-    expect(page.get_by_text("Перерыв окончен", exact=False)).to_be_visible()
-    page.get_by_role("button", name="Вернуться к делам").click()
-    page.get_by_role("button", name="← На мостик").click()
+    # --- Утренняя радиограмма ---
+    expect(page.get_by_role("heading", name="Утренняя радиограмма")).to_be_visible()
+    page.get_by_role("button", name="Прочитать радиограмму").click()
+    page.wait_for_timeout(200)
+    r["radiogram_read"] = page.get_by_role("status").count() > 0
+    r["radiogram_queue_after_read"] = len(save(page)["radiogramQueue"])
 
-    # --- Watch / shift end ---
+    # --- Shift end: star card, no sleep record ---
     page.get_by_role("button", name=re.compile("Вахта")).click()
     page.get_by_role("button", name="Сдать вахту").click()
     page.get_by_role("button", name="Передать вахту").click()
@@ -77,30 +99,29 @@ with sync_playwright() as p:
     page.get_by_role("button", name="Закрыть").click()
     s = save(page)
     r["shifts_completed"] = s["progress"]["shiftsCompleted"]
-    r["current_shift"] = s["currentShiftId"]
-    r["star_card_in_inventory"] = "star-card-0001" in s["inventory"]
-    r["research_after_shift"] = s["progress"]["researchPoints"]
+    r["sleep_records_after_shift_end"] = len([e for e in s["rhythmEvents"] if e["type"] == "sleep"])
     page.get_by_role("button", name="← На мостик").click()
     expect(page.get_by_text("Смена №2")).to_be_visible()
 
-    # Cancel path on the next shift must cost nothing.
-    page.get_by_role("button", name=re.compile("Вахта")).click()
-    page.get_by_role("button", name="Сдать вахту").click()
-    page.get_by_role("button", name="Отмена").click()
-    r["cancel_keeps_shift"] = save(page)["progress"]["shiftsCompleted"] == 1
-
-    # Reload: everything persists.
-    page.get_by_role("button", name="← На мостик").click()
+    # --- Skipped days: a reload after a long gap changes no progress ---
+    before = save(page)["progress"]
+    page.evaluate("""() => {
+      const s = JSON.parse(localStorage.getItem('yozi-night-shift/save'));
+      s.lastSeenAt = '2020-01-01T00:00:00.000Z';
+      localStorage.setItem('yozi-night-shift/save', JSON.stringify(s));
+    }""")
     page.reload(wait_until="networkidle")
     expect(page.get_by_role("heading", name="Системы корабля")).to_be_visible()
+    r["gap_changes_no_progress"] = save(page)["progress"] == before
     r["persisted_research_after_reload"] = save(page)["progress"]["researchPoints"]
-    r["persisted_shifts_after_reload"] = save(page)["progress"]["shiftsCompleted"]
-    r["bridge_shows_research"] = page.get_by_text("Исследовательский прогресс: 4").count() > 0
 
-    r["horizontal_overflow_replicator"] = None
-    page.get_by_role("button", name=re.compile("Репликатор")).click()
-    r["horizontal_overflow_replicator"] = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
-    page.screenshot(path=f"{OUT}/08_replicator_mobile.png", full_page=True)
+    r["horizontal_overflow_galley"] = None
+    page.get_by_role("button", name=re.compile("Камбуз Дерева")).click()
+    r["horizontal_overflow_galley"] = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+    page.get_by_role("button", name="← На мостик").click()
+    page.get_by_role("button", name="Записи ритма").click()
+    r["horizontal_overflow_rhythm"] = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+    page.screenshot(path=f"{OUT}/10_rhythm_mobile.png", full_page=True)
 
     browser.close()
 

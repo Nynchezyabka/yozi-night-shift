@@ -1,7 +1,9 @@
 // Yozi reactions and journal text. Content only. Reactions never judge the player or their habits.
 export type ReactionKey =
-  | 'replicatorUse'
-  | 'replicatorRepeat'
+  | 'galleyUse'
+  | 'galleyRepeat'
+  | 'rhythmSaved'
+  | 'sleepRecorded'
   | 'recirculationRefill'
   | 'recirculationRepeat'
   | 'expeditionLand'
@@ -12,13 +14,21 @@ export type ReactionKey =
 type PersonalityKey = 'curious' | 'calm';
 
 const REACTIONS: Record<ReactionKey, Record<PersonalityKey, string>> = {
-  replicatorUse: {
-    curious: 'Ой, это пахнет как новая тайна!',
+  galleyUse: {
+    curious: 'Ой, это пахнет как новая тайна! Очаг довольно потрескивает.',
     calm: 'Тепло. Спасибо, это очень вовремя.',
   },
-  replicatorRepeat: {
-    curious: 'Ещё одна порция? Я не против, просто запомню.',
+  galleyRepeat: {
+    curious: 'Ещё одна порция уюта? Я не против, просто запомню.',
     calm: 'Ещё немного тепла. Уютно.',
+  },
+  rhythmSaved: {
+    curious: 'Записано в бортовой журнал. Тетрадь довольно шелестит.',
+    calm: 'Записано. Журнал остаётся твоим.',
+  },
+  sleepRecorded: {
+    curious: 'Радары остывают, статика стихла. Ветви ловят что-то далёкое, утром расскажу.',
+    calm: 'Тихо. Корабль отдыхает, радары остывают. Утром будет радиограмма.',
   },
   recirculationRefill: {
     curious: 'Бак наполнен. Слышишь, как Дерево шумит в ответ?',

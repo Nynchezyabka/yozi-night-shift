@@ -1,25 +1,35 @@
 // Care-action reward engine. Pure: (state, action, content) → next state, visuals and domain events.
 // Rules:
-//  - one shift reward per action type; the idempotency key is `${shiftId}:${actionType}`;
+//  - one shift reward per system (Камбуз, рециркуляция, смена); the idempotency key is `${shiftId}:${actionType}`;
 //  - repeated presses in the same shift only produce a reaction and do not change progress;
-//  - a stale shift id (double tap on "end shift") is ignored, so it can never end the next shift;
+//  - a stale shift id (double tap on «Сдать вахту») is ignored, so it can never end the next shift;
 //  - nothing decreases; skipped days are never read as a penalty;
-//  - the engine uses only ids and the given `now`, never a local clock as the source of truth.
+//  - Камбуз never writes a rhythm (real meal) record: game actions do not confirm real events (D-003).
 import { REWARDS, type RewardTable } from './content/config';
+import { GALLEY_ITEMS, type GalleyItemId } from './content/galley';
 import { JOURNAL_TEXT, reactionFor, type ReactionKey } from './content/texts';
-import { RECIPES, type RecipeDef } from './content/replicator';
 import type { GameEventType } from './events';
 import { currentShiftId } from './state';
 import type { ActionRecord, JournalEntry, PlayerState } from './types';
 
 export type CareAction =
-  | { type: 'replicator/use'; recipeId: string; now: string }
+  | { type: 'galley/use'; itemId: string; now: string }
   | { type: 'recirculation/refill'; now: string }
   | { type: 'watch/endShift'; shiftId: string; now: string };
 
 export type CareActionType = CareAction['type'];
 
-export type NoticeCode = 'unknownRecipe' | 'unknownLocation' | 'unknownArtifact' | 'artifactNotHere';
+export type NoticeCode =
+  | 'unknownItem'
+  | 'unknownLocation'
+  | 'unknownArtifact'
+  | 'artifactNotHere'
+  | 'rhythmInvalidTime'
+  | 'rhythmInvalidRange'
+  | 'rhythmNoteTooLong'
+  | 'rhythmNotFound'
+  | 'rhythmTypeLocked'
+  | 'radiogramNotFound';
 
 /** Visual events for the UI. Text is resolved by the UI from codes and keys. */
 export type Visual =
@@ -28,14 +38,14 @@ export type Visual =
   | { kind: 'reward'; resource: 'research'; amount: number }
   | { kind: 'shiftEnded'; shiftNumber: number; starCardId: string }
   | { kind: 'artifact'; artifactId: string }
-  | { kind: 'sectorComplete'; sectorId: string };
+  | { kind: 'sectorComplete'; sectorId: string }
+  | { kind: 'radiogram'; text: string };
 
 export interface CareContent {
-  recipes: readonly RecipeDef[];
   rewards: RewardTable;
 }
 
-export const DEFAULT_CARE_CONTENT: CareContent = { recipes: RECIPES, rewards: REWARDS };
+export const DEFAULT_CARE_CONTENT: CareContent = { rewards: REWARDS };
 
 export interface CareResult {
   state: PlayerState;
@@ -89,38 +99,34 @@ export function withResearch(state: PlayerState, amount: number): PlayerState['p
   return { ...state.progress, researchPoints: state.progress.researchPoints + amount };
 }
 
-function applyReplicatorUse(
+function applyGalleyUse(
   state: PlayerState,
-  action: Extract<CareAction, { type: 'replicator/use' }>,
+  action: Extract<CareAction, { type: 'galley/use' }>,
   content: CareContent,
 ): CareResult {
-  const recipe = content.recipes.find((item) => item.id === action.recipeId);
-  if (!recipe) return unchanged(state, [{ kind: 'notice', code: 'unknownRecipe' }]);
+  const item = GALLEY_ITEMS.find((entry) => entry.id === (action.itemId as GalleyItemId));
+  if (!item) return unchanged(state, [{ kind: 'notice', code: 'unknownItem' }]);
 
-  const actionType: CareActionType = 'replicator/use';
+  const actionType: CareActionType = 'galley/use';
   const key = idempotencyKey(state.currentShiftId, actionType);
 
-  // New recipes are journaled once, even when the shift reward is already used.
-  const journalId = `journal-recipe-${recipe.id}`;
-  const isNewRecipe = !state.journalEntries.some((entry) => entry.id === journalId);
-  const journalEntries: JournalEntry[] = isNewRecipe
+  // Each Камбуз item is written to the ship's log once, the first time it is used. Never a meal record.
+  const journalId = `journal-galley-${item.id}`;
+  const isNewItem = !state.journalEntries.some((entry) => entry.id === journalId);
+  const journalEntries: JournalEntry[] = isNewItem
     ? [
         ...state.journalEntries,
-        { id: journalId, type: 'RECIPE', title: recipe.name, body: recipe.description, createdAt: action.now, relatedEntityIds: [recipe.id] },
+        { id: journalId, type: 'GALLEY', title: item.label, body: item.description, createdAt: action.now, relatedEntityIds: [item.id] },
       ]
     : state.journalEntries;
-  const journalEvents: GameEventType[] = isNewRecipe ? ['JOURNAL_ENTRY_ADDED'] : [];
+  const journalEvents: GameEventType[] = isNewItem ? ['JOURNAL_ENTRY_ADDED'] : [];
 
   if (wasRecorded(state, key)) {
-    const next = isNewRecipe ? { ...state, lastSeenAt: action.now, journalEntries } : state;
-    return {
-      state: next,
-      visuals: [reactionVisual('replicatorRepeat', state)],
-      events: journalEvents,
-    };
+    const next = isNewItem ? { ...state, lastSeenAt: action.now, journalEntries } : state;
+    return { state: next, visuals: [reactionVisual('galleyRepeat', state)], events: journalEvents };
   }
 
-  const amount = content.rewards.replicatorFirstUse.researchPoints;
+  const amount = content.rewards.galleyFirstUse.researchPoints;
   const next: PlayerState = {
     ...state,
     lastSeenAt: action.now,
@@ -130,8 +136,8 @@ function applyReplicatorUse(
   };
   return {
     state: next,
-    visuals: [reactionVisual('replicatorUse', state), researchReward(amount)],
-    events: ['REPLICATOR_USED', ...journalEvents],
+    visuals: [reactionVisual('galleyUse', state), researchReward(amount)],
+    events: ['GALLEY_ACTION_COMPLETED', ...journalEvents],
   };
 }
 
@@ -189,6 +195,7 @@ function applyEndShift(
         },
       ];
 
+  // Ending the shift never writes a sleep record: that is only the player's own rhythm entry.
   const next: PlayerState = {
     ...state,
     lastSeenAt: action.now,
@@ -211,8 +218,8 @@ export function applyCareAction(
   content: CareContent = DEFAULT_CARE_CONTENT,
 ): CareResult {
   switch (action.type) {
-    case 'replicator/use':
-      return applyReplicatorUse(state, action, content);
+    case 'galley/use':
+      return applyGalleyUse(state, action, content);
     case 'recirculation/refill':
       return applyRecirculationRefill(state, action, content);
     case 'watch/endShift':

@@ -1,19 +1,20 @@
 // Core domain types. Pure data: no React, no DOM, no storage access.
 // Shape follows 07_Техническая_спецификация.md (PlayerState / Yozi / JournalEntry / ActionRecord).
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
-export type SystemId = 'replicator' | 'recirculation' | 'watch' | 'excursion' | 'holodeck';
+export type SystemId = 'galley' | 'recirculation' | 'watch' | 'excursion' | 'holodeck';
 
 export type ScreenId =
   | 'bridge'
   | 'crew'
-  | 'replicator'
+  | 'galley'
   | 'recirculation'
   | 'watch'
   | 'holodeck'
   | 'map'
-  | 'journal';
+  | 'journal'
+  | 'rhythm';
 
 /** Soft specialisations from GDD "Роли йози". Never derived from player habits. */
 export type YoziRoleKey = 'science' | 'engineering' | 'pilot';
@@ -52,6 +53,26 @@ export interface ActionRecord {
   idempotencyKey: string;
 }
 
+/** Voluntary entries of the 'бортовой журнал ритма'. Never derived from game actions. */
+export type RhythmEventType = 'sleep' | 'meal' | 'fresh_air';
+
+/** Optional, neutral categories for a meal note. No nutrition content. */
+export type MealCategory = 'snack' | 'dish' | 'drink';
+
+export interface RhythmEvent {
+  id: string;
+  type: RhythmEventType;
+  /** When the event is attached to the calendar. Required for every type. */
+  occurredAt: string;
+  /** Sleep only, optional. Both must be known for the record to show a range. */
+  startAt?: string;
+  endAt?: string;
+  category?: MealCategory;
+  note?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface PlayerSettings {
   reducedMotion: 'system' | 'on' | 'off';
 }
@@ -76,6 +97,9 @@ export interface PlayerState {
   crew: YoziState[];
   inventory: string[];
   journalEntries: JournalEntry[];
+  rhythmEvents: RhythmEvent[];
+  /** Sleep event ids whose morning radiogram is waiting to be read, oldest first. */
+  radiogramQueue: string[];
   completedActions: ActionRecord[];
   settings: PlayerSettings;
 }
