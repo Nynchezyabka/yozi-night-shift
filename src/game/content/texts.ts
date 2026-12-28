@@ -4,6 +4,8 @@ export type ReactionKey =
   | 'galleyRepeat'
   | 'rhythmSaved'
   | 'sleepRecorded'
+  | 'sleepStart'
+  | 'sleepEnd'
   | 'recirculationRefill'
   | 'recirculationRepeat'
   | 'expeditionLand'
@@ -25,6 +27,14 @@ const REACTIONS: Record<ReactionKey, Record<PersonalityKey, string>> = {
   rhythmSaved: {
     curious: 'Записано в бортовой журнал. Тетрадь довольно шелестит.',
     calm: 'Записано. Журнал остаётся твоим.',
+  },
+  sleepStart: {
+    curious: 'Корабль гасит огни. Радары перешли в тихий дрейф. Спокойной ночи.',
+    calm: 'Тихой ночи. Свет приглушён, Дерево будет рядом.',
+  },
+  sleepEnd: {
+    curious: 'Доброе утро! Ночные радары что-то поймали. Сейчас расшифрую.',
+    calm: 'Доброе утро. Тихо, светло. Расшифровываю ночной сигнал.',
   },
   sleepRecorded: {
     curious: 'Радары остывают, статика стихла. Ветви ловят что-то далёкое, утром расскажу.',

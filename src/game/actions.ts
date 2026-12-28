@@ -10,10 +10,10 @@ import { GALLEY_ITEMS, type GalleyItemId } from './content/galley';
 import { JOURNAL_TEXT, reactionFor, type ReactionKey } from './content/texts';
 import type { GameEventType } from './events';
 import { currentShiftId } from './state';
-import type { ActionRecord, JournalEntry, PlayerState } from './types';
+import type { ActionRecord, JournalEntry, PlayerState, RhythmEvent } from './types';
 
 export type CareAction =
-  | { type: 'galley/use'; itemId: string; now: string }
+  | { type: 'galley/use'; itemId: string; id: string; now: string }
   | { type: 'recirculation/refill'; now: string }
   | { type: 'watch/endShift'; shiftId: string; now: string };
 
@@ -102,42 +102,30 @@ export function withResearch(state: PlayerState, amount: number): PlayerState['p
 function applyGalleyUse(
   state: PlayerState,
   action: Extract<CareAction, { type: 'galley/use' }>,
-  content: CareContent,
 ): CareResult {
   const item = GALLEY_ITEMS.find((entry) => entry.id === (action.itemId as GalleyItemId));
   if (!item) return unchanged(state, [{ kind: 'notice', code: 'unknownItem' }]);
+  // Same id twice (double tap): nothing changes.
+  if (state.rhythmEvents.some((event) => event.id === action.id)) return unchanged(state, []);
 
-  const actionType: CareActionType = 'galley/use';
-  const key = idempotencyKey(state.currentShiftId, actionType);
-
-  // Each Камбуз item is written to the ship's log once, the first time it is used. Never a meal record.
-  const journalId = `journal-galley-${item.id}`;
-  const isNewItem = !state.journalEntries.some((entry) => entry.id === journalId);
-  const journalEntries: JournalEntry[] = isNewItem
-    ? [
-        ...state.journalEntries,
-        { id: journalId, type: 'GALLEY', title: item.label, body: item.description, createdAt: action.now, relatedEntityIds: [item.id] },
-      ]
-    : state.journalEntries;
-  const journalEvents: GameEventType[] = isNewItem ? ['JOURNAL_ENTRY_ADDED'] : [];
-
-  if (wasRecorded(state, key)) {
-    const next = isNewItem ? { ...state, lastSeenAt: action.now, journalEntries } : state;
-    return { state: next, visuals: [reactionVisual('galleyRepeat', state)], events: journalEvents };
-  }
-
-  const amount = content.rewards.galleyFirstUse.researchPoints;
+  // A press is a real diary record with the current time (ред. 4, D-096). No research points for food (D-097).
+  const record: RhythmEvent = {
+    id: action.id,
+    type: 'meal',
+    occurredAt: action.now,
+    category: item.category,
+    createdAt: action.now,
+    updatedAt: action.now,
+  };
   const next: PlayerState = {
     ...state,
     lastSeenAt: action.now,
-    progress: withResearch(state, amount),
-    completedActions: [...state.completedActions, makeRecord(state, actionType, action.now, [`research:${key}`])],
-    journalEntries,
+    rhythmEvents: [...state.rhythmEvents, record],
   };
   return {
     state: next,
-    visuals: [reactionVisual('galleyUse', state), researchReward(amount)],
-    events: ['GALLEY_ACTION_COMPLETED', ...journalEvents],
+    visuals: [reactionVisual('galleyUse', state)],
+    events: ['GALLEY_ACTION_COMPLETED', 'RHYTHM_EVENT_ADDED'],
   };
 }
 
@@ -219,7 +207,7 @@ export function applyCareAction(
 ): CareResult {
   switch (action.type) {
     case 'galley/use':
-      return applyGalleyUse(state, action, content);
+      return applyGalleyUse(state, action);
     case 'recirculation/refill':
       return applyRecirculationRefill(state, action, content);
     case 'watch/endShift':

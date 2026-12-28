@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyCareAction, hasCompletedThisShift, type CareContent } from '../actions';
+import { applyCareAction, type CareContent } from '../actions';
 import { REWARDS } from '../content/config';
 import { GALLEY_ITEMS } from '../content/galley';
 import { createNewPlayerState, reduce } from '../state';
@@ -16,8 +16,8 @@ function startState(): PlayerState {
 const FIRST_ITEM = GALLEY_ITEMS[0]!.id;
 const SECOND_ITEM = GALLEY_ITEMS[1]!.id;
 
-function galley(state: PlayerState, itemId: string = FIRST_ITEM, now = NOW) {
-  return applyCareAction(state, { type: 'galley/use', itemId, now });
+function galley(state: PlayerState, itemId: string = FIRST_ITEM, id = `rec-${state.rhythmEvents.length + 1}`, now = NOW) {
+  return applyCareAction(state, { type: 'galley/use', itemId, id, now });
 }
 function refill(state: PlayerState, now = NOW) {
   return applyCareAction(state, { type: 'recirculation/refill', now });
@@ -26,57 +26,46 @@ function endShift(state: PlayerState, shiftId = state.currentShiftId, now = NOW)
   return applyCareAction(state, { type: 'watch/endShift', shiftId, now });
 }
 
-describe('Камбуз Дерева reward', () => {
-  it('grants one shift reward and journals the item once', () => {
+describe('Камбуз Дерева: each press is a diary record (ред. 4)', () => {
+  it('a press writes a meal record with the current time and a reaction', () => {
     const result = galley(startState());
-    expect(result.state.progress.researchPoints).toBe(REWARDS.galleyFirstUse.researchPoints);
-    expect(result.state.completedActions).toHaveLength(1);
-    expect(result.state.journalEntries.map((entry) => entry.relatedEntityIds[0])).toEqual([FIRST_ITEM]);
-    expect(result.events).toEqual(['GALLEY_ACTION_COMPLETED', 'JOURNAL_ENTRY_ADDED']);
-    expect(result.visuals.some((visual) => visual.kind === 'reward')).toBe(true);
+    expect(result.state.rhythmEvents).toHaveLength(1);
+    const record = result.state.rhythmEvents[0]!;
+    expect(record.type).toBe('meal');
+    expect(record.occurredAt).toBe(NOW);
+    expect(record.category).toBe(GALLEY_ITEMS[0]!.category);
+    expect(result.visuals.some((visual) => visual.kind === 'reaction')).toBe(true);
+    expect(result.events).toContain('RHYTHM_EVENT_ADDED');
   });
 
-  it('does not duplicate rewards or journal entries on rapid repeated presses', () => {
+  it('several presses in a day are several records (no shift lock)', () => {
     let state = startState();
-    for (let i = 0; i < 10; i += 1) state = galley(state).state;
-    expect(state.progress.researchPoints).toBe(REWARDS.galleyFirstUse.researchPoints);
-    expect(state.completedActions).toHaveLength(1);
-    expect(state.journalEntries).toHaveLength(1);
+    state = galley(state, FIRST_ITEM, 'a').state;
+    state = galley(state, SECOND_ITEM, 'b').state;
+    state = galley(state, FIRST_ITEM, 'c', LATER).state;
+    expect(state.rhythmEvents.map((event) => event.id)).toEqual(['a', 'b', 'c']);
+    expect(state.rhythmEvents[1]?.category).toBe(GALLEY_ITEMS[1]!.category);
   });
 
-  it('answers a repeated press with a reaction only and returns the same state', () => {
-    const first = galley(startState());
-    const repeat = galley(first.state);
-    expect(repeat.state).toBe(first.state);
-    expect(repeat.visuals.every((visual) => visual.kind === 'reaction')).toBe(true);
-    expect(repeat.events).toEqual([]);
+  it('the same id twice (double tap) writes once', () => {
+    const once = galley(startState(), FIRST_ITEM, 'same').state;
+    const twice = galley(once, FIRST_ITEM, 'same');
+    expect(twice.state).toBe(once);
+    expect(twice.events).toEqual([]);
   });
 
-  it('journals another item even when the shift reward is already used', () => {
-    const first = galley(startState(), FIRST_ITEM);
-    const second = galley(first.state, SECOND_ITEM);
-    expect(second.state.progress.researchPoints).toBe(REWARDS.galleyFirstUse.researchPoints);
-    expect(second.state.journalEntries).toHaveLength(2);
-    expect(second.events).toEqual(['JOURNAL_ENTRY_ADDED']);
+  it('gives no research points: food does not reward progress (D-097)', () => {
+    let state = startState();
+    for (let i = 0; i < 5; i += 1) state = galley(state, FIRST_ITEM, `x${i}`).state;
+    expect(state.progress.researchPoints).toBe(0);
+    expect(state.completedActions).toEqual([]);
   });
 
-  it('never writes a rhythm (real meal) record', () => {
-    const result = galley(startState());
-    expect(result.state.rhythmEvents).toEqual([]);
-    expect(result.state.radiogramQueue).toEqual([]);
-  });
-
-  it('ignores an unknown item without changing state', () => {
+  it('an unknown item gives a notice and changes nothing', () => {
     const state = startState();
-    const result = galley(state, 'item-does-not-exist');
+    const result = galley(state, 'item-does-not-exist', 'z');
     expect(result.state).toBe(state);
     expect(result.visuals).toEqual([{ kind: 'notice', code: 'unknownItem' }]);
-  });
-
-  it('grants the reward again in a new shift', () => {
-    const ended = endShift(startState()).state;
-    const next = galley(ended).state;
-    expect(next.progress.researchPoints).toBe(REWARDS.shiftEnd.researchPoints + REWARDS.galleyFirstUse.researchPoints);
   });
 });
 
@@ -86,14 +75,12 @@ describe('recirculation reward', () => {
     for (let i = 0; i < 5; i += 1) state = refill(state).state;
     expect(state.progress.researchPoints).toBe(REWARDS.recirculationRefill.researchPoints);
     expect(state.completedActions).toHaveLength(1);
-    expect(hasCompletedThisShift(state, 'recirculation/refill')).toBe(true);
   });
 });
 
 describe('ending the shift', () => {
   it('advances the shift, grants the star card and research, and journals the shift', () => {
     let state = startState();
-    state = galley(state).state;
     state = refill(state).state;
     const result = endShift(state);
     const next = result.state;
@@ -102,13 +89,11 @@ describe('ending the shift', () => {
     expect(next.currentShiftId).toBe('shift-0002');
     expect(next.inventory).toContain('star-card-0001');
     expect(next.journalEntries.some((entry) => entry.id === 'journal-shift-0001')).toBe(true);
-    expect(next.progress.researchPoints).toBe(
-      REWARDS.galleyFirstUse.researchPoints + REWARDS.recirculationRefill.researchPoints + REWARDS.shiftEnd.researchPoints,
-    );
+    expect(next.progress.researchPoints).toBe(REWARDS.recirculationRefill.researchPoints + REWARDS.shiftEnd.researchPoints);
     expect(result.visuals).toContainEqual({ kind: 'shiftEnded', shiftNumber: 1, starCardId: 'star-card-0001' });
   });
 
-  it('does not write a sleep record: ending a shift is not a rhythm entry', () => {
+  it('ending a shift does not create diary records', () => {
     const result = endShift(startState());
     expect(result.state.rhythmEvents).toEqual([]);
     expect(result.state.radiogramQueue).toEqual([]);
@@ -131,23 +116,22 @@ describe('ending the shift', () => {
 describe('no penalties and no decreasing values', () => {
   it('a long gap changes no progress', () => {
     let state = startState();
-    state = galley(state).state;
+    state = refill(state).state;
     state = endShift(state).state;
     const afterGap = reduce(state, { type: 'session/visit', now: LATER });
     expect(afterGap.progress).toEqual(state.progress);
-    expect(afterGap.crew).toEqual(state.crew);
     expect(afterGap.inventory).toEqual(state.inventory);
     expect(afterGap.journalEntries).toEqual(state.journalEntries);
   });
 
-  it('later actions never reduce research or lose star cards', () => {
+  it('research never decreases across mixed actions', () => {
     let state = startState();
     let previous = 0;
     const steps = [
       (s: PlayerState) => galley(s).state,
       (s: PlayerState) => refill(s).state,
       (s: PlayerState) => endShift(s).state,
-      (s: PlayerState) => galley(s, SECOND_ITEM, LATER).state,
+      (s: PlayerState) => galley(s, SECOND_ITEM, 'late', LATER).state,
       (s: PlayerState) => endShift(s, s.currentShiftId, LATER).state,
     ];
     for (const step of steps) {
@@ -162,10 +146,9 @@ describe('no penalties and no decreasing values', () => {
 describe('content independence', () => {
   it('the engine works with injected rewards', () => {
     const custom: CareContent = {
-      rewards: { ...REWARDS, galleyFirstUse: { researchPoints: 5 } },
+      rewards: { ...REWARDS, recirculationRefill: { researchPoints: 5 } },
     };
-    const result = applyCareAction(startState(), { type: 'galley/use', itemId: FIRST_ITEM, now: NOW }, custom);
+    const result = applyCareAction(startState(), { type: 'recirculation/refill', now: NOW }, custom);
     expect(result.state.progress.researchPoints).toBe(5);
-    expect(result.state.journalEntries[0]?.type).toBe('GALLEY');
   });
 });

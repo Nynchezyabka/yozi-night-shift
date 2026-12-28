@@ -684,3 +684,74 @@ body::after {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--line);
 }
+
+/* ---- Ред. 4: живой мостик, пар на камбузе, дневник ---- */
+.yozi--breathing {
+  display: inline-block;
+  animation: yozi-breathe 4.2s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.yozi--asleep {
+  display: inline-block;
+  position: relative;
+  filter: brightness(0.72) saturate(0.8);
+  transform: translateY(4px);
+  transition: filter 1.2s ease, transform 1.2s ease;
+}
+.zzz {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--accent, #f5d68a);
+  opacity: 0.85;
+  animation: zzz-float 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.galley__steam {
+  position: relative;
+  height: 0;
+}
+.galley__steam[data-active='true']::before,
+.galley__steam[data-active='true']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  transform: translateX(-50%);
+  animation: steam-rise 1.6s ease-out forwards;
+}
+.galley__steam[data-active='true']::after {
+  margin-left: 14px;
+  animation-delay: 0.3s;
+}
+@keyframes yozi-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+@keyframes zzz-float {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+@keyframes steam-rise {
+  0% { transform: translate(-50%, 0) scale(0.6); opacity: 0.9; }
+  100% { transform: translate(-50%, -48px) scale(1.6); opacity: 0; }
+}
+.diary__list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.diary__item { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
+.diary__line { font-weight: 600; }
+.diary__note, .diary__last { font-size: 0.85rem; opacity: 0.8; margin: 0; }
+.diary__actions { margin-top: 4px; }
+.diary__form { margin-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .yozi--breathing, .zzz, .galley__steam[data-active='true']::before, .galley__steam[data-active='true']::after {
+    animation: none !important;
+  }
+  .yozi--asleep { transition: none; }
+}

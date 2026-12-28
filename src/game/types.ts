@@ -14,7 +14,7 @@ export type ScreenId =
   | 'holodeck'
   | 'map'
   | 'journal'
-  | 'rhythm';
+  ;
 
 /** Soft specialisations from GDD "Роли йози". Never derived from player habits. */
 export type YoziRoleKey = 'science' | 'engineering' | 'pilot';

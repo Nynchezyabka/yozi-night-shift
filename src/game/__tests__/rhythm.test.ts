@@ -10,6 +10,7 @@ import type { PlayerState } from '../types';
 const NOW = '2026-12-26T21:00:00.000Z';
 const SLEEP_START = '2026-12-26T22:00:00.000Z';
 const SLEEP_END = '2026-12-27T06:30:00.000Z';
+const LATER = '2026-12-27T07:00:00.000Z';
 
 function startState(): PlayerState {
   return createNewPlayerState({ now: NOW, playerId: 'player-test' });
@@ -18,7 +19,7 @@ function startState(): PlayerState {
 const sleepDraft: RhythmDraft = { type: 'sleep', occurredAt: SLEEP_END, startAt: SLEEP_START, endAt: SLEEP_END };
 const mealDraft: RhythmDraft = { type: 'meal', occurredAt: NOW, category: 'dish', note: '  суп  ' };
 
-describe('rhythm journal: add', () => {
+describe('diary: add', () => {
   it('stores several meals in one day as separate records', () => {
     let state = startState();
     state = applyRhythmAction(state, { type: 'rhythm/add', id: 'm1', draft: mealDraft, now: NOW }).state;
@@ -29,7 +30,7 @@ describe('rhythm journal: add', () => {
     expect(state.rhythmEvents[1]?.category).toBe('snack');
   });
 
-  it('a sleep record queues one radiogram, meals and walks do not', () => {
+  it('a closed sleep queues one radiogram, meals and walks do not', () => {
     let state = startState();
     state = applyRhythmAction(state, { type: 'rhythm/add', id: 'm1', draft: mealDraft, now: NOW }).state;
     state = applyRhythmAction(state, { type: 'rhythm/add', id: 'f1', draft: { type: 'fresh_air', occurredAt: NOW }, now: NOW }).state;
@@ -55,16 +56,62 @@ describe('rhythm journal: add', () => {
     expect(result.state.completedActions).toEqual(state.completedActions);
   });
 
-  it('a game action never creates a rhythm record', () => {
+  it('a Камбуз press is a diary record, but ending a shift is not', () => {
     let state = startState();
-    state = applyCareAction(state, { type: 'galley/use', itemId: 'warm_drink', now: NOW }).state;
+    state = applyCareAction(state, { type: 'galley/use', itemId: 'warm_drink', id: 'g1', now: NOW }).state;
+    expect(state.rhythmEvents.map((event) => event.type)).toEqual(['meal']);
     state = applyCareAction(state, { type: 'watch/endShift', shiftId: state.currentShiftId, now: NOW }).state;
-    expect(state.rhythmEvents).toEqual([]);
+    expect(state.rhythmEvents).toHaveLength(1);
     expect(state.radiogramQueue).toEqual([]);
   });
 });
 
-describe('rhythm journal: validation', () => {
+describe('sleep by taps (D-098)', () => {
+  it('«Иду спать» opens a sleep with no radiogram yet; a second tap does nothing', () => {
+    const start = applyRhythmAction(startState(), { type: 'sleep/start', id: 'night-1', now: NOW });
+    const state = start.state;
+    expect(state.rhythmEvents[0]).toMatchObject({ type: 'sleep', startAt: NOW });
+    expect(state.rhythmEvents[0]?.endAt).toBeUndefined();
+    expect(state.radiogramQueue).toEqual([]);
+    const again = applyRhythmAction(state, { type: 'sleep/start', id: 'night-2', now: LATER });
+    expect(again.state).toBe(state);
+  });
+
+  it('«Доброе утро» closes the open sleep and queues exactly one radiogram', () => {
+    let state = applyRhythmAction(startState(), { type: 'sleep/start', id: 'night-1', now: NOW }).state;
+    const wake = applyRhythmAction(state, { type: 'sleep/end', now: SLEEP_END });
+    expect(wake.state.rhythmEvents[0]?.endAt).toBe(SLEEP_END);
+    expect(wake.state.radiogramQueue).toEqual(['night-1']);
+    expect(wake.visuals.some((visual) => visual.kind === 'reaction')).toBe(true);
+  });
+
+  it('a second «Доброе утро» without a new sleep is recorded as its own wake-up', () => {
+    let state = applyRhythmAction(startState(), { type: 'sleep/start', id: 'night-1', now: NOW }).state;
+    state = applyRhythmAction(state, { type: 'sleep/end', now: SLEEP_END }).state;
+    const again = applyRhythmAction(state, { type: 'sleep/end', now: LATER });
+    expect(again.state.radiogramQueue).toHaveLength(2);
+    expect(again.state.rhythmEvents.filter((event) => event.type === 'sleep')).toHaveLength(2);
+  });
+
+  it('a morning without an evening tap is still recorded, without blame', () => {
+    const result = applyRhythmAction(startState(), { type: 'sleep/end', now: SLEEP_END });
+    expect(result.state.rhythmEvents).toHaveLength(1);
+    expect(result.state.rhythmEvents[0]).toMatchObject({ type: 'sleep', endAt: SLEEP_END });
+    expect(result.state.radiogramQueue).toHaveLength(1);
+  });
+
+  it('an open sleep added by hand does not queue a radiogram before the morning', () => {
+    const state = applyRhythmAction(startState(), {
+      type: 'rhythm/add',
+      id: 'manual-open',
+      draft: { type: 'sleep', occurredAt: NOW, startAt: NOW },
+      now: NOW,
+    }).state;
+    expect(state.radiogramQueue).toEqual([]);
+  });
+});
+
+describe('diary: validation', () => {
   it('rejects an invalid time', () => {
     const state = startState();
     const result = applyRhythmAction(state, { type: 'rhythm/add', id: 'x', draft: { type: 'meal', occurredAt: 'not-a-date' }, now: NOW });
@@ -76,7 +123,7 @@ describe('rhythm journal: validation', () => {
     expect(validateDraft({ ...sleepDraft, startAt: SLEEP_END, endAt: SLEEP_START })).toBe('rhythmInvalidRange');
   });
 
-  it('rejects an overlong note and trims a normal one', () => {
+  it('rejects an overlong note and accepts a normal one', () => {
     expect(validateDraft({ type: 'meal', occurredAt: NOW, note: 'а'.repeat(RHYTHM_NOTE_MAX_LENGTH + 1) })).toBe('rhythmNoteTooLong');
     expect(validateDraft({ type: 'meal', occurredAt: NOW, note: 'а'.repeat(RHYTHM_NOTE_MAX_LENGTH) })).toBeNull();
   });
@@ -87,10 +134,9 @@ describe('rhythm journal: validation', () => {
   });
 });
 
-describe('rhythm journal: update and delete', () => {
+describe('diary: update and delete', () => {
   it('edits a record in place and keeps its creation time', () => {
-    let state = startState();
-    state = applyRhythmAction(state, { type: 'rhythm/add', id: 'm1', draft: mealDraft, now: NOW }).state;
+    let state = applyRhythmAction(startState(), { type: 'rhythm/add', id: 'm1', draft: mealDraft, now: NOW }).state;
     const later = '2026-12-26T22:00:00.000Z';
     const updated = applyRhythmAction(state, { type: 'rhythm/update', id: 'm1', draft: { ...mealDraft, category: 'drink' }, now: later }).state;
     const record = updated.rhythmEvents[0]!;
@@ -101,16 +147,14 @@ describe('rhythm journal: update and delete', () => {
   });
 
   it('does not allow changing the type of a record', () => {
-    let state = startState();
-    state = applyRhythmAction(state, { type: 'rhythm/add', id: 'm1', draft: mealDraft, now: NOW }).state;
+    const state = applyRhythmAction(startState(), { type: 'rhythm/add', id: 'm1', draft: mealDraft, now: NOW }).state;
     const result = applyRhythmAction(state, { type: 'rhythm/update', id: 'm1', draft: { type: 'fresh_air', occurredAt: NOW }, now: NOW });
     expect(result.visuals).toEqual([{ kind: 'notice', code: 'rhythmTypeLocked' }]);
     expect(result.state.rhythmEvents[0]?.type).toBe('meal');
   });
 
   it('deleting a sleep record also removes its unread radiogram', () => {
-    let state = startState();
-    state = applyRhythmAction(state, { type: 'rhythm/add', id: 's1', draft: sleepDraft, now: NOW }).state;
+    let state = applyRhythmAction(startState(), { type: 'rhythm/add', id: 's1', draft: sleepDraft, now: NOW }).state;
     state = applyRhythmAction(state, { type: 'rhythm/delete', id: 's1', now: NOW }).state;
     expect(state.rhythmEvents).toEqual([]);
     expect(state.radiogramQueue).toEqual([]);
@@ -126,8 +170,7 @@ describe('rhythm journal: update and delete', () => {
 
 describe('morning radiogram', () => {
   it('reading gives the text, journals it once and rewards once per sleep record', () => {
-    let state = startState();
-    state = applyRhythmAction(state, { type: 'rhythm/add', id: 's1', draft: sleepDraft, now: NOW }).state;
+    let state = applyRhythmAction(startState(), { type: 'rhythm/add', id: 's1', draft: sleepDraft, now: NOW }).state;
     const before = state.progress.researchPoints;
     const read = applyRhythmAction(state, { type: 'radiogram/read', now: NOW });
     expect(read.state.radiogramQueue).toEqual([]);
@@ -151,10 +194,11 @@ describe('morning radiogram', () => {
 });
 
 describe('play router and persistence', () => {
-  it('routes rhythm actions through applyPlayAction', () => {
-    const state = startState();
-    const result = applyPlayAction(state, { type: 'rhythm/add', id: 'm1', draft: mealDraft, now: NOW });
+  it('routes rhythm and sleep actions through applyPlayAction', () => {
+    const result = applyPlayAction(startState(), { type: 'rhythm/add', id: 'm1', draft: mealDraft, now: NOW });
     expect(result.state.rhythmEvents).toHaveLength(1);
+    const asleep = applyPlayAction(startState(), { type: 'sleep/start', id: 'n1', now: NOW });
+    expect(asleep.state.rhythmEvents[0]?.type).toBe('sleep');
   });
 
   it('a v2 save migrates to v3 with empty rhythm and radiogram lists', () => {
@@ -167,9 +211,8 @@ describe('play router and persistence', () => {
     expect(migrated.radiogramQueue).toEqual([]);
   });
 
-  it('rhythm records survive a save and load round-trip', () => {
-    let state = startState();
-    state = applyRhythmAction(state, { type: 'rhythm/add', id: 's1', draft: sleepDraft, now: NOW }).state;
+  it('diary records survive a save and load round-trip', () => {
+    const state = applyRhythmAction(startState(), { type: 'rhythm/add', id: 's1', draft: sleepDraft, now: NOW }).state;
     const memory = new Map<string, string>();
     const storage: KeyValueStorage = {
       getItem: (key) => memory.get(key) ?? null,

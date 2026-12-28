@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { hasCompletedThisShift, type CareAction, type Visual } from '../../game/actions';
+import type { CareAction, Visual } from '../../game/actions';
 import { GALLEY_ITEMS } from '../../game/content/galley';
 import type { PlayerState } from '../../game/types';
-import { UI_COPY } from '../../content/copy';
 import { ROZITTA_LINES } from '../../content/quotes';
-import { messageFrom, rewardFrom } from '../visuals';
+import { messageFrom } from '../visuals';
 import { Panel } from '../components/Panel';
 import { Rozitta } from '../components/Rozitta';
 
@@ -15,31 +14,36 @@ interface GalleyScreenProps {
 
 const nowIso = () => new Date().toISOString();
 
-/** Камбуз Дерева: four quick crew actions. Each press gives a reaction; the shift reward is granted once. */
-export function GalleyScreen({ state, perform }: GalleyScreenProps) {
-  const [reply, setReply] = useState<string>(ROZITTA_LINES.galleyIntro);
-  const [reward, setReward] = useState<string | null>(null);
-  const rewarded = hasCompletedThisShift(state, 'galley/use');
+function newId(): string {
+  const cryptoApi = globalThis.crypto as Crypto | undefined;
+  return cryptoApi?.randomUUID ? cryptoApi.randomUUID() : `rec-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
 
-  function choose(itemId: string) {
-    const visuals = perform({ type: 'galley/use', itemId, now: nowIso() });
+/** Камбуз Дерева: four warm buttons. Each press is a diary record with the current time, plus a reaction. */
+export function GalleyScreen({ perform }: GalleyScreenProps) {
+  const [reply, setReply] = useState<string>(ROZITTA_LINES.galleyIntro);
+  const [steam, setSteam] = useState(0);
+  const [last, setLast] = useState<string | null>(null);
+
+  function choose(itemId: string, label: string) {
+    const now = nowIso();
+    const visuals = perform({ type: 'galley/use', itemId, id: newId(), now });
     setReply(messageFrom(visuals) ?? ROZITTA_LINES.galleyIntro);
-    setReward(rewardFrom(visuals));
+    setSteam((n) => n + 1);
+    const time = new Date(now).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    setLast(`${time} — ${label}`);
   }
 
   return (
     <div className="stack">
-      <Rozitta message={reply} mood={reward ? 'happy' : 'idle'} />
+      <Rozitta message={reply} mood={last ? 'happy' : 'idle'} />
 
-      <Panel title={UI_COPY.galley.title}>
-        <p className="yozi-card__meta" style={{ margin: '0 0 10px' }}>
-          {rewarded ? UI_COPY.galley.rewardDone : UI_COPY.galley.rewardFirst}
-        </p>
-
+      <Panel title="Камбуз Дерева">
+        <div className="galley__steam" key={steam} aria-hidden="true" data-active={steam > 0 ? 'true' : 'false'} />
         <ul className="recipes">
           {GALLEY_ITEMS.map((item) => (
             <li key={item.id}>
-              <button type="button" className="recipe" onClick={() => choose(item.id)}>
+              <button type="button" className="recipe" onClick={() => choose(item.id, item.label)}>
                 <span className="recipe__name">{item.label}</span>
                 <span className="recipe__desc">{item.hint}</span>
               </button>
@@ -48,10 +52,9 @@ export function GalleyScreen({ state, perform }: GalleyScreenProps) {
         </ul>
 
         <p className="yozi-card__meta" style={{ margin: '10px 0 0' }} aria-live="polite">
-          {reward ?? UI_COPY.galley.journalNote}
+          {last ? `Записано в дневник: ${last}` : 'Каждое нажатие сразу попадает в бортовой дневник.'}
         </p>
       </Panel>
-
     </div>
   );
 }

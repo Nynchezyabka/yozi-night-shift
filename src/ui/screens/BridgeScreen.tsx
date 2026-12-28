@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { GAME_CONFIG, SYSTEMS, isSystemAvailable } from '../../game/content/config';
 import { ROLES } from '../../game/content/yozi';
 import { sectorViews } from '../../game/exploration';
-import type { Visual } from '../../game/actions';
+import type { CareAction, Visual } from '../../game/actions';
 import type { RhythmAction } from '../../game/rhythm';
 import type { PlayerState, ScreenId } from '../../game/types';
 import { ROZITTA_LINES } from '../../content/quotes';
@@ -13,14 +13,20 @@ import { Panel } from '../components/Panel';
 import { Rozitta } from '../components/Rozitta';
 import { ShipTree } from '../components/ShipTree';
 import { YoziAvatar } from '../components/YoziAvatar';
+import { DiaryPanel } from '../components/DiaryPanel';
 
 interface BridgeScreenProps {
   state: PlayerState;
   onNavigate: (screen: ScreenId) => void;
-  perform: (action: RhythmAction) => Visual[];
+  perform: (action: RhythmAction | CareAction) => Visual[];
 }
 
 const nowIso = () => new Date().toISOString();
+
+function newId(): string {
+  const cryptoApi = globalThis.crypto as Crypto | undefined;
+  return cryptoApi?.randomUUID ? cryptoApi.randomUUID() : `rec-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
 
 /** Bridge: ship and crew first, then the available actions, then progress. Order follows 05 hierarchy. */
 export function BridgeScreen({ state, onNavigate, perform }: BridgeScreenProps) {
@@ -37,11 +43,26 @@ export function BridgeScreen({ state, onNavigate, perform }: BridgeScreenProps) 
     if (text) setRadiogram(text);
   }
 
-  const greeting = unread
-    ? ROZITTA_LINES.radiogramWaiting
-    : state.progress.shiftsCompleted > 0
-      ? ROZITTA_LINES.bridgeGreeting
-      : ROZITTA_LINES.bridgeFirstVisit;
+  // A sleep is open when «Иду спать» was tapped and «Доброе утро» has not been tapped yet (D-098).
+  const asleep = state.rhythmEvents.some((event) => event.type === 'sleep' && event.startAt && !event.endAt);
+
+  function sleepStart() {
+    perform({ type: 'sleep/start', id: newId(), now: nowIso() });
+  }
+  function sleepEnd() {
+    perform({ type: 'sleep/end', now: nowIso() });
+  }
+  function walk() {
+    perform({ type: 'rhythm/add', id: newId(), draft: { type: 'fresh_air', occurredAt: nowIso() }, now: nowIso() });
+  }
+
+  const greeting = asleep
+    ? ROZITTA_LINES.sleeping
+    : unread
+      ? ROZITTA_LINES.radiogramWaiting
+      : state.progress.shiftsCompleted > 0
+        ? ROZITTA_LINES.bridgeGreeting
+        : ROZITTA_LINES.bridgeFirstVisit;
 
   return (
     <div className="stack">
@@ -84,7 +105,10 @@ export function BridgeScreen({ state, onNavigate, perform }: BridgeScreenProps) 
       <Panel title={UI_COPY.bridge.crewTitle}>
         {starter ? (
           <div className="yozi-card">
-            <YoziAvatar yozi={starter} />
+            <span className={asleep ? 'yozi--asleep' : 'yozi--breathing'}>
+              <YoziAvatar yozi={starter} />
+              {asleep ? <span className="zzz" aria-hidden="true">z Z</span> : null}
+            </span>
             <span>
               <span className="yozi-card__name" style={{ display: 'block' }}>
                 {starter.name}
@@ -134,15 +158,22 @@ export function BridgeScreen({ state, onNavigate, perform }: BridgeScreenProps) 
         </ul>
       </Panel>
 
-      <Panel title={UI_COPY.bridge.rhythmTitle}>
+      <Panel title={UI_COPY.bridge.ritualsTitle}>
         <p className="yozi-card__meta" style={{ margin: '0 0 10px' }}>
-          {UI_COPY.bridge.rhythmHint}
+          {asleep ? UI_COPY.bridge.asleepHint : UI_COPY.bridge.ritualsHint}
         </p>
         <div className="row-actions">
-          <Button variant="secondary" onClick={() => onNavigate('rhythm')}>
-            {UI_COPY.bridge.rhythmOpen}
-          </Button>
+          {asleep ? (
+            <Button variant="primary" onClick={sleepEnd}>{UI_COPY.bridge.wakeUp}</Button>
+          ) : (
+            <Button variant="primary" onClick={sleepStart}>{UI_COPY.bridge.sleepStart}</Button>
+          )}
+          <Button variant="secondary" onClick={walk}>{UI_COPY.bridge.walk}</Button>
         </div>
+      </Panel>
+
+      <Panel>
+        <DiaryPanel state={state} perform={perform} />
       </Panel>
 
       <Panel title={UI_COPY.bridge.progressTitle}>

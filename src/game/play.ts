@@ -34,6 +34,8 @@ export function applyPlayAction(
     case 'recirculation/refill':
     case 'watch/endShift':
       return applyCareAction(state, action, content.care);
+    case 'sleep/start':
+    case 'sleep/end':
     case 'rhythm/add':
     case 'rhythm/update':
     case 'rhythm/delete':

@@ -1,5 +1,5 @@
-# Stage 2 acceptance (08 v0.3): real events and game actions are separate; several meals per day are kept;
-# a sleep record does not come from ending a shift; skipped days create no negative change.
+# Stage 2 (ред. 4): one warm screen. Камбуз presses write diary records; «Иду спать» / «Доброе утро»
+# open and close a sleep by taps; the radiogram comes after the morning tap; food and sleep give no research points.
 import json, re
 from playwright.sync_api import sync_playwright, expect
 
@@ -22,75 +22,55 @@ with sync_playwright() as p:
     page.get_by_role("button", name="Пропустить").click()
     page.get_by_role("button", name="На мостик").click()
     expect(page.get_by_role("heading", name="Системы корабля")).to_be_visible()
-    r["bridge_has_rhythm_entry"] = page.get_by_role("button", name="Записи ритма").count() == 1
+    r["no_separate_rhythm_screen"] = page.get_by_role("button", name="Записи ритма").count() == 0
+    r["diary_on_bridge"] = page.get_by_role("heading", name="Бортовой дневник").count() == 1
 
-    # --- Камбуз Дерева: four actions, reward once per shift, each first use journaled ---
+    # --- Камбуз: presses are diary records, no research ---
+    base_research = save(page)["progress"]["researchPoints"]
     page.get_by_role("button", name=re.compile("Камбуз Дерева")).click()
     expect(page.get_by_role("heading", name="Камбуз Дерева")).to_be_visible()
-    r["galley_action_count"] = page.locator("button.recipe").count()
+    r["galley_buttons"] = page.locator("button.recipe").count()
     page.get_by_role("button", name=re.compile("Что-то тёплое")).click()
-    expect(page.get_by_text("Прогресс исследований +1")).to_be_visible()
-    page.screenshot(path=f"{OUT}/06_galley_reward.png", full_page=True)
-    for _ in range(3):
-        page.get_by_role("button", name=re.compile("Что-то тёплое")).click()
-        page.wait_for_timeout(300)
-    s = save(page)
-    r["research_after_repeat_galley"] = s["progress"]["researchPoints"]
-    r["journal_after_repeat_galley"] = len(s["journalEntries"])
-    r["galley_wrote_no_rhythm_record"] = len(s["rhythmEvents"]) == 0
-    page.get_by_role("button", name=re.compile("Быстрый перекус")).click()
     page.wait_for_timeout(200)
-    r["journal_after_second_item"] = len(save(page)["journalEntries"])
+    page.get_by_role("button", name=re.compile("Перекус")).click()
+    page.wait_for_timeout(200)
+    page.get_by_role("button", name=re.compile("Сытная еда")).click()
+    page.wait_for_timeout(200)
+    page.screenshot(path=f"{OUT}/06_galley_press.png", full_page=True)
+    s = save(page)
+    r["meal_records_after_three_presses"] = len([e for e in s["rhythmEvents"] if e["type"] == "meal"])
+    r["research_unchanged_by_food"] = s["progress"]["researchPoints"] == base_research
     page.get_by_role("button", name="← На мостик").click()
 
-    # --- Бортовой журнал ритма: several meals + a sleep record; no evaluations ---
-    page.get_by_role("button", name="Записи ритма").click()
-    expect(page.get_by_role("heading", name="Бортовой журнал ритма")).to_be_visible()
-    page.get_by_role("button", name="Еда", exact=True).click()
-    page.get_by_role("button", name="Сохранить").click()
+    # --- Sleep by taps ---
+    page.get_by_role("button", name="Иду спать").click()
     page.wait_for_timeout(200)
-    page.get_by_role("button", name="Сохранить").click()
-    page.wait_for_timeout(200)
-    page.get_by_role("button", name="Сон", exact=True).click()
-    page.get_by_label("Начало сна (необязательно)").fill("2026-12-26T22:00")
-    page.get_by_label("Конец сна (необязательно)").fill("2026-12-27T06:30")
-    page.get_by_role("button", name="Сохранить").click()
+    r["sleep_open_after_tap"] = len([e for e in save(page)["rhythmEvents"] if e["type"] == "sleep" and e.get("startAt") and not e.get("endAt")])
+    r["tisha_asleep_class"] = page.locator(".yozi--asleep").count() > 0
+    r["radiogram_queue_before_morning"] = len(save(page)["radiogramQueue"])
+    page.screenshot(path=f"{OUT}/11_bridge_asleep.png", full_page=True)
+    page.get_by_role("button", name="Доброе утро").click()
     page.wait_for_timeout(200)
     s = save(page)
-    r["meal_records_saved"] = len([e for e in s["rhythmEvents"] if e["type"] == "meal"])
-    r["sleep_records_saved"] = len([e for e in s["rhythmEvents"] if e["type"] == "sleep"])
-    r["radiogram_queued_after_sleep"] = len(s["radiogramQueue"])
-    r["shift_unchanged_by_rhythm"] = s["currentShiftId"] == "shift-0001"
-    r["no_score_words_in_rhythm"] = page.locator("main, body").first.inner_text().lower().find("оценк") == -1
-    page.screenshot(path=f"{OUT}/09_rhythm_journal.png", full_page=True)
+    r["sleep_closed_after_morning"] = len([e for e in s["rhythmEvents"] if e["type"] == "sleep" and e.get("endAt")])
+    r["radiogram_queued_after_morning"] = len(s["radiogramQueue"])
+    r["tisha_awake_again"] = page.locator(".yozi--asleep").count() == 0
 
-    # Edit the first meal, then delete the sleep record.
-    page.get_by_role("button", name="Изменить").first.click()
-    expect(page.get_by_role("heading", name="Изменить запись")).to_be_visible()
-    page.get_by_role("button", name="Отмена").click()
-    # Delete only the sleep record we added with the range: it must also drop its radiogram.
-    sleep_items = page.locator("li", has_text="Сон ·")
-    before_sleep = len(save(page)["radiogramQueue"])
-    r["sleep_items_listed"] = sleep_items.count()
-    sleep_items.first.get_by_role("button", name="Удалить").click()
-    page.get_by_role("button", name="Точно удалить?").click()
-    page.wait_for_timeout(200)
-    r["radiogram_removed_with_sleep"] = len(save(page)["radiogramQueue"]) == before_sleep - 1
-    page.get_by_role("button", name="Сон", exact=True).click()
-    page.get_by_label("Начало сна (необязательно)").fill("2026-12-26T22:00")
-    page.get_by_label("Конец сна (необязательно)").fill("2026-12-27T06:30")
-    page.get_by_role("button", name="Сохранить").click()
-    page.wait_for_timeout(200)
-    page.get_by_role("button", name="← На мостик").click()
-
-    # --- Утренняя радиограмма ---
+    # --- Radiogram after the morning ---
     expect(page.get_by_role("heading", name="Утренняя радиограмма")).to_be_visible()
     page.get_by_role("button", name="Прочитать радиограмму").click()
     page.wait_for_timeout(200)
     r["radiogram_read"] = page.get_by_role("status").count() > 0
     r["radiogram_queue_after_read"] = len(save(page)["radiogramQueue"])
 
-    # --- Shift end: star card, no sleep record ---
+    # --- Backfill from the diary, cancelled ---
+    page.get_by_role("button", name="Добавить пропущенное").click()
+    r["backfill_form_open"] = page.get_by_role("button", name="Сохранить").count() == 1
+    page.get_by_role("button", name="Отмена").click()
+    r["backfill_form_closed"] = page.get_by_role("button", name="Сохранить").count() == 0
+
+    # --- Shift end: research from the shift only; no sleep record from ending the shift ---
+    sleeps_before_shift = len([e for e in save(page)["rhythmEvents"] if e["type"] == "sleep"])
     page.get_by_role("button", name=re.compile("Вахта")).click()
     page.get_by_role("button", name="Сдать вахту").click()
     page.get_by_role("button", name="Передать вахту").click()
@@ -99,29 +79,21 @@ with sync_playwright() as p:
     page.get_by_role("button", name="Закрыть").click()
     s = save(page)
     r["shifts_completed"] = s["progress"]["shiftsCompleted"]
-    r["sleep_records_after_shift_end"] = len([e for e in s["rhythmEvents"] if e["type"] == "sleep"])
+    r["sleep_records_unchanged_by_shift"] = len([e for e in s["rhythmEvents"] if e["type"] == "sleep"]) == sleeps_before_shift
     page.get_by_role("button", name="← На мостик").click()
-    expect(page.get_by_text("Смена №2")).to_be_visible()
 
-    # --- Skipped days: a reload after a long gap changes no progress ---
-    before = save(page)["progress"]
-    page.evaluate("""() => {
-      const s = JSON.parse(localStorage.getItem('yozi-night-shift/save'));
-      s.lastSeenAt = '2020-01-01T00:00:00.000Z';
-      localStorage.setItem('yozi-night-shift/save', JSON.stringify(s));
-    }""")
+    # --- Reload keeps everything ---
     page.reload(wait_until="networkidle")
     expect(page.get_by_role("heading", name="Системы корабля")).to_be_visible()
-    r["gap_changes_no_progress"] = save(page)["progress"] == before
-    r["persisted_research_after_reload"] = save(page)["progress"]["researchPoints"]
+    s = save(page)
+    r["persisted_meals"] = len([e for e in s["rhythmEvents"] if e["type"] == "meal"])
+    r["persisted_sleeps"] = len([e for e in s["rhythmEvents"] if e["type"] == "sleep"])
+    page.screenshot(path=f"{OUT}/09_bridge_diary.png", full_page=True)
 
-    r["horizontal_overflow_galley"] = None
+    r["horizontal_overflow_bridge"] = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
     page.get_by_role("button", name=re.compile("Камбуз Дерева")).click()
     r["horizontal_overflow_galley"] = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
     page.get_by_role("button", name="← На мостик").click()
-    page.get_by_role("button", name="Записи ритма").click()
-    r["horizontal_overflow_rhythm"] = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
-    page.screenshot(path=f"{OUT}/10_rhythm_mobile.png", full_page=True)
 
     browser.close()
 

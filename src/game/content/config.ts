@@ -28,7 +28,6 @@ export const GAME_CONFIG = {
  * Each action is rewarded at most once per shift; repeats only give a reaction.
  */
 export const REWARDS = {
-  galleyFirstUse: { researchPoints: 1 },
   recirculationRefill: { researchPoints: 1 },
   shiftEnd: { researchPoints: 2 },
   radiogramRead: { researchPoints: 1 },

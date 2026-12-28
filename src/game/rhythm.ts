@@ -1,6 +1,6 @@
-// Бортовой журнал ритма: voluntary manual records of sleep, meals and fresh air (D-002..D-004, D-014).
-// Pure engine. No counts, norms, ratings or evaluations of sleep or food. Nothing is derived from game actions.
-// A sleep record queues one morning radiogram (artistic reward, not a quality score).
+// Бортовой дневник: records of sleep, meals and fresh air (D-002, D-004, D-014, ред. 4 D-096..D-098).
+// Pure engine. No counts, norms, ratings or evaluations of sleep or food. No streaks, no reminders.
+// Sleep is started and ended by taps only (D-098). A closed sleep queues one morning radiogram (not a quality score).
 import {
   DEFAULT_CARE_CONTENT,
   reactionVisual,
@@ -31,6 +31,8 @@ export interface RhythmDraft {
 }
 
 export type RhythmAction =
+  | { type: 'sleep/start'; id: string; now: string }
+  | { type: 'sleep/end'; now: string }
   | { type: 'rhythm/add'; id: string; draft: RhythmDraft; now: string }
   | { type: 'rhythm/update'; id: string; draft: RhythmDraft; now: string }
   | { type: 'rhythm/delete'; id: string; now: string }
@@ -77,6 +79,55 @@ function noticeResult(state: PlayerState, code: NoticeCode): CareResult {
   return unchanged(state, [{ kind: 'notice', code }]);
 }
 
+/** A sleep that started and has not ended yet. */
+function openSleepOf(state: PlayerState): RhythmEvent | undefined {
+  return [...state.rhythmEvents]
+    .filter((event) => event.type === 'sleep' && event.startAt && !event.endAt)
+    .sort((a, b) => Date.parse(b.startAt ?? b.occurredAt) - Date.parse(a.startAt ?? a.occurredAt))[0];
+}
+
+/** «Иду спать»: starts a sleep record with the current time. Nothing is queued until the morning. */
+function startSleep(state: PlayerState, action: Extract<RhythmAction, { type: 'sleep/start' }>): CareResult {
+  if (state.rhythmEvents.some((event) => event.id === action.id)) return unchanged(state, []);
+  if (openSleepOf(state)) return unchanged(state, []);
+  const event: RhythmEvent = {
+    id: action.id,
+    type: 'sleep',
+    occurredAt: action.now,
+    startAt: action.now,
+    createdAt: action.now,
+    updatedAt: action.now,
+  };
+  const next: PlayerState = { ...state, lastSeenAt: action.now, rhythmEvents: [...state.rhythmEvents, event] };
+  return { state: next, visuals: [reactionVisual('sleepStart', state)], events: ['RHYTHM_EVENT_ADDED'] };
+}
+
+/** «Доброе утро»: closes the open sleep (or records a wake-up alone) and queues one radiogram. */
+function endSleep(state: PlayerState, action: Extract<RhythmAction, { type: 'sleep/end' }>): CareResult {
+  const open = openSleepOf(state);
+  if (open) {
+    const closed: RhythmEvent = { ...open, endAt: action.now, updatedAt: action.now };
+    const next: PlayerState = {
+      ...state,
+      lastSeenAt: action.now,
+      rhythmEvents: state.rhythmEvents.map((event) => (event.id === open.id ? closed : event)),
+      radiogramQueue: [...state.radiogramQueue, open.id],
+    };
+    return { state: next, visuals: [reactionVisual('sleepEnd', state)], events: ['RHYTHM_EVENT_UPDATED'] };
+  }
+  // Morning without an evening tap: the wake-up is still a record, without a start time and without blame.
+  const id = `sleep-wake-${action.now}`;
+  if (state.rhythmEvents.some((event) => event.id === id)) return unchanged(state, []);
+  const event: RhythmEvent = { id, type: 'sleep', occurredAt: action.now, endAt: action.now, createdAt: action.now, updatedAt: action.now };
+  const next: PlayerState = {
+    ...state,
+    lastSeenAt: action.now,
+    rhythmEvents: [...state.rhythmEvents, event],
+    radiogramQueue: [...state.radiogramQueue, id],
+  };
+  return { state: next, visuals: [reactionVisual('sleepEnd', state)], events: ['RHYTHM_EVENT_ADDED'] };
+}
+
 function addEvent(state: PlayerState, action: Extract<RhythmAction, { type: 'rhythm/add' }>): CareResult {
   const invalid = validateDraft(action.draft);
   if (invalid) return noticeResult(state, invalid);
@@ -84,16 +135,17 @@ function addEvent(state: PlayerState, action: Extract<RhythmAction, { type: 'rhy
   if (state.rhythmEvents.some((event) => event.id === action.id)) return unchanged(state, []);
 
   const event: RhythmEvent = { id: action.id, ...normalizeDraft(action.draft), createdAt: action.now, updatedAt: action.now };
-  const isSleep = event.type === 'sleep';
+  // A closed sleep (backfill with an end or a single time) queues one radiogram. An open sleep does not.
+  const isClosedSleep = event.type === 'sleep' && !(event.startAt && !event.endAt);
   const next: PlayerState = {
     ...state,
     lastSeenAt: action.now,
     rhythmEvents: [...state.rhythmEvents, event],
-    radiogramQueue: isSleep ? [...state.radiogramQueue, event.id] : state.radiogramQueue,
+    radiogramQueue: isClosedSleep ? [...state.radiogramQueue, event.id] : state.radiogramQueue,
   };
   return {
     state: next,
-    visuals: [reactionVisual(isSleep ? 'sleepRecorded' : 'rhythmSaved', state)],
+    visuals: [reactionVisual(isClosedSleep ? 'sleepRecorded' : 'rhythmSaved', state)],
     events: ['RHYTHM_EVENT_ADDED'],
   };
 }
@@ -187,6 +239,10 @@ export function applyRhythmAction(
   content: CareContent = DEFAULT_CARE_CONTENT,
 ): CareResult {
   switch (action.type) {
+    case 'sleep/start':
+      return startSleep(state, action);
+    case 'sleep/end':
+      return endSleep(state, action);
     case 'rhythm/add':
       return addEvent(state, action);
     case 'rhythm/update':
