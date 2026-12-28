@@ -79,8 +79,8 @@ with sync_playwright() as p:
 
     # Journal: artifacts tab, places tab, records tab.
     page.get_by_role("button", name="← На мостик").click()
-    page.get_by_role("button", name="Журнал", exact=True).click()
-    expect(page.get_by_text("Найдено 9 из 9")).to_be_visible()
+    page.get_by_role("button", name="Каталог", exact=True).click()
+    expect(page.get_by_text("Найдено 9 из 11")).to_be_visible()
     r["journal_shows_all_found"] = True
     page.screenshot(path=f"{OUT}/11_journal_artifacts.png", full_page=True)
     page.get_by_role("button", name="Места").click()

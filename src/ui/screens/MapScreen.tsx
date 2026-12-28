@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import type { Visual } from '../../game/actions';
 import { SYNTH_ANIMATION_MS } from '../../game/content/config';
+import { PURCHASE_COST } from '../../game/content/config';
 import { DEFAULT_EXPLORATION_CONTENT, sectorViews, type LocationStatus, type LocationView, type SectorView } from '../../game/exploration';
+import { PURCHASE_OPTIONS, pendingPurchases } from '../../game/purchase';
 import type { PlayAction } from '../../game/play';
 import type { PlayerState } from '../../game/types';
 import { UI_COPY } from '../../content/copy';
@@ -39,7 +41,10 @@ function artifactName(id: string | null): string | null {
  */
 export function MapScreen({ state, perform }: MapScreenProps) {
   const sectors = sectorViews(state);
-  const primary: SectorView | undefined = sectors[0];
+  const [activeSectorId, setActiveSectorId] = useState<string | null>(null);
+  const primary: SectorView | undefined = sectors.find((item) => item.def.id === activeSectorId) ?? sectors[0];
+  const openSectors = sectors.filter((item) => item.open);
+  const pendingSectorId = pendingPurchases(state)[0] ?? null;
   const next: SectorView | undefined = sectors[1];
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -60,9 +65,66 @@ export function MapScreen({ state, perform }: MapScreenProps) {
     window.setTimeout(() => setBusy(false), SYNTH_ANIMATION_MS);
   }
 
+  function buy(optionId: string) {
+    if (!pendingSectorId || busy) return;
+    setBusy(true);
+    const visuals = perform({ type: 'purchase/buy', sectorId: pendingSectorId, optionId, now: nowIso() });
+    setReply(messageFrom(visuals) ?? ROZITTA_LINES.mapIntro);
+    window.setTimeout(() => setBusy(false), SYNTH_ANIMATION_MS);
+  }
+
   return (
     <div className="stack">
       <Rozitta message={reply} mood={reward ? 'happy' : 'idle'} />
+
+      {pendingSectorId ? (
+        <Panel title={UI_COPY.purchase.title}>
+          <p className="yozi-card__meta" style={{ margin: '0 0 10px' }}>
+            {UI_COPY.purchase.hint}
+          </p>
+          <ul className="recipes">
+            {PURCHASE_OPTIONS.map((option) => (
+              <li key={option.id}>
+                <button
+                  type="button"
+                  className="recipe"
+                  disabled={busy || state.progress.researchPoints < PURCHASE_COST}
+                  onClick={() => buy(option.id)}
+                >
+                  <span className="recipe__name">{option.label}</span>
+                  <span className="recipe__desc">
+                    {option.hint} · {UI_COPY.purchase.cost(PURCHASE_COST)}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {state.progress.researchPoints < PURCHASE_COST ? (
+            <p className="yozi-card__meta" style={{ margin: '8px 0 0' }}>
+              {UI_COPY.purchase.notEnough}
+            </p>
+          ) : null}
+        </Panel>
+      ) : null}
+
+      {openSectors.length > 1 ? (
+        <div className="stack" aria-label={UI_COPY.map.sectorLabel}>
+          {openSectors.map((item) => (
+            <button
+              key={item.def.id}
+              type="button"
+              className="recipe"
+              aria-pressed={item.def.id === primary?.def.id}
+              onClick={() => {
+                setActiveSectorId(item.def.id);
+                setSelectedId(null);
+              }}
+            >
+              <span className="recipe__name">{item.def.name}</span>
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       {primary ? (
         <Panel title={`${UI_COPY.map.sectorLabel}: ${primary.def.name}`}>

@@ -64,7 +64,7 @@ export const UI_COPY = {
     confirmRemove: 'Точно удалить?',
     keep: 'Оставить',
     listTitle: 'Хронология',
-    empty: 'Записей пока нет. Журнал ждёт, когда ты захочешь.',
+    empty: 'Находок пока нет. Каталог ждёт, когда ты захочешь.',
     noRange: 'Время не указано',
     rangeLabel: (start: string, end: string) => `С ${start} до ${end}`,
     errors: {
@@ -90,14 +90,14 @@ export const UI_COPY = {
     disabledDone: 'Бак на эту смену уже пополнен. Новая смена — новый бак.',
   },
   watch: {
-    title: 'Вахта',
-    start: 'Сдать вахту',
-    confirm: 'Передать вахту',
+    title: 'Конец смены',
+    start: 'Завершить смену',
+    confirm: 'Завершить смену',
     cancel: 'Отмена',
     close: 'Закрыть',
     starCard: 'Звёздная карта смены',
     starCardNote: 'Карта сохранена в коллекции.',
-    ignored: 'Вахта уже передана. Текущая смена на месте.',
+    ignored: 'Смена уже завершена. Текущая смена на месте.',
   },
   holodeck: {
     title: 'Голопалуба',
@@ -107,6 +107,15 @@ export const UI_COPY = {
     back: 'Вернуться к делам',
     minutes: 'мин',
     timerLabel: 'Оставшееся время перерыва',
+  },
+  purchase: {
+    title: 'Покупка после сектора',
+    hint: 'Одна покупка за сектор. Выбери направление: отсек, декор Тиши или ветвь.',
+    cost: (amount: number) => `${amount} очк.`,
+    notEnough: 'Очков пока не хватает. Они копятся от находок, радиограмм и смен.',
+    shipTitle: 'На корабле',
+    none: 'пока ничего',
+    pendingBridge: 'Есть покупка после сектора. Открой «Экскурсия».',
   },
   map: {
     title: 'Экскурсия',
@@ -133,7 +142,7 @@ export const UI_COPY = {
     } as Record<string, string>,
   },
   journal: {
-    title: 'Журнал',
+    title: 'Каталог находок',
     tabArtifacts: 'Артефакты',
     tabPlaces: 'Места',
     tabRecords: 'Записи',

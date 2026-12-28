@@ -6,11 +6,12 @@ import {
   type ExplorationAction,
   type ExplorationContent,
 } from './exploration';
+import { applyPurchase, type PurchaseAction } from './purchase';
 import { applyRhythmAction, type RhythmAction } from './rhythm';
 import type { PlayerState } from './types';
 import { recordGameEvidence, refreshPatterns } from './watch';
 
-export type PlayAction = CareAction | ExplorationAction | RhythmAction;
+export type PlayAction = CareAction | ExplorationAction | RhythmAction | PurchaseAction;
 
 export interface PlayContent {
   care: CareContent;
@@ -81,6 +82,8 @@ function routeAction(
     case 'recirculation/refill':
     case 'watch/endShift':
       return applyCareAction(state, action, content.care);
+    case 'purchase/buy':
+      return applyPurchase(state, action, content.exploration);
     case 'sleep/start':
     case 'sleep/end':
     case 'rhythm/add':

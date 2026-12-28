@@ -11,7 +11,8 @@ export type ReactionKey =
   | 'expeditionLand'
   | 'artifactFound'
   | 'artifactAlready'
-  | 'sectorComplete';
+  | 'sectorComplete'
+  | 'purchaseDone';
 
 type PersonalityKey = 'curious' | 'calm';
 
@@ -25,8 +26,8 @@ const REACTIONS: Record<ReactionKey, Record<PersonalityKey, string>> = {
     calm: 'Ещё немного тепла. Уютно.',
   },
   rhythmSaved: {
-    curious: 'Записано в бортовой журнал. Тетрадь довольно шелестит.',
-    calm: 'Записано. Журнал остаётся твоим.',
+    curious: 'Записано в бортовой дневник. Тетрадь довольно шелестит.',
+    calm: 'Записано. Дневник остаётся твоим.',
   },
   sleepStart: {
     curious: 'Корабль гасит огни. Радары перешли в тихий дрейф. Спокойной ночи.',
@@ -53,12 +54,16 @@ const REACTIONS: Record<ReactionKey, Record<PersonalityKey, string>> = {
     calm: 'Тихое место. Хорошо, что мы здесь.',
   },
   artifactFound: {
-    curious: 'Вот это находка! Записываю в журнал.',
+    curious: 'Вот это находка! Записываю в каталог.',
     calm: 'Бережно положу в архив. Спасибо, что нашёл.',
   },
   artifactAlready: {
     curious: 'Это мы уже видели. Место всё ещё красивое.',
     calm: 'Уже в архиве. Ничего не пропало.',
+  },
+  purchaseDone: {
+    curious: 'Вот теперь у Дерева появилось что-то своё. Какой уютный кусочек!',
+    calm: 'Новое на корабле. Хорошо, что мы выбрали именно это.',
   },
   sectorComplete: {
     curious: 'Весь сектор изучен! Ключ у нас, Дерево довольно.',
@@ -75,7 +80,7 @@ export function reactionFor(key: ReactionKey, personalityKey: string | undefined
 
 export const JOURNAL_TEXT = {
   shiftTitle: (shiftNumber: number) => `Смена №${shiftNumber}`,
-  shiftBody: 'Вахта передана. Архив на месте.',
+  shiftBody: 'Смена завершена. Архив на месте.',
   sectorTitle: (sectorName: string) => `Сектор изучен: ${sectorName}`,
   sectorBody: (keyName: string) => `Получен ключ: ${keyName}. Следующий сектор виден на карте.`,
 } as const;

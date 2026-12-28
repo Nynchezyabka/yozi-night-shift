@@ -56,6 +56,15 @@ export const SECTORS: readonly SectorDef[] = [
     unlockCondition: 'Нужен Ключ Мягкой Коры. Он появится после изучения первого сектора.',
     locationIds: [],
   },
+  {
+    id: 'sector-second-orbit',
+    name: 'Маяк второй орбиты',
+    description: 'Маршрут, который открывает сигнал из утренней радиограммы. Цепочку ключей не продолжает.',
+    keyId: 'key-second-orbit',
+    keyName: 'Ключ второй орбиты',
+    unlockCondition: 'Сигнал маяка приходит в утренней радиограмме после первой записи сна.',
+    locationIds: ['loc-orbit-beacon'],
+  },
 ];
 
 export const LOCATIONS: readonly LocationDef[] = [
@@ -79,6 +88,13 @@ export const LOCATIONS: readonly LocationDef[] = [
     name: 'Спираль из инея',
     description: 'Белая спираль на краю сектора. Внутри всегда немного холоднее и очень тихо.',
     map: { x: 46, y: 72 },
+  },
+  {
+    id: 'loc-orbit-beacon',
+    sectorId: 'sector-second-orbit',
+    name: 'Маяк второй орбиты',
+    description: 'Сигнальный маяк на краю орбиты. Мигает три раза и ждёт ответа.',
+    map: { x: 50, y: 40 },
   },
 ];
 
@@ -180,6 +196,28 @@ export const ARTIFACTS: readonly ArtifactDef[] = [
     locationId: 'loc-frost-spiral',
     rarity: 'common',
     sceneLabel: 'Записать страницы атласа',
+    discoveryCondition: 'scene-option',
+  },
+  {
+    id: 'art-orbit-chime',
+    name: 'Колокольчик маяка',
+    category: 'relic',
+    description: 'Металлический колокольчик, который звенит, когда рядом проходит корабль.',
+    sectorId: 'sector-second-orbit',
+    locationId: 'loc-orbit-beacon',
+    rarity: 'common',
+    sceneLabel: 'Послушать сигнал маяка',
+    discoveryCondition: 'scene-option',
+  },
+  {
+    id: 'art-orbit-chart',
+    name: 'Карта маяка',
+    category: 'record',
+    description: 'Карта, на которой отмечены станции, где Дерево уже бывало.',
+    sectorId: 'sector-second-orbit',
+    locationId: 'loc-orbit-beacon',
+    rarity: 'uncommon',
+    sceneLabel: 'Проверить панель маяка',
     discoveryCondition: 'scene-option',
   },
 ];

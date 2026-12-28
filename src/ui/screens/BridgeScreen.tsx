@@ -15,6 +15,7 @@ import { Rozitta } from '../components/Rozitta';
 import { ShipTree } from '../components/ShipTree';
 import { YoziAvatar } from '../components/YoziAvatar';
 import { DiaryPanel } from '../components/DiaryPanel';
+import { boughtLabels, pendingPurchases } from '../../game/purchase';
 
 interface BridgeScreenProps {
   state: PlayerState;
@@ -195,6 +196,14 @@ export function BridgeScreen({ state, onNavigate, perform }: BridgeScreenProps) 
         <p className="yozi-card__meta" style={{ margin: '6px 0 0' }}>
           {UI_COPY.bridge.artifacts}: {artifactsFound} из {artifactsTotal}
         </p>
+        <p className="yozi-card__meta" style={{ margin: '6px 0 0' }}>
+          {UI_COPY.purchase.shipTitle}: {boughtLabels(state).join(', ') || UI_COPY.purchase.none}
+        </p>
+        {pendingPurchases(state).length > 0 ? (
+          <p className="yozi-card__meta" style={{ margin: '6px 0 0' }}>
+            {UI_COPY.purchase.pendingBridge}
+          </p>
+        ) : null}
       </Panel>
     </div>
   );

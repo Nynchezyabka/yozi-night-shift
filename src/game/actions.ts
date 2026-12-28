@@ -2,7 +2,7 @@
 // Rules:
 //  - one shift reward per system (Камбуз, рециркуляция, смена); the idempotency key is `${shiftId}:${actionType}`;
 //  - repeated presses in the same shift only produce a reaction and do not change progress;
-//  - a stale shift id (double tap on «Сдать вахту») is ignored, so it can never end the next shift;
+//  - a stale shift id (double tap on «Завершить смену») is ignored, so it can never end the next shift;
 //  - nothing decreases; skipped days are never read as a penalty;
 //  - Камбуз never writes a rhythm (real meal) record: game actions do not confirm real events (D-003).
 import { REWARDS, type RewardTable } from './content/config';
@@ -24,6 +24,9 @@ export type NoticeCode =
   | 'unknownLocation'
   | 'unknownArtifact'
   | 'artifactNotHere'
+  | 'purchaseNotReady'
+  | 'purchaseDone'
+  | 'purchaseNoPoints'
   | 'rhythmInvalidTime'
   | 'rhythmInvalidRange'
   | 'rhythmNoteTooLong'

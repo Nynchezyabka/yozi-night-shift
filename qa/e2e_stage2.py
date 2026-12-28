@@ -71,9 +71,9 @@ with sync_playwright() as p:
 
     # --- Shift end: research from the shift only; no sleep record from ending the shift ---
     sleeps_before_shift = len([e for e in save(page)["rhythmEvents"] if e["type"] == "sleep"])
-    page.get_by_role("button", name=re.compile("Вахта")).click()
-    page.get_by_role("button", name="Сдать вахту").click()
-    page.get_by_role("button", name="Передать вахту").click()
+    page.get_by_role("button", name=re.compile("Смена")).click()
+    page.get_by_role("button", name="Завершить смену").click()
+    page.get_by_role("button", name="Завершить смену").click()
     expect(page.get_by_text("Звёздная карта смены №1")).to_be_visible()
     page.screenshot(path=f"{OUT}/07_watch_star_card.png", full_page=True)
     page.get_by_role("button", name="Закрыть").click()

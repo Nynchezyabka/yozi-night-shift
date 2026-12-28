@@ -132,7 +132,8 @@ describe('completing a sector', () => {
 
   it('grants the key once and the sector bonus once', () => {
     const done = completeFirstSector();
-    const total = ARTIFACTS.length + REWARDS.sectorComplete.researchPoints;
+    const firstSectorArtifacts = ARTIFACTS.filter((item) => item.sectorId === SECTORS[0]!.id).length;
+    const total = firstSectorArtifacts * REWARDS.artifactFound.researchPoints + REWARDS.sectorComplete.researchPoints;
     expect(done.progress.researchPoints).toBe(total);
     expect(done.inventory.filter((id) => id === SECTORS[0]!.keyId)).toHaveLength(1);
     expect(done.journalEntries.filter((e) => e.id === 'journal-sector-sector-soft-bark')).toHaveLength(1);
@@ -189,7 +190,10 @@ describe('no loss and no penalties', () => {
         state = find(state, artifact.locationId, artifact.id).state;
       }
     }
-    expect(state.progress.researchPoints).toBe(ARTIFACTS.length + REWARDS.sectorComplete.researchPoints);
+    const sectorsWithArtifacts = SECTORS.filter((sector) => ARTIFACTS.some((item) => item.sectorId === sector.id)).length;
+    expect(state.progress.researchPoints).toBe(
+      ARTIFACTS.length * REWARDS.artifactFound.researchPoints + sectorsWithArtifacts * REWARDS.sectorComplete.researchPoints,
+    );
   });
 });
 

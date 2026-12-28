@@ -41,7 +41,7 @@ export type RewardTable = { readonly [K in keyof typeof REWARDS]: { readonly res
 export const SYNTH_ANIMATION_MS = 700;
 
 /**
- * 5-day watches (03 «Йози и 5-дневные вахты»). These are balance parameters, not final requirements.
+ * 5-day watches (03 «Йози и вахты»). These are balance parameters, not final requirements.
  * A pattern needs several different days inside the window; one event never opens one.
  */
 export const WATCH_WINDOW_DAYS = 5;
@@ -77,8 +77,8 @@ export const SYSTEMS: readonly SystemDef[] = [
   },
   {
     id: 'watch',
-    label: 'Вахта',
-    hint: 'Сдать вахту и закончить смену',
+    label: 'Смена',
+    hint: 'Завершить смену',
     availableInStage: 2,
     lockedReason: 'Станет доступна позже.',
     screen: 'watch',
@@ -104,3 +104,6 @@ export const SYSTEMS: readonly SystemDef[] = [
 export function isSystemAvailable(system: SystemDef): boolean {
   return system.availableInStage <= GAME_CONFIG.currentStage;
 }
+
+/** Cost of the one purchase after each sector, in research points (D-022; spending rule still to be confirmed by owner). */
+export const PURCHASE_COST = 4;

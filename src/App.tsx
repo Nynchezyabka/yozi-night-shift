@@ -205,7 +205,7 @@ function Game({ store, notice }: { store: GameStore; notice: string | null }) {
                 <li className="nav__item">
                   <Button variant="ghost" onClick={() => setScreen('journal')} aria-current={screen === 'journal' ? 'page' : undefined}>
                     <span className="nav__icon">{NAV_ICON.journal}</span>
-                    Журнал
+                    Каталог
                   </Button>
                 </li>
               </ul>

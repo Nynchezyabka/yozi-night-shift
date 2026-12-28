@@ -1,4 +1,4 @@
-// 5-day watches (03 «Йози и 5-дневные вахты»). Pure logic: no React, no storage.
+// 5-day watches (03 «Йози и вахты»). Pure logic: no React, no storage.
 // Roles are read from calendar days, never from single events, and a quiet window never removes anything.
 import { ROLE_ORDER } from './content/yozi';
 import { WATCH_CONFIG } from './content/config';

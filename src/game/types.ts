@@ -52,7 +52,7 @@ export interface ActionRecord {
   idempotencyKey: string;
 }
 
-/** Voluntary entries of the 'бортовой журнал ритма'. Never derived from game actions. */
+/** Voluntary entries of the 'бортовой дневник'. Never derived from game actions. */
 export type RhythmEventType = 'sleep' | 'meal' | 'fresh_air';
 
 /** Optional, neutral categories for a meal note. No nutrition content. */
@@ -87,7 +87,7 @@ export interface PlayerSettings {
 export interface PlayerProgress {
   onboardingStep: OnboardingStep;
   shiftsCompleted: number;
-  /** Single non-spending research indicator (03 «Экономика»). Only ever grows. */
+  /** Research points (03 «Экономика»). Earned from play; spent only on the purchase after a sector (D-022). */
   researchPoints: number;
 }
 

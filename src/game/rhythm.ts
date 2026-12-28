@@ -13,7 +13,7 @@ import {
   type NoticeCode,
   type Visual,
 } from './actions';
-import { RADIOGRAMS } from './content/radiograms';
+import { BEACON_RADIOGRAM, BEACON_SECTOR_ID, RADIOGRAMS } from './content/radiograms';
 import type { GameEventType } from './events';
 import type { ActionRecord, JournalEntry, MealCategory, PlayerState, RhythmEvent, RhythmEventType } from './types';
 
@@ -190,7 +190,9 @@ function readRadiogram(state: PlayerState, action: Extract<RhythmAction, { type:
   if (!sleepId) return noticeResult(state, 'radiogramNotFound');
 
   const radiogramCount = state.journalEntries.filter((entry) => entry.type === 'RADIOGRAM').length;
-  const text = RADIOGRAMS[radiogramCount % RADIOGRAMS.length] ?? RADIOGRAMS[0] ?? '';
+  // The first radiogram reveals the beacon route once (D-023); later ones rotate through the texts.
+  const beaconFirst = !state.unlockedSectors.includes(BEACON_SECTOR_ID);
+  const text = beaconFirst ? BEACON_RADIOGRAM : (RADIOGRAMS[radiogramCount % RADIOGRAMS.length] ?? RADIOGRAMS[0] ?? '');
 
   const journalId = `journal-radiogram-${sleepId}`;
   const journalEntries: JournalEntry[] = state.journalEntries.some((entry) => entry.id === journalId)
@@ -224,6 +226,7 @@ function readRadiogram(state: PlayerState, action: Extract<RhythmAction, { type:
     lastSeenAt: action.now,
     progress: amount > 0 ? withResearch(state, amount) : state.progress,
     radiogramQueue: rest,
+    unlockedSectors: beaconFirst ? [...state.unlockedSectors, BEACON_SECTOR_ID] : state.unlockedSectors,
     journalEntries,
     completedActions: rewarded ? state.completedActions : [...state.completedActions, record],
   };

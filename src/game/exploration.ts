@@ -221,7 +221,7 @@ export interface SectorView {
   foundCount: number;
   totalCount: number;
   complete: boolean;
-  /** Open means the sector has points and the previous sector is complete. */
+  /** Open: the first sector, or the previous key is held, or the sector's own signal was received (D-023). */
   open: boolean;
   keyHeld: boolean;
 }
@@ -259,7 +259,7 @@ export function sectorViews(
     const complete = totalCount > 0 && foundCount === totalCount;
     const previous = views[index - 1];
     // A sector opens when the previous sector's key is held; that key is granted only on full completion.
-    const open = index === 0 || previous?.keyHeld === true;
+    const open = index === 0 || previous?.keyHeld === true || state.unlockedSectors.includes(sector.id);
     views.push({
       def: sector,
       locations,
