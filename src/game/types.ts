@@ -100,6 +100,8 @@ export interface PlayerState {
   rhythmEvents: RhythmEvent[];
   /** Sleep event ids whose morning radiogram is waiting to be read, oldest first. */
   radiogramQueue: string[];
+  /** «Пауза дневника» (D-099): new diary records are not saved while true. */
+  diaryPaused: boolean;
   completedActions: ActionRecord[];
   settings: PlayerSettings;
 }

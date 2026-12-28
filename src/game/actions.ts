@@ -29,7 +29,8 @@ export type NoticeCode =
   | 'rhythmNoteTooLong'
   | 'rhythmNotFound'
   | 'rhythmTypeLocked'
-  | 'radiogramNotFound';
+  | 'radiogramNotFound'
+  | 'diaryPaused';
 
 /** Visual events for the UI. Text is resolved by the UI from codes and keys. */
 export type Visual =
@@ -105,6 +106,8 @@ function applyGalleyUse(
 ): CareResult {
   const item = GALLEY_ITEMS.find((entry) => entry.id === (action.itemId as GalleyItemId));
   if (!item) return unchanged(state, [{ kind: 'notice', code: 'unknownItem' }]);
+  // «Пауза дневника» (D-099): the warm button still reacts, but writes nothing.
+  if (state.diaryPaused) return { state, visuals: [reactionVisual('galleyUse', state)], events: [] };
   // Same id twice (double tap): nothing changes.
   if (state.rhythmEvents.some((event) => event.id === action.id)) return unchanged(state, []);
 

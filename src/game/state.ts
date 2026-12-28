@@ -61,6 +61,7 @@ export function createNewPlayerState(input: NewPlayerInput): PlayerState {
     journalEntries: [],
     rhythmEvents: [],
     radiogramQueue: [],
+    diaryPaused: false,
     completedActions: [],
     settings: { reducedMotion: 'system' },
   };

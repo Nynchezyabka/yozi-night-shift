@@ -12,6 +12,7 @@ const NOTICE_TEXT: Record<NoticeCode, string> = {
   rhythmInvalidRange: 'Конец сна должен быть позже начала.',
   rhythmNoteTooLong: 'Заметка длиннее 140 знаков.',
   rhythmNotFound: 'Такой записи уже нет.',
+  diaryPaused: UI_COPY.bridge.pausedNote,
   rhythmTypeLocked: 'Тип записи не меняется. Удали и создай заново.',
   radiogramNotFound: 'Радиограмм пока нет.',
 };

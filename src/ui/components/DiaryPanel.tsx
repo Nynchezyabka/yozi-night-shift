@@ -147,6 +147,10 @@ export function DiaryPanel({ state, perform }: DiaryPanelProps) {
     setError(null);
   }
 
+  function togglePause() {
+    run({ type: 'diary/setPaused', paused: !state.diaryPaused, now: nowIso() });
+  }
+
   function remove(id: string) {
     run({ type: 'rhythm/delete', id, now: nowIso() });
     setConfirmId(null);
@@ -156,6 +160,13 @@ export function DiaryPanel({ state, perform }: DiaryPanelProps) {
   return (
     <section className="diary" aria-labelledby="diary-title">
       <h3 id="diary-title" className="panel__title">{UI_COPY.bridge.diaryTitle}</h3>
+
+      <div className="row-actions">
+        <Button variant="ghost" aria-pressed={state.diaryPaused} onClick={togglePause}>
+          {state.diaryPaused ? UI_COPY.bridge.pauseOff : UI_COPY.bridge.pauseOn}
+        </Button>
+      </div>
+      {state.diaryPaused ? <p className="yozi-card__meta">{UI_COPY.bridge.pausedNote}</p> : null}
 
       {shown.length === 0 ? (
         <p className="empty">{UI_COPY.bridge.diaryEmpty}</p>

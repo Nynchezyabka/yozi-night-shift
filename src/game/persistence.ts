@@ -66,7 +66,8 @@ export function parseState(raw: string): PlayerState {
   }
 
   assertValidState(migrated);
-  return migrated;
+  // Saves before «Пауза дневника» have no flag; they start with the diary running.
+  return { ...migrated, diaryPaused: migrated.diaryPaused === true };
 }
 
 export function saveState(storage: KeyValueStorage, state: PlayerState): SaveResult {

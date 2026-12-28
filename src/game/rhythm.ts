@@ -36,7 +36,8 @@ export type RhythmAction =
   | { type: 'rhythm/add'; id: string; draft: RhythmDraft; now: string }
   | { type: 'rhythm/update'; id: string; draft: RhythmDraft; now: string }
   | { type: 'rhythm/delete'; id: string; now: string }
-  | { type: 'radiogram/read'; now: string };
+  | { type: 'radiogram/read'; now: string }
+  | { type: 'diary/setPaused'; paused: boolean; now: string };
 
 export type RhythmActionType = RhythmAction['type'];
 
@@ -251,6 +252,8 @@ export function applyRhythmAction(
       return deleteEvent(state, action);
     case 'radiogram/read':
       return readRadiogram(state, action, content);
+    case 'diary/setPaused':
+      return { state: { ...state, lastSeenAt: action.now, diaryPaused: action.paused }, visuals: [], events: [] };
     default: {
       const _exhaustive: never = action;
       return _exhaustive;

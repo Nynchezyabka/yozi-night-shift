@@ -1,5 +1,5 @@
 // Single entry point for player actions. Routes by action type; each engine owns its own rules.
-import { applyCareAction, DEFAULT_CARE_CONTENT, type CareAction, type CareContent, type CareResult } from './actions';
+import { applyCareAction, DEFAULT_CARE_CONTENT, reactionVisual, type CareAction, type CareContent, type CareResult } from './actions';
 import {
   applyExplorationAction,
   DEFAULT_EXPLORATION_CONTENT,
@@ -26,6 +26,12 @@ export function applyPlayAction(
   action: PlayAction,
   content: PlayContent = DEFAULT_PLAY_CONTENT,
 ): CareResult {
+  // «Пауза дневника» (D-099): the buttons still react, but nothing new is written.
+  if (state.diaryPaused && (action.type === 'sleep/start' || action.type === 'sleep/end' || action.type === 'rhythm/add')) {
+    if (action.type === 'rhythm/add') return { state, visuals: [{ kind: 'notice', code: 'diaryPaused' }], events: [] };
+    const key = action.type === 'sleep/start' ? 'sleepStart' : 'sleepEnd';
+    return { state, visuals: [reactionVisual(key, state)], events: [] };
+  }
   switch (action.type) {
     case 'expedition/land':
     case 'expedition/find':
@@ -40,6 +46,7 @@ export function applyPlayAction(
     case 'rhythm/update':
     case 'rhythm/delete':
     case 'radiogram/read':
+    case 'diary/setPaused':
       return applyRhythmAction(state, action, content.care);
     default: {
       const _exhaustive: never = action;
