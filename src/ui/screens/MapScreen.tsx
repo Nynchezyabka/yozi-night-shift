@@ -8,7 +8,8 @@ import type { PlayAction } from '../../game/play';
 import type { PlayerState } from '../../game/types';
 import { UI_COPY } from '../../content/copy';
 import { ROZITTA_LINES } from '../../content/quotes';
-import { artifactIdFrom, messageFrom, rewardFrom } from '../visuals';
+import { artifactIdFrom, messageFrom, noticeCodeFrom, rewardFrom } from '../visuals';
+import { playCue } from '../sound';
 import { Button } from '../components/Button';
 import { Panel } from '../components/Panel';
 import { Rozitta } from '../components/Rozitta';
@@ -62,6 +63,7 @@ export function MapScreen({ state, perform }: MapScreenProps) {
     setReply(messageFrom(visuals) ?? ROZITTA_LINES.mapIntro);
     setReward(rewardFrom(visuals));
     setFoundName(artifactName(artifactIdFrom(visuals)));
+    if (artifactIdFrom(visuals)) playCue('find');
     window.setTimeout(() => setBusy(false), SYNTH_ANIMATION_MS);
   }
 
@@ -70,6 +72,7 @@ export function MapScreen({ state, perform }: MapScreenProps) {
     setBusy(true);
     const visuals = perform({ type: 'purchase/buy', sectorId: pendingSectorId, optionId, now: nowIso() });
     setReply(messageFrom(visuals) ?? ROZITTA_LINES.mapIntro);
+    if (noticeCodeFrom(visuals) === null) playCue('purchase');
     window.setTimeout(() => setBusy(false), SYNTH_ANIMATION_MS);
   }
 

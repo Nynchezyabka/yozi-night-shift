@@ -6,6 +6,7 @@ import { ROZITTA_LINES } from '../../content/quotes';
 import { messageFrom } from '../visuals';
 import { Panel } from '../components/Panel';
 import { Rozitta } from '../components/Rozitta';
+import { playCue } from '../sound';
 
 interface GalleyScreenProps {
   state: PlayerState;
@@ -30,6 +31,7 @@ export function GalleyScreen({ perform }: GalleyScreenProps) {
     const visuals = perform({ type: 'galley/use', itemId, id: newId(), now });
     setReply(messageFrom(visuals) ?? ROZITTA_LINES.galleyIntro);
     setSteam((n) => n + 1);
+    playCue('steam');
     const time = new Date(now).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
     setLast(`${time} — ${label}`);
   }

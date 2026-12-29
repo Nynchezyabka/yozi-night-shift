@@ -9,6 +9,7 @@ import type { PlayerState, ScreenId } from '../../game/types';
 import { ROZITTA_LINES } from '../../content/quotes';
 import { UI_COPY } from '../../content/copy';
 import { radiogramFrom } from '../visuals';
+import { playCue } from '../sound';
 import { Button } from '../components/Button';
 import { Panel } from '../components/Panel';
 import { Rozitta } from '../components/Rozitta';
@@ -42,7 +43,10 @@ export function BridgeScreen({ state, onNavigate, perform }: BridgeScreenProps) 
 
   function readRadiogram() {
     const text = radiogramFrom(perform({ type: 'radiogram/read', now: nowIso() }));
-    if (text) setRadiogram(text);
+    if (text) {
+      setRadiogram(text);
+      playCue('radiogram');
+    }
   }
 
   // A sleep is open when «Иду спать» was tapped and «Доброе утро» has not been tapped yet (D-098).
@@ -50,9 +54,11 @@ export function BridgeScreen({ state, onNavigate, perform }: BridgeScreenProps) 
 
   function sleepStart() {
     perform({ type: 'sleep/start', id: newId(), now: nowIso() });
+    playCue('tap');
   }
   function sleepEnd() {
     perform({ type: 'sleep/end', now: nowIso() });
+    playCue('tap');
   }
   function walk() {
     perform({ type: 'rhythm/add', id: newId(), draft: { type: 'fresh_air', occurredAt: nowIso() }, now: nowIso() });

@@ -107,3 +107,9 @@ export function isSystemAvailable(system: SystemDef): boolean {
 
 /** Cost of the one purchase after each sector, in research points (D-022; spending rule still to be confirmed by owner). */
 export const PURCHASE_COST = 4;
+
+/**
+ * Sound (D-107). masterVolume is 0–1; 0 turns sound off. 0.3 is a technical default:
+ * the owner has not yet confirmed the volume (D-107 open).
+ */
+export const SOUND = { masterVolume: 0.3 } as const;
