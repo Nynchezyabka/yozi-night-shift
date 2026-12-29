@@ -79,6 +79,22 @@ with sync_playwright() as p:
     r["beacon_route_visible"] = page.get_by_role("button", name=re.compile("Маяк второй орбиты")).count() > 0
     page.screenshot(path=f"{OUT}/15_map_beacon.png", full_page=True)
 
+    # Beacon sector is playable: land, find both artifacts, catalog counts them.
+    page.get_by_role("button", name=re.compile("Маяк второй орбиты")).first.click()
+    page.get_by_role("button", name=re.compile(r"^1\. Маяк второй орбиты")).click()
+    page.get_by_role("button", name="Высадиться").click()
+    page.wait_for_timeout(750)
+    page.get_by_role("button", name="Послушать сигнал маяка").click()
+    page.wait_for_timeout(750)
+    page.get_by_role("button", name="Проверить панель маяка").click()
+    page.wait_for_timeout(900)
+    s = save(page)
+    r["beacon_artifacts_found"] = "artifact-art-orbit-chime" in s["inventory"] and "artifact-art-orbit-chart" in s["inventory"]
+    page.get_by_role("button", name="← На мостик").click()
+    page.get_by_role("button", name="Каталог", exact=True).click()
+    r["catalog_all_found"] = page.get_by_text("Найдено 11 из 11").count() > 0
+    page.screenshot(path=f"{OUT}/16_catalog_beacon.png", full_page=True)
+
     browser.close()
 
 r["console_errors"] = errors
