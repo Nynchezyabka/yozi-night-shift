@@ -1,22 +1,20 @@
 # Technology — Йози: Ночная смена
 
-<!-- Phase 3 (references/stack.md). ENGINE — one of: godot, godot-mono, unity,
-unreal, web, defold, bevy (read by studio.py and envcheck.py). DIMENSION — 2D or 3D
-(2.5D with 3D models is 3D); envcheck.py recommends Blender for 3D. -->
-ENGINE: <engine>
-ENGINE VERSION: <version>
-DIMENSION: <2D or 3D>
-LANGUAGE: <language>
-PLATFORMS: <platforms>
+ENGINE: godot
+ENGINE VERSION: 4.x stable — точную версию проверить и закрепить перед установкой
+DIMENSION: 2D
+LANGUAGE: GDScript
+PLATFORMS: Браузер; конкретный сайт или портал не выбран
 
 ## Decision
-- context: <game, 2D/3D, platforms, what matters>
-- options: <engine — pros / cons; engine — pros / cons; …>
-- choice and why: <…>
-- consequences: <for assets, export, performance>
+- context: камерная одиночная 2D-игра, одна комната на экран, пиксельные материалы, локальный свет, диалоги и журнал; browser-first.
+- options: Phaser + TypeScript — прямой браузерный стек и удобное сочетание с HTML-формами, нативные приложения через отдельную упаковку; Godot + GDScript — редактор сцен, развитый 2D и нативный экспорт, web требует проверки загрузки и мобильных браузеров; Defold + Lua — компактный кроссплатформенный клиент, больше ручной работы с журналом и светом.
+- choice and why: пользователь выбрал Godot + GDScript 2027-01-02 после сравнения альтернатив; рекомендация агента была Phaser, но выбор пользователя — Godot.
+- consequences: новая 2D-реализация без автоматического переноса старого веб-кода; web через Compatibility, без предположений о доступности эффектов desktop-рендереров; предпочесть непотоковый экспорт, затем проверить звук, сохранения и производительность на целевых браузерах. C# не используется.
+- scope: нативные версии не включены в первый срез; возможность экспорта не означает обязательство делать порты.
 
 ## Budgets
-<fps at the worst moment, draw calls, memory, build size, loading>
+Предварительные цели, не измеренные показатели: 60 fps на основном тестовом ПК; на телефоне минимум 30 fps при проверке совместимости. Размер загрузки и память измерить на hello web build, затем установить реальные лимиты. Пиксельное масштабирование без размытия, текст журнала читаемый на небольшом экране.
 
 ## Project structure
-<folders and what lives where>
+Новый корень Godot-проекта выбрать после осмотра репозитория в phase 4; не перезаписывать старую реализацию. Сцены, скрипты и данные разделять по текущим игровым задачам, без архитектуры на будущее. Проверенные команды запуска, тестов, экспорта и захвата кадров записывать в ENV.md.

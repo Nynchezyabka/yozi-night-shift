@@ -33,7 +33,7 @@ files: ART_BIBLE.md
 files: TECH.md
 - [x] stack research done — check: test -s .studioigor/research/stack.md
 - [x] user chose the platforms — check: user
-- [ ] user chose the engine; alternatives and reasons in TECH.md — check: user
+- [x] user chose the engine; alternatives and reasons in TECH.md — check: user
 
 ## Phase 4 — Environment
 files: ENV.md
