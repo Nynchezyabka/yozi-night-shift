@@ -1,0 +1,179 @@
+{
+  "title": "Корабль-Дерево как миниатюра",
+  "text": "Правило: корабль — маленький объёмный мир, комнаты и корни составляют цельный силуэт. Свет: тёплые окна на холодном фоне космоса. Форма: округлое резное дерево, крупные детали, тактильные материалы. Возможная реализация: стилизованная 3D-диорама или её пререндер.",
+  "palette": [],
+  "tags": [
+    "3D",
+    "миниатюра",
+    "объёмный свет"
+  ],
+  "items": [
+    {
+      "file": "steam-a5e291f4.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990630/ss_53eb7deeea17b3acfd80d69bb0493fd10d102a1b.1920x1080.jpg?t=1725272727",
+      "page": "https://store.steampowered.com/app/990630/",
+      "title": "The Last Campfire — screenshot 1",
+      "credit": "Hello Games",
+      "license": "© Hello Games — moodboard only",
+      "api": "steam",
+      "query": "The Last Campfire",
+      "generated": false,
+      "note": "Свет и масштаб: светящийся округлый бутон на холодном синем окружении; маленький персонаж рядом с крупной органической формой. Берём цветовое разделение и мягкую лепку, не форму лягушки.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "a5e291f421732fa31bca491d6fc9d183d24b5479"
+    },
+    {
+      "file": "steam-4cd8aae1.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990630/ss_7298ef3edcf78f50f7d16fc06c19ad943c45564f.1920x1080.jpg?t=1725272727",
+      "page": "https://store.steampowered.com/app/990630/",
+      "title": "The Last Campfire — screenshot 2",
+      "credit": "Hello Games",
+      "license": "© Hello Games — moodboard only",
+      "api": "steam",
+      "query": "The Last Campfire",
+      "generated": false,
+      "note": "Комната в корнях: большая выгнутая органическая арка обнимает очаг, тёплый свет снизу собирает уютный бытовой уголок. Берём резные округлые края, простую утварь и локальное освещение, не яркость пересвеченного огня.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "4cd8aae1da5df23bdd26ec20a92cba565a5a5592"
+    },
+    {
+      "file": "steam-a95401d1.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_1a98b0d5e8111f100b3ececda8f682333337e3cb.1920x1080.jpg?t=1797256555",
+      "page": "https://store.steampowered.com/app/2198150/",
+      "title": "Tiny Glade — screenshot 1",
+      "credit": "Pounce Light",
+      "license": "© Pounce Light — moodboard only",
+      "api": "steam",
+      "query": "Tiny Glade",
+      "generated": false,
+      "note": "Миниатюра: приподнятый ракурс, короткие скруглённые каменные блоки и дерево, вплетённое в стену; комнаты читаются группой небольших открытых объёмов. Берём рукотворные стыки и матовые материалы, не готический декор и не UI.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "a95401d1130bbdfcbb986aefb86d885960fbd93f"
+    },
+    {
+      "file": "steam-3907578e.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_6a8c7a510715796a659bd9fd828cc02cf73e11de.1920x1080.jpg?t=1797256555",
+      "page": "https://store.steampowered.com/app/2198150/",
+      "title": "Tiny Glade — screenshot 2",
+      "credit": "Pounce Light",
+      "license": "© Pounce Light — moodboard only",
+      "api": "steam",
+      "query": "Tiny Glade",
+      "generated": false,
+      "note": "Главный референс света: маленький янтарный фонарь у двери и тёплые окна на глубоком холодном сине-бирюзовом фоне. Освещать отдельные жилые карманы корабля, оставляя внешний силуэт прохладным; не переносить интерфейс настройки цвета.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "3907578e7509a43f47de4e8cd8c55a3e48e45863"
+    },
+    {
+      "file": "steam-d38d376c.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/ss_f2123fea859e299736a3e99d130238c784d53e75.1920x1080.jpg?t=1797389488",
+      "page": "https://store.steampowered.com/app/1055540/",
+      "title": "A Short Hike — screenshot 1",
+      "credit": "adamgryu",
+      "license": "© adamgryu — moodboard only",
+      "api": "steam",
+      "query": "A Short Hike",
+      "generated": false,
+      "note": "Композиция маленького дома: крыша, крыльцо и круг общения у костра читаются сверху с первого взгляда; крупные цветовые массы, крошечный экипаж. Берём масштаб и ясность планировки; пиксельный фильтр и плоскую листву не переносить.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "d38d376cdab18ebe70d3488f2d110ebfd5c16599"
+    },
+    {
+      "file": "steam-b62ca56a.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990630/ss_6c73ac5b7dea7678940c28d056d3e9707a25ce30.1920x1080.jpg?t=1725272727",
+      "page": "https://store.steampowered.com/app/990630/",
+      "title": "The Last Campfire — screenshot 4",
+      "credit": "Hello Games",
+      "license": "© Hello Games — moodboard only",
+      "api": "steam",
+      "query": "The Last Campfire",
+      "generated": false,
+      "note": "Материал и геометрия: толстые ступени с мягкими фасками, вырезанные крупными гранями скалы и тонкие накладные слои зелени. Берём тактильный резной масштаб и широкие чистые поверхности вместо фотореалистичной коры.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "b62ca56abe673e6f9c094e1e4d8790715a58d61d"
+    },
+    {
+      "file": "steam-b8d12dab.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990630/ss_269d54853f5cad48a54d9849fb895f20a9cfb467.1920x1080.jpg?t=1725272727",
+      "page": "https://store.steampowered.com/app/990630/",
+      "title": "The Last Campfire — screenshot 5",
+      "credit": "Hello Games",
+      "license": "© Hello Games — moodboard only",
+      "api": "steam",
+      "query": "The Last Campfire",
+      "generated": false,
+      "note": "Силуэт дерева: плавно изогнутые стволы и редкие ветви задают вертикальный ритм; округлая ступенчатая площадка как основание миниатюры, маленький персонаж — мерка масштаба. Берём холодный контровой свет для отделения корней от космоса.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "b8d12daba93ca40569bc77b5739ad968e9ef7248"
+    },
+    {
+      "file": "openverse-4e7d34d9.jpg",
+      "url": "https://live.staticflickr.com/3630/3453444691_e8708a8222_b.jpg",
+      "page": "https://www.flickr.com/photos/7256454@N05/3453444691",
+      "title": "Fairy House in a Teapot - Pixie Hollow Fairy Garden",
+      "credit": "JeffChristiansen",
+      "license": "CC BY-SA 2.0",
+      "api": "openverse",
+      "query": "fairy house",
+      "generated": false,
+      "note": "Физическая миниатюра: округлая керамическая оболочка обнимает деревянный вход с годичными кольцами, веточками и круглым отверстием; дом стоит прямо на древесном основании. Берём толстые края, компактный силуэт дома-объекта и сопряжение дерева с жилой камерой. Не копировать чайник, белую глазурь и фотореалистичные текстуры.",
+      "w": 1024,
+      "h": 683,
+      "sha1": "4e7d34d960cfd325c98cdad153eece80c0c088f5",
+      "source": "flickr",
+      "attribution": "\"Fairy House in a Teapot - Pixie Hollow Fairy Garden\" by JeffChristiansen is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/."
+    }
+  ],
+  "pros": [
+    "ощущение дома в огромном космосе",
+    "выразительный свет и глубина"
+  ],
+  "cons": [
+    "больше работы над моделями и анимацией",
+    "требуется Blender и 3D-пайплайн"
+  ],
+  "dropped": [
+    {
+      "file": "steam-2593c510.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990630/ss_14b7540bc9a7ecfef19bcb6bf2610669bf8afdf3.1920x1080.jpg?t=1725272727",
+      "sha1": "2593c5102bde9d841934d8a92990d47aada15975"
+    },
+    {
+      "file": "steam-021e1885.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_c9086858afd32f9c2bd49c164ddc2494af1e7f31.1920x1080.jpg?t=1797256555",
+      "sha1": "021e1885a63ed45fe2b58a267ff084abda881c7f"
+    },
+    {
+      "file": "steam-ec94bcef.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/ss_0e864bf975bb71f238de6861fc8fd3d6ed6e4ce8.1920x1080.jpg?t=1797389488",
+      "sha1": "ec94bcefbdb20f5817d184bb7eb9f7517c865d65"
+    },
+    {
+      "file": "openverse-86bc1b97.jpg",
+      "url": "https://live.staticflickr.com/7028/6428919329_c0b226ed5e_b.jpg",
+      "sha1": "86bc1b972d1e977da40fedaff03eb2569cec9f15"
+    },
+    {
+      "file": "openverse-fec0323a.jpg",
+      "url": "https://live.staticflickr.com/65535/51585795781_7a1bb785bb_b.jpg",
+      "sha1": "fec0323aeb6e3d73948cc0aa46a95d2d6df5da0b"
+    },
+    {
+      "file": "openverse-f5438750.jpg",
+      "url": "https://live.staticflickr.com/3235/2443724403_bb60d563fd_b.jpg",
+      "sha1": "f5438750e2056aa059f0304886fa7d4ecd83d754"
+    },
+    {
+      "file": "openverse-b3089434.jpg",
+      "url": "https://live.staticflickr.com/3160/2444551158_fcaa79fa2b_b.jpg",
+      "sha1": "b30894343f775654ef51420ae176f22d6948aa46"
+    }
+  ]
+}

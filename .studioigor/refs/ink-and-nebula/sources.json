@@ -1,0 +1,162 @@
+{
+  "title": "Бумажный атлас туманностей",
+  "text": "Правило: космические явления — крупные пятна туши и бумаги, корабль — чёткая маленькая сцена в разрезе. Настроение: созерцательное, с редкими светящимися акцентами. Форма: плоские органические слои, графичные силуэты. Цвет: бумага, чернильно-синий, зелёный, один бирюзовый сигнал. Игра: 2D с текстурами, слоями и анимацией.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "бумага",
+    "графика"
+  ],
+  "items": [
+    {
+      "file": "steam-26f35876.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/683320/ss_4fa618f5a2141d48a05716d43598a260235b0aaa.1920x1080.jpg?t=1759429603",
+      "page": "https://store.steampowered.com/app/683320/",
+      "title": "GRIS — screenshot 1",
+      "credit": "Nomada Studio",
+      "license": "© Nomada Studio — moodboard only",
+      "api": "steam",
+      "query": "GRIS",
+      "generated": false,
+      "note": "Крупное цветовое пятно явления на почти пустом фоне; берём масштаб и бумажную фактуру, не существо и архитектуру.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "26f35876d937aa9379f1502a25c40224b906c6c2"
+    },
+    {
+      "file": "steam-804ffb40.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/683320/ss_a155ad5423e11e3e764a1a270dcf4f30323f0a35.1920x1080.jpg?t=1759429603",
+      "page": "https://store.steampowered.com/app/683320/",
+      "title": "GRIS — screenshot 2",
+      "credit": "Nomada Studio",
+      "license": "© Nomada Studio — moodboard only",
+      "api": "steam",
+      "query": "GRIS",
+      "generated": false,
+      "note": "Перекрывающиеся плоские силуэты и светлый диск отделяют планы без трёхмерных материалов.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "804ffb40b61a2025eb61dd6d52aba65aab2dc931"
+    },
+    {
+      "file": "steam-5143ccab.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/683320/ss_62883bfa8a341db3f9c5c03768f5c14f938fe8fc.1920x1080.jpg?t=1759429603",
+      "page": "https://store.steampowered.com/app/683320/",
+      "title": "GRIS — screenshot 3",
+      "credit": "Nomada Studio",
+      "license": "© Nomada Studio — moodboard only",
+      "api": "steam",
+      "query": "GRIS",
+      "generated": false,
+      "note": "Плавные растительные линии обрамляют центр кадра; бумажные заливки связывают органику и каменные формы.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "5143ccabfd30babac036a171e4c612d7c122c11d"
+    },
+    {
+      "file": "wikimedia-3086426c.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Papertheatre.jpg/1280px-Papertheatre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Papertheatre.jpg",
+      "title": "Papertheatre",
+      "credit": "Rüdiger Koch",
+      "license": "CC BY-SA 4.0",
+      "api": "wikimedia",
+      "query": "paper theatre",
+      "generated": false,
+      "note": "Бумажный театр: явные слои кулис и персонажи на переднем плане; для корабля берём принцип сцены-коробочки, не барочный орнамент.",
+      "w": 1280,
+      "h": 960,
+      "sha1": "3086426cd8d86e6675d6bb1e179f6b320d90830f"
+    },
+    {
+      "file": "steam-9686284d.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1889740/ss_1469a801a268e771e65b1c58f2930a9b33614e5d.1920x1080.jpg?t=1750783735",
+      "page": "https://store.steampowered.com/app/1889740/",
+      "title": "Paper Trail — screenshot 1",
+      "credit": "Newfangled Games",
+      "license": "© Newfangled Games — moodboard only",
+      "api": "steam",
+      "query": "Paper Trail",
+      "generated": false,
+      "note": "Холодная фактурная сцена, тёплый очаг и световой акцент на интерактивном объекте; бумажная рамка сохраняет ощущение страницы.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "9686284dd669e262e1d5d70ef055983af069214a"
+    },
+    {
+      "file": "steam-c855288d.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1889740/ss_82470980eb5d5fde9ffa0febee5892083b61f22a.1920x1080.jpg?t=1750783735",
+      "page": "https://store.steampowered.com/app/1889740/",
+      "title": "Paper Trail — screenshot 2",
+      "credit": "Newfangled Games",
+      "license": "© Newfangled Games — moodboard only",
+      "api": "steam",
+      "query": "Paper Trail",
+      "generated": false,
+      "note": "Крупные плоские листья и бумажные сгибы создают глубину; белые акценты отделяют предметы от воды.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "c855288d0ecc2814ce2af94eb6a503a29aaba90a"
+    },
+    {
+      "file": "steam-af96954b.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1889740/ss_a1a611020f74862495fa0777a6d5da84a0c061a2.1920x1080.jpg?t=1750783735",
+      "page": "https://store.steampowered.com/app/1889740/",
+      "title": "Paper Trail — screenshot 3",
+      "credit": "Newfangled Games",
+      "license": "© Newfangled Games — moodboard only",
+      "api": "steam",
+      "query": "Paper Trail",
+      "generated": false,
+      "note": "Композиция вокруг одного крупного очага, приглушённый фон и ясные маленькие персонажи; берём иерархию, не сюжет и символы.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "af96954b1ee66942cd72de655588f5da94b0d382"
+    }
+  ],
+  "pros": [
+    "узнаваемые силуэты",
+    "выразительная туманность без фотореализма"
+  ],
+  "cons": [
+    "сложнее сохранить обжитой уют",
+    "нельзя перегрузить фактурами интерфейс"
+  ],
+  "dropped": [
+    {
+      "file": "steam-b49bf8b4.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4567600/4c841321fa57392a5f3ccd700a5cd6e1ad801807/ss_4c841321fa57392a5f3ccd700a5cd6e1ad801807.1920x1080.jpg?t=1797465505",
+      "sha1": "b49bf8b4892309cf9fc1f67deaf6b32b602c4865"
+    },
+    {
+      "file": "steam-615fa4e4.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4567600/b7a616f2fe7aab8133a87b437d3f152e18ffa914/ss_b7a616f2fe7aab8133a87b437d3f152e18ffa914.1920x1080.jpg?t=1797465505",
+      "sha1": "615fa4e4c6bc24cfe82270b1103cb18080411ace"
+    },
+    {
+      "file": "steam-3c0cabd9.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4567600/ff8789e632092c46f5634aa40dda87626c0b53e2/ss_ff8789e632092c46f5634aa40dda87626c0b53e2.1920x1080.jpg?t=1797465505",
+      "sha1": "3c0cabd9f3e8f70e18e01984d37e54ea9d556633"
+    },
+    {
+      "file": "steam-9ca9187a.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1056380/ss_9ca9187a484012d8e4fe0ec910cf0cb79820510a.1920x1080.jpg?t=1554130586",
+      "sha1": "9ca9187a484012d8e4fe0ec910cf0cb79820510a"
+    },
+    {
+      "file": "steam-2f3a806c.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1056380/ss_2f3a806c69b5c6bed8e123d9212b9e51dc516ab1.1920x1080.jpg?t=1554130586",
+      "sha1": "2f3a806c69b5c6bed8e123d9212b9e51dc516ab1"
+    },
+    {
+      "file": "steam-5550d93e.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1056380/ss_5550d93ed3390cf255a73c765ddfddf9630ae7fc.1920x1080.jpg?t=1554130586",
+      "sha1": "5550d93ed3390cf255a73c765ddfddf9630ae7fc"
+    },
+    {
+      "file": "wikimedia-5509acc5.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/1._Preetzer_Papiertheatertreffen_1988_Plakat.jpg/1280px-1._Preetzer_Papiertheatertreffen_1988_Plakat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha1": "5509acc542707ff8216c48776ad242d1370385b5"
+    }
+  ]
+}

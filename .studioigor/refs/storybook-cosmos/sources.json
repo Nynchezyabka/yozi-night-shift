@@ -1,0 +1,158 @@
+{
+  "title": "Рисованная космическая сказка",
+  "text": "Правило: комната — иллюстрированная сцена, обрамлённая корнями. Свет: тёплые лампы и холодное свечение туманности. Форма: мягкие силуэты, живописные поверхности, слои кулис. Возможная реализация: 2D-сцены с параллаксом.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "иллюстрация",
+    "сценические слои"
+  ],
+  "items": [
+    {
+      "file": "steam-4db8aa45.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1049710/ss_e0ab1295a67a34424f5f0e2e226e38e30f90fcf0.1920x1080.jpg?t=1728901960",
+      "page": "https://store.steampowered.com/app/1049710/",
+      "title": "Minute of Islands — screenshot 1",
+      "credit": "Studio Fizbin",
+      "license": "© Studio Fizbin — moodboard only",
+      "api": "steam",
+      "query": "Minute of Islands",
+      "generated": false,
+      "note": "Берём органически изогнутые трубы-корни как кулисы переднего плана, ручной контур и маленький светлый фокус среди приглушённых масс. Для машинного помещения корабля-Дерева; не переносить мрачную грязь и чрезмерную темноту.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "4db8aa457e0b2564d05146bec8a69f8620fde918"
+    },
+    {
+      "file": "steam-08e5ec1b.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/972660/ss_6ae155cb7c5f65f46a8f0dc43ba57aff8f57616c.1920x1080.jpg?t=1796057778",
+      "page": "https://store.steampowered.com/app/972660/",
+      "title": "Spiritfarer®: Farewell Edition — screenshot 2",
+      "credit": "Thunder Lotus",
+      "license": "© Thunder Lotus — moodboard only",
+      "api": "steam",
+      "query": "Spiritfarer®: Farewell Edition",
+      "generated": false,
+      "note": "Берём небольшие медово-жёлтые ореолы отдельных фонариков на глубоком синем фоне, мягкие силуэты крон и камерную сцену общения. Холодный сигнал должен оставаться отдельным циановым акцентом; текстовое окно и героев не копировать.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "08e5ec1b898295bd88f90830016c80f5488690f9"
+    },
+    {
+      "file": "steam-474e84d0.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1272840/ss_0d2bac05234a73ac1cc9dbcbee31e6774e8846df.1920x1080.jpg?t=1757944538",
+      "page": "https://store.steampowered.com/app/1272840/",
+      "title": "Dordogne — screenshot 1",
+      "credit": "UN JE NE SAIS QUOI, UMANIMATION",
+      "license": "© UN JE NE SAIS QUOI, UMANIMATION — moodboard only",
+      "api": "steam",
+      "query": "Dordogne",
+      "generated": false,
+      "note": "Берём акварельные наплывы, видимое зерно бумаги, потерянные края листвы и островки проработки вокруг дома. Так рисовать жилые ниши корабля-Дерева; белые пустоты заменить спокойной глубиной космоса, не заливать весь кадр деталями.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "474e84d0719bf5e61e17770f3c9a3f506014846a"
+    },
+    {
+      "file": "steam-80834c2d.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1080750/ss_ceb7ecc911114ed77e1c458b61d7cc3ea8453477.1920x1080.jpg?t=1791222467",
+      "page": "https://store.steampowered.com/app/1080750/",
+      "title": "Mutazione — screenshot 1",
+      "credit": "Die Gute Fabrik",
+      "license": "© Die Gute Fabrik — moodboard only",
+      "api": "steam",
+      "query": "Mutazione",
+      "generated": false,
+      "note": "Берём три разнесённых плана плоской листвы, округлые кроны без жёстких контуров и силуэт персонажа, читаемый пятном. Пример мягкой бумажной сцены для тихой встречи с эхом, без необходимости копировать существо.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "80834c2df09fdfe11d0bd2cbdef43fac46acdc7c"
+    },
+    {
+      "file": "steam-ed1de10d.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1080750/ss_7886db1388c05684a73d2a16a0eecc0d13409dc0.1920x1080.jpg?t=1791222467",
+      "page": "https://store.steampowered.com/app/1080750/",
+      "title": "Mutazione — screenshot 2",
+      "credit": "Die Gute Fabrik",
+      "license": "© Die Gute Fabrik — moodboard only",
+      "api": "steam",
+      "query": "Mutazione",
+      "generated": false,
+      "note": "Главный референс корабля-Дерева: жилая площадка встроена в огромный ствол, лестницы связывают ярусы, горшечные растения формируют маленькую сцену. Берём матовую фактуру и крупные простые листья; добавить более явный тёплый свет очага.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "ed1de10d4f6d3805ca85fb6d28cbf57eb16aae22"
+    },
+    {
+      "file": "openverse-f03e573a.jpg",
+      "url": "https://live.staticflickr.com/3200/2972320505_c5dd53bb8d_b.jpg",
+      "page": "https://www.flickr.com/photos/23586209@N03/2972320505",
+      "title": "Paper theatre",
+      "credit": "Kotomi_",
+      "license": "CC BY-NC 2.0",
+      "api": "openverse",
+      "query": "paper theatre",
+      "generated": false,
+      "note": "Берём устройство paper theatre: передняя рама, несколько разнесённых растительных кулис, просвет к заднику и свободный игровой пол. Корни корабля работают рамой вместо позолоченного портала; викторианский декор не переносить. Фото CC BY-NC 2.0 — только некоммерческая доска референсов, не игровой ассет.",
+      "w": 768,
+      "h": 1024,
+      "sha1": "f03e573a38adaba949e1f6c5d0f6f28bc712ce4c",
+      "source": "flickr",
+      "attribution": "\"Paper theatre\" by Kotomi_ is licensed under CC BY-NC 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc/2.0/."
+    },
+    {
+      "file": "openverse-fe4f5654.jpg",
+      "url": "https://live.staticflickr.com/906/41273021874_9fb444ccae_b.jpg",
+      "page": "https://www.flickr.com/photos/153584064@N07/41273021874",
+      "title": "The great nebula in Orion from the trovelot astronomical drawings (1881-1882) by E. L. Trouvelot (1827-1895)",
+      "credit": "Free Public Domain Illustrations by rawpixel",
+      "license": "CC BY 2.0",
+      "api": "openverse",
+      "query": "Trouvelot nebula",
+      "generated": false,
+      "note": "Берём рисованную туманность как мягкие полупрозрачные ленты вокруг компактного свечения, редкие звёзды и большое отрицательное пространство. Приём для живого эха; зелёно-сепийный цвет заменить холодным цианом, не делать фотографический галактический шум. Источник указан как CC BY 2.0.",
+      "w": 1024,
+      "h": 825,
+      "sha1": "fe4f5654a118de48bbd2d5aaac44e4a1c7d84e4d",
+      "source": "flickr",
+      "attribution": "\"The great nebula in Orion from the trovelot astronomical drawings (1881-1882) by E. L. Trouvelot (1827-1895)\" by Free Public Domain Illustrations by rawpixel is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/."
+    },
+    {
+      "file": "openverse-29564c5e.jpg",
+      "url": "https://live.staticflickr.com/3863/14839058055_7905d2ab3b_b.jpg",
+      "page": "https://www.flickr.com/photos/97123293@N07/14839058055",
+      "title": "Black tree fern, or mamaku in the Maori language. Cyathea medullaris. Black trunks topped with giant fronds to 5 meters long. Grows to 20 m high. Native to the south-west Pacific from Fiji to New Zealand. Garden ferns (1862)",
+      "credit": "Swallowtail Garden Seeds",
+      "license": "Public Domain Mark",
+      "api": "openverse",
+      "query": "botanical illustration fern",
+      "generated": false,
+      "note": "Берём веерные дуги папоротника, свёрнутые молодые побеги и ритм крупных перьев как язык кроны и корней корабля. Мелкую научную штриховку упростить до мягких пятен; подписи, штампы и эмблему не переносить. Public Domain Mark.",
+      "w": 589,
+      "h": 1024,
+      "sha1": "29564c5e257458a99924fdd6144045d6da8cc69a",
+      "source": "flickr",
+      "attribution": "\"Black tree fern, or mamaku in the Maori language. Cyathea medullaris. Black trunks topped with giant fronds to 5 meters long. Grows to 20 m high. Native to the south-west Pacific from Fiji to New Zealand. Garden ferns (1862)\" by Swallowtail Garden Seeds is marked with Public Domain Mark 1.0. To view the terms, visit https://creativecommons.org/publicdomain/mark/1.0/."
+    }
+  ],
+  "pros": [
+    "тёплый обжитой мир",
+    "выразительная органика Дерева"
+  ],
+  "cons": [
+    "нужно отделить интерактивные предметы от рисунка",
+    "фактуры требуют согласованности"
+  ],
+  "dropped": [
+    {
+      "file": "steam-01e890fd.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1049710/ss_fa6f1554f770d846dab80418e98c1fa7288ae30c.1920x1080.jpg?t=1728901960",
+      "sha1": "01e890fd2dc226dc66b2b1fc1926ea04d9c62043"
+    },
+    {
+      "file": "steam-3b60d646.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/972660/ss_a751970e68bc928538fbc4f52d6090c6ff1d8974.1920x1080.jpg?t=1796057778",
+      "sha1": "3b60d6466c7fd6cbeb923fe3163eb94e60988137"
+    }
+  ]
+}

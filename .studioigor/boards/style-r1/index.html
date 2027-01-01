@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Йози — выбираем визуальное направление</title>
+<style>
+:root{--bg:#111214;--panel:#1a1b1f;--line:#2a2c31;--fg:#e9e9ea;--dim:#9a9ba0;--acc:#e8a33d;--ok:#57c48a;--bad:#ec6a5e;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:7rem}
+header{padding:2rem 1.25rem 1rem;max-width:88rem;margin:0 auto}
+h1{margin:0 0 .3rem;font-size:1.7rem;letter-spacing:-.01em}
+.sub{color:var(--dim);margin:0 0 .6rem}
+.q{font-size:1.1rem;margin:.6rem 0 0;font-weight:600}
+main{max-width:88rem;margin:0 auto;padding:0 1.25rem}
+.opt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.1rem 1.2rem;margin:0 0 1.2rem;transition:border-color .15s}
+.opt.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.ohd{display:flex;gap:.8rem;align-items:flex-start;flex-wrap:wrap}
+.ohd h2{margin:0;font-size:1.25rem;flex:1 1 20rem}
+.pick{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:.4rem 1rem;font:inherit;cursor:pointer}
+.opt.sel .pick{background:var(--acc);border-color:var(--acc);color:#111}
+.tags{margin:.35rem 0 0}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 .55rem;margin:0 .3rem .3rem 0;font-size:.8rem;color:var(--dim)}
+.text{margin:.6rem 0 .2rem;white-space:pre-wrap;max-width:60rem}
+.pal{display:flex;gap:.35rem;margin:.6rem 0 1.7rem;flex-wrap:wrap}
+.sw{width:3.2rem;height:2.2rem;border-radius:6px;position:relative;border:1px solid var(--line)}
+.sw span{position:absolute;bottom:-1.25rem;left:0;font-size:.68rem;color:var(--dim);font-family:ui-monospace,Menlo,monospace}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0;max-width:60rem}
+.pc ul{margin:.2rem 0;padding-left:1.1rem}.pc h4{margin:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem;margin-top:.8rem}
+.m{position:relative;border-radius:10px;overflow:hidden;background:#000;border:2px solid transparent;aspect-ratio:16/10}
+.m.like{border-color:var(--ok)}.m.dislike{border-color:var(--bad);opacity:.55}
+.m img,.m video{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.m .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:.3rem;padding:.35rem;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.m .bar button{flex:0 0 auto;border:0;border-radius:6px;padding:.2rem .55rem;font:600 .78rem/1.4 inherit;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
+.m.like .b-like{background:var(--ok);color:#06140c}.m.dislike .b-dis{background:var(--bad);color:#1a0503}
+.m .cap{flex:1;color:#ddd;font-size:.75rem;align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gen{position:absolute;top:.4rem;left:.4rem;background:rgba(0,0,0,.7);color:#fff;font-size:.7rem;padding:.05rem .45rem;border-radius:4px}
+textarea{width:100%;min-height:3.2rem;margin-top:.8rem;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;font:inherit;resize:vertical}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:.7rem 1.25rem}
+.fin{max-width:88rem;margin:0 auto;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.fin textarea{margin:0;flex:1 1 20rem;min-height:2.6rem}
+.send{background:var(--acc);color:#111;border:0;border-radius:10px;padding:.7rem 1.4rem;font:700 1rem inherit;cursor:pointer}
+.stat{color:var(--dim);font-size:.85rem}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10;padding:1rem}
+#lb.on{display:flex}#lb img,#lb video{max-width:96vw;max-height:84vh;object-fit:contain}
+#lb .meta{color:#ccc;font-size:.85rem;margin-top:.6rem;text-align:center;max-width:70rem}
+#lb a{color:var(--acc)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:11;padding:1rem}
+#ov.on{display:flex}#ov .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.4rem;max-width:44rem;width:100%}
+#ov textarea{min-height:12rem;font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
+@media (max-width:40rem){.pc{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(10rem,1fr))}}
+</style>
+</head>
+<body>
+<header><h1 id="t"></h1><p class="sub" id="s"></p><p class="q" id="qq"></p></header>
+<main id="opts"></main>
+<footer><div class="fin">
+  <textarea id="gc" placeholder="General comment: what to take, what to drop, what's missing…"></textarea>
+  <span class="stat" id="stat"></span>
+  <button class="send" id="send">Send</button>
+</div></footer>
+<div id="lb"></div>
+<div id="ov"><div class="box" id="ovb"></div></div>
+<script type="application/json" id="data">{"title": "Йози — выбираем визуальное направление", "subtitle": "Четыре языка для одного мира. Это референсы приёмов, не готовые экраны новой игры.", "question": "Какое направление ближе? Отметь понравившиеся кадры и напиши, что сохранить из прежних концептов. Можно предложить смесь или оставить выбор мне.", "mode": "single", "options": [{"id": "retro-watch", "title": "Ретро-пиксельная ночная вахта", "text": "Ближайшее к сохранённым концептам направление. Правило: обжитые комнаты, узнаваемые предметы, корни и ретро-панели. Свет: янтарный домашний против сине-фиолетовой ночи. Форма: чёткие пиксельные силуэты и крупные зоны взаимодействия. Возможная реализация: 2D-сцены с пиксельной анимацией.", "palette": [], "tags": ["2D", "пиксель-арт", "ретро-аниме"], "pros": ["преемственность с прежними концептами", "читаемые предметы и уютный свет"], "cons": ["нужна единая пиксельная сетка", "мелкие детали теряются при масштабировании"], "media": [{"src": "../../refs/retro-watch/steam-c26fc2eb.jpg", "caption": "Свет и планы: холодные бирюзовые экраны образуют локальные пятна на тёмном рабочем столе; чёрный передний план обрамляет читаемый центр комнаты. Для приёмника сигнала берём контраст и отдельный световой остров, не круглую эмблему, героя или интерфейс. Зелёное общее освещение смягчить, чтобы не получить лабораторию-хоррор.", "source": "https://store.steampowered.com/app/1921980/", "credit": "DigiTales Interactive", "license": "© DigiTales Interactive — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/retro-watch/steam-18fb4f86.jpg", "caption": "Материал и постановка предметов: старый выпуклый телевизор, аппаратура на столике и металлические стеновые секции читаются разными простыми силуэтами; сиреневый верхний свет выделяет место действия на тёплой ржавой стене. Берём масштаб и раздельность интерактивных предметов для радиоуголка; исключить персонажей, плакат и сценическую композицию.", "source": "https://store.steampowered.com/app/977880/", "credit": "Pixpil", "license": "© Pixpil — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/retro-watch/steam-ec042cb0.jpg", "caption": "Композиция маршрута: светлая пустая дорожка и широкая центральная лестница отделены от насыщенных деталями фасадов; трубы, решётки и сколотая краска создают обжитой ретро-материал. Берём спокойный проход между комнатами и группировку деталей по краям; не переносить вывески, персонажей и HUD, плотность вывесок для нашего кадра избыточна.", "source": "https://store.steampowered.com/app/977880/", "credit": "Pixpil", "license": "© Pixpil — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/retro-watch/steam-f767607c.jpg", "caption": "Композиция мостика: срез корпуса работает тёмной рамой, пульты сходятся к единственному креслу, редкие циановые индикаторы читаются в тишине космоса. Берём силуэт рабочих мест и разреженный холодный свет для сигнала, не раскладку кнопок. Поднять яркость пола и добавить тёплую бытовую лампу: исходник слишком тёмный для нашего основного кадра.", "source": "https://store.steampowered.com/app/1844080/", "credit": "Ghost Cat Games", "license": "© Ghost Cat Games — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/retro-watch/steam-bffbf354.jpg", "caption": "Читаемая каюта: кровать в тёплой охристо-терракотовой нише слева, коврик в центре и холодный терминал справа разделяют сон и связь без подписей. Берём крупные бытовые силуэты, ткань против металла и свободный проход; не копировать кота, персонажа, иконку конверта или планировку буквально.", "source": "https://store.steampowered.com/app/1844080/", "credit": "Ghost Cat Games", "license": "© Ghost Cat Games — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/retro-watch/steam-5ee5cfd0.jpg", "caption": "Тёплые домашние окна: небольшое сливочно-жёлтое окно верхнего вагончика и мягкий янтарный круг фонаря собирают жилой остров среди сине-фиолетовых теней. Берём соотношение малого яркого окна и большого спокойного ночного окружения для корабля-Дерева; не усиливать bloom до потери пиксельных границ.", "source": "https://store.steampowered.com/app/977880/", "credit": "Pixpil", "license": "© Pixpil — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/retro-watch/steam-41d8eb87.jpg", "caption": "Силуэт жилого корабля: округлая масса постройки, надстройки-вагончики и тонкая антенна различимы до чтения текстур; охристый корпус сопоставлен с холодными деревьями и далью. Берём иерархию большой уютной массы и малых технических пристроек для корабля-Дерева, не форму зверя, знак, архитектуру или изображённых существ.", "source": "https://store.steampowered.com/app/977880/", "credit": "Pixpil", "license": "© Pixpil — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/retro-watch/gen-17e13056.png", "caption": "Ранее сохранённый концепт, не новый кадр игры. Ориентир преемственности: корни, тёплый свет, мятный йози, домашние предметы; камера и реализация выбираются заново.", "source": "", "credit": "Материалы текущего проекта; существующий концепт", "license": "generated for the project", "generated": true, "kind": "image"}, {"src": "../../refs/retro-watch/gen-658e6e51.png", "caption": "Ранее сохранённый концепт, не новый кадр игры. Ориентир преемственности: корни, тёплый свет, мятный йози, домашние предметы; камера и реализация выбираются заново.", "source": "", "credit": "Материалы текущего проекта; существующий концепт", "license": "generated for the project", "generated": true, "kind": "image"}]}, {"id": "storybook-cosmos", "title": "Рисованная космическая сказка", "text": "Правило: комната — иллюстрированная сцена, обрамлённая корнями. Свет: тёплые лампы и холодное свечение туманности. Форма: мягкие силуэты, живописные поверхности, слои кулис. Возможная реализация: 2D-сцены с параллаксом.", "palette": [], "tags": ["2D", "иллюстрация", "сценические слои"], "pros": ["тёплый обжитой мир", "выразительная органика Дерева"], "cons": ["нужно отделить интерактивные предметы от рисунка", "фактуры требуют согласованности"], "media": [{"src": "../../refs/storybook-cosmos/steam-4db8aa45.jpg", "caption": "Берём органически изогнутые трубы-корни как кулисы переднего плана, ручной контур и маленький светлый фокус среди приглушённых масс. Для машинного помещения корабля-Дерева; не переносить мрачную грязь и чрезмерную темноту.", "source": "https://store.steampowered.com/app/1049710/", "credit": "Studio Fizbin", "license": "© Studio Fizbin — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/storybook-cosmos/steam-08e5ec1b.jpg", "caption": "Берём небольшие медово-жёлтые ореолы отдельных фонариков на глубоком синем фоне, мягкие силуэты крон и камерную сцену общения. Холодный сигнал должен оставаться отдельным циановым акцентом; текстовое окно и героев не копировать.", "source": "https://store.steampowered.com/app/972660/", "credit": "Thunder Lotus", "license": "© Thunder Lotus — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/storybook-cosmos/steam-474e84d0.jpg", "caption": "Берём акварельные наплывы, видимое зерно бумаги, потерянные края листвы и островки проработки вокруг дома. Так рисовать жилые ниши корабля-Дерева; белые пустоты заменить спокойной глубиной космоса, не заливать весь кадр деталями.", "source": "https://store.steampowered.com/app/1272840/", "credit": "UN JE NE SAIS QUOI, UMANIMATION", "license": "© UN JE NE SAIS QUOI, UMANIMATION — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/storybook-cosmos/steam-80834c2d.jpg", "caption": "Берём три разнесённых плана плоской листвы, округлые кроны без жёстких контуров и силуэт персонажа, читаемый пятном. Пример мягкой бумажной сцены для тихой встречи с эхом, без необходимости копировать существо.", "source": "https://store.steampowered.com/app/1080750/", "credit": "Die Gute Fabrik", "license": "© Die Gute Fabrik — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/storybook-cosmos/steam-ed1de10d.jpg", "caption": "Главный референс корабля-Дерева: жилая площадка встроена в огромный ствол, лестницы связывают ярусы, горшечные растения формируют маленькую сцену. Берём матовую фактуру и крупные простые листья; добавить более явный тёплый свет очага.", "source": "https://store.steampowered.com/app/1080750/", "credit": "Die Gute Fabrik", "license": "© Die Gute Fabrik — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/storybook-cosmos/openverse-f03e573a.jpg", "caption": "Берём устройство paper theatre: передняя рама, несколько разнесённых растительных кулис, просвет к заднику и свободный игровой пол. Корни корабля работают рамой вместо позолоченного портала; викторианский декор не переносить. Фото CC BY-NC 2.0 — только некоммерческая доска референсов, не игровой ассет.", "source": "https://www.flickr.com/photos/23586209@N03/2972320505", "credit": "Kotomi_", "license": "CC BY-NC 2.0", "generated": false, "kind": "image"}, {"src": "../../refs/storybook-cosmos/openverse-fe4f5654.jpg", "caption": "Берём рисованную туманность как мягкие полупрозрачные ленты вокруг компактного свечения, редкие звёзды и большое отрицательное пространство. Приём для живого эха; зелёно-сепийный цвет заменить холодным цианом, не делать фотографический галактический шум. Источник указан как CC BY 2.0.", "source": "https://www.flickr.com/photos/153584064@N07/41273021874", "credit": "Free Public Domain Illustrations by rawpixel", "license": "CC BY 2.0", "generated": false, "kind": "image"}, {"src": "../../refs/storybook-cosmos/openverse-29564c5e.jpg", "caption": "Берём веерные дуги папоротника, свёрнутые молодые побеги и ритм крупных перьев как язык кроны и корней корабля. Мелкую научную штриховку упростить до мягких пятен; подписи, штампы и эмблему не переносить. Public Domain Mark.", "source": "https://www.flickr.com/photos/97123293@N07/14839058055", "credit": "Swallowtail Garden Seeds", "license": "Public Domain Mark", "generated": false, "kind": "image"}]}, {"id": "tree-ship-diorama", "title": "Корабль-Дерево как миниатюра", "text": "Правило: корабль — маленький объёмный мир, комнаты и корни составляют цельный силуэт. Свет: тёплые окна на холодном фоне космоса. Форма: округлое резное дерево, крупные детали, тактильные материалы. Возможная реализация: стилизованная 3D-диорама или её пререндер.", "palette": [], "tags": ["3D", "миниатюра", "объёмный свет"], "pros": ["ощущение дома в огромном космосе", "выразительный свет и глубина"], "cons": ["больше работы над моделями и анимацией", "требуется Blender и 3D-пайплайн"], "media": [{"src": "../../refs/tree-ship-diorama/steam-a5e291f4.jpg", "caption": "Свет и масштаб: светящийся округлый бутон на холодном синем окружении; маленький персонаж рядом с крупной органической формой. Берём цветовое разделение и мягкую лепку, не форму лягушки.", "source": "https://store.steampowered.com/app/990630/", "credit": "Hello Games", "license": "© Hello Games — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/tree-ship-diorama/steam-4cd8aae1.jpg", "caption": "Комната в корнях: большая выгнутая органическая арка обнимает очаг, тёплый свет снизу собирает уютный бытовой уголок. Берём резные округлые края, простую утварь и локальное освещение, не яркость пересвеченного огня.", "source": "https://store.steampowered.com/app/990630/", "credit": "Hello Games", "license": "© Hello Games — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/tree-ship-diorama/steam-a95401d1.jpg", "caption": "Миниатюра: приподнятый ракурс, короткие скруглённые каменные блоки и дерево, вплетённое в стену; комнаты читаются группой небольших открытых объёмов. Берём рукотворные стыки и матовые материалы, не готический декор и не UI.", "source": "https://store.steampowered.com/app/2198150/", "credit": "Pounce Light", "license": "© Pounce Light — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/tree-ship-diorama/steam-3907578e.jpg", "caption": "Главный референс света: маленький янтарный фонарь у двери и тёплые окна на глубоком холодном сине-бирюзовом фоне. Освещать отдельные жилые карманы корабля, оставляя внешний силуэт прохладным; не переносить интерфейс настройки цвета.", "source": "https://store.steampowered.com/app/2198150/", "credit": "Pounce Light", "license": "© Pounce Light — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/tree-ship-diorama/steam-d38d376c.jpg", "caption": "Композиция маленького дома: крыша, крыльцо и круг общения у костра читаются сверху с первого взгляда; крупные цветовые массы, крошечный экипаж. Берём масштаб и ясность планировки; пиксельный фильтр и плоскую листву не переносить.", "source": "https://store.steampowered.com/app/1055540/", "credit": "adamgryu", "license": "© adamgryu — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/tree-ship-diorama/steam-b62ca56a.jpg", "caption": "Материал и геометрия: толстые ступени с мягкими фасками, вырезанные крупными гранями скалы и тонкие накладные слои зелени. Берём тактильный резной масштаб и широкие чистые поверхности вместо фотореалистичной коры.", "source": "https://store.steampowered.com/app/990630/", "credit": "Hello Games", "license": "© Hello Games — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/tree-ship-diorama/steam-b8d12dab.jpg", "caption": "Силуэт дерева: плавно изогнутые стволы и редкие ветви задают вертикальный ритм; округлая ступенчатая площадка как основание миниатюры, маленький персонаж — мерка масштаба. Берём холодный контровой свет для отделения корней от космоса.", "source": "https://store.steampowered.com/app/990630/", "credit": "Hello Games", "license": "© Hello Games — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/tree-ship-diorama/openverse-4e7d34d9.jpg", "caption": "Физическая миниатюра: округлая керамическая оболочка обнимает деревянный вход с годичными кольцами, веточками и круглым отверстием; дом стоит прямо на древесном основании. Берём толстые края, компактный силуэт дома-объекта и сопряжение дерева с жилой камерой. Не копировать чайник, белую глазурь и фотореалистичные текстуры.", "source": "https://www.flickr.com/photos/7256454@N05/3453444691", "credit": "JeffChristiansen", "license": "CC BY-SA 2.0", "generated": false, "kind": "image"}]}, {"id": "ink-and-nebula", "title": "Бумажный атлас туманностей", "text": "Правило: космические явления — крупные пятна туши и бумаги, корабль — чёткая маленькая сцена в разрезе. Настроение: созерцательное, с редкими светящимися акцентами. Форма: плоские органические слои, графичные силуэты. Цвет: бумага, чернильно-синий, зелёный, один бирюзовый сигнал. Игра: 2D с текстурами, слоями и анимацией.", "palette": [], "tags": ["2D", "бумага", "графика"], "pros": ["узнаваемые силуэты", "выразительная туманность без фотореализма"], "cons": ["сложнее сохранить обжитой уют", "нельзя перегрузить фактурами интерфейс"], "media": [{"src": "../../refs/ink-and-nebula/steam-26f35876.jpg", "caption": "Крупное цветовое пятно явления на почти пустом фоне; берём масштаб и бумажную фактуру, не существо и архитектуру.", "source": "https://store.steampowered.com/app/683320/", "credit": "Nomada Studio", "license": "© Nomada Studio — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/ink-and-nebula/steam-804ffb40.jpg", "caption": "Перекрывающиеся плоские силуэты и светлый диск отделяют планы без трёхмерных материалов.", "source": "https://store.steampowered.com/app/683320/", "credit": "Nomada Studio", "license": "© Nomada Studio — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/ink-and-nebula/steam-5143ccab.jpg", "caption": "Плавные растительные линии обрамляют центр кадра; бумажные заливки связывают органику и каменные формы.", "source": "https://store.steampowered.com/app/683320/", "credit": "Nomada Studio", "license": "© Nomada Studio — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/ink-and-nebula/wikimedia-3086426c.jpg", "caption": "Бумажный театр: явные слои кулис и персонажи на переднем плане; для корабля берём принцип сцены-коробочки, не барочный орнамент.", "source": "https://commons.wikimedia.org/wiki/File:Papertheatre.jpg", "credit": "Rüdiger Koch", "license": "CC BY-SA 4.0", "generated": false, "kind": "image"}, {"src": "../../refs/ink-and-nebula/steam-9686284d.jpg", "caption": "Холодная фактурная сцена, тёплый очаг и световой акцент на интерактивном объекте; бумажная рамка сохраняет ощущение страницы.", "source": "https://store.steampowered.com/app/1889740/", "credit": "Newfangled Games", "license": "© Newfangled Games — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/ink-and-nebula/steam-c855288d.jpg", "caption": "Крупные плоские листья и бумажные сгибы создают глубину; белые акценты отделяют предметы от воды.", "source": "https://store.steampowered.com/app/1889740/", "credit": "Newfangled Games", "license": "© Newfangled Games — moodboard only", "generated": false, "kind": "image"}, {"src": "../../refs/ink-and-nebula/steam-af96954b.jpg", "caption": "Композиция вокруг одного крупного очага, приглушённый фон и ясные маленькие персонажи; берём иерархию, не сюжет и символы.", "source": "https://store.steampowered.com/app/1889740/", "credit": "Newfangled Games", "license": "© Newfangled Games — moodboard only", "generated": false, "kind": "image"}]}]}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const KEY = 'studioigor-board:' + location.pathname;
+let S = {selected: [], reactions: {}, comments: {}, comment: ''};
+try { const v = localStorage.getItem(KEY); if (v) S = Object.assign(S, JSON.parse(v)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} stat(); };
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
+document.getElementById('t').textContent = D.title || '';
+document.getElementById('s').textContent = D.subtitle || '';
+document.getElementById('qq').textContent = D.question || '';
+document.title = D.title || 'Board';
+const flat = [];
+const box = document.getElementById('opts');
+(D.options || []).forEach(o => {
+  const c = el('section', 'opt'); c.dataset.id = o.id;
+  const hd = el('div', 'ohd'); hd.appendChild(el('h2', '', o.title));
+  if (D.mode !== 'none') {
+    const b = el('button', 'pick', D.mode === 'multi' ? 'Mark' : 'Choose');
+    b.onclick = () => {
+      if (D.mode === 'multi') S.selected = S.selected.includes(o.id) ? S.selected.filter(x => x !== o.id) : [...S.selected, o.id];
+      else S.selected = S.selected.includes(o.id) ? [] : [o.id];
+      paint(); save();
+    };
+    hd.appendChild(b);
+  }
+  c.appendChild(hd);
+  if (o.tags && o.tags.length) { const t = el('div', 'tags'); o.tags.forEach(x => t.appendChild(el('span', 'tag', x))); c.appendChild(t); }
+  if (o.text) c.appendChild(el('p', 'text', o.text));
+  if (o.palette && o.palette.length) {
+    const p = el('div', 'pal');
+    o.palette.forEach(h => { const w = el('div', 'sw'); w.style.background = h; w.appendChild(el('span', '', h)); p.appendChild(w); });
+    c.appendChild(p);
+  }
+  if ((o.pros && o.pros.length) || (o.cons && o.cons.length)) {
+    const pc = el('div', 'pc');
+    [['Pros', o.pros || []], ['Cons', o.cons || []]].forEach(([h, l]) => {
+      const d = el('div'); d.appendChild(el('h4', '', h)); const u = el('ul'); l.forEach(x => u.appendChild(el('li', '', x))); d.appendChild(u); pc.appendChild(d);
+    });
+    c.appendChild(pc);
+  }
+  if (o.media && o.media.length) {
+    const g = el('div', 'grid');
+    o.media.forEach(m => {
+      const idx = flat.length; flat.push(m);
+      const key = m.src;
+      const w = el('div', 'm'); w.dataset.key = key;
+      const v = m.kind === 'video' ? el('video') : el('img');
+      if (m.kind === 'video') { v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; }
+      else v.loading = 'lazy';
+      v.src = m.src; v.alt = m.caption || ''; v.onclick = () => lb(idx);
+      w.appendChild(v);
+      if (m.generated) w.appendChild(el('span', 'gen', 'generated'));
+      const bar = el('div', 'bar');
+      const bl = el('button', 'b-like', 'Like'); bl.onclick = () => react(key, 'like');
+      const bd = el('button', 'b-dis', 'Not it'); bd.onclick = () => react(key, 'dislike');
+      bar.appendChild(bl); bar.appendChild(bd); bar.appendChild(el('span', 'cap', m.caption || ''));
+      w.appendChild(bar); g.appendChild(w);
+    });
+    c.appendChild(g);
+  }
+  const ta = el('textarea'); ta.placeholder = 'Comment on option "' + o.title + '"';
+  ta.value = S.comments[o.id] || ''; ta.oninput = () => { S.comments[o.id] = ta.value; save(); };
+  c.appendChild(ta);
+  box.appendChild(c);
+});
+const gc = document.getElementById('gc'); gc.value = S.comment || ''; gc.oninput = () => { S.comment = gc.value; save(); };
+function react(k, v) { S.reactions[k] = S.reactions[k] === v ? undefined : v; if (!S.reactions[k]) delete S.reactions[k]; paint(); save(); }
+function paint() {
+  document.querySelectorAll('.opt').forEach(c => c.classList.toggle('sel', S.selected.includes(c.dataset.id)));
+  document.querySelectorAll('.m').forEach(w => { const r = S.reactions[w.dataset.key]; w.classList.toggle('like', r === 'like'); w.classList.toggle('dislike', r === 'dislike'); });
+}
+function stat() {
+  const r = Object.values(S.reactions);
+  document.getElementById('stat').textContent = 'Selected: ' + S.selected.length + ' · liked: ' + r.filter(x => x === 'like').length + ' · not it: ' + r.filter(x => x === 'dislike').length;
+}
+let cur = -1;
+function lb(i) {
+  cur = i; const m = flat[i]; const L = document.getElementById('lb'); L.innerHTML = '';
+  const v = m.kind === 'video' ? el('video') : el('img'); v.src = m.src;
+  if (m.kind === 'video') { v.controls = true; v.autoplay = true; v.loop = true; }
+  L.appendChild(v);
+  const meta = el('div', 'meta');
+  meta.appendChild(document.createTextNode([m.caption, m.credit, m.license, m.generated ? 'generated' : ''].filter(Boolean).join(' · ') + ' '));
+  if (m.source) { const a = el('a', '', 'source'); a.href = m.source; a.target = '_blank'; a.rel = 'noopener'; meta.appendChild(a); }
+  meta.appendChild(el('div', '', '← → browse · Esc close · L like · D not it'));
+  L.appendChild(meta); L.classList.add('on');
+}
+document.getElementById('lb').onclick = e => { if (e.target.id === 'lb') { e.currentTarget.classList.remove('on'); cur = -1; } };
+document.addEventListener('keydown', e => {
+  if (cur < 0) return;
+  if (e.key === 'Escape') { document.getElementById('lb').classList.remove('on'); cur = -1; }
+  if (e.key === 'ArrowRight') lb((cur + 1) % flat.length);
+  if (e.key === 'ArrowLeft') lb((cur - 1 + flat.length) % flat.length);
+  if (e.key === 'l' || e.key === 'L' || e.key === '\u0434') react(flat[cur].src, 'like');
+  if (e.key === 'd' || e.key === 'D' || e.key === '\u0432') react(flat[cur].src, 'dislike');
+});
+function overlay(nodes) { const b = document.getElementById('ovb'); b.innerHTML = ''; nodes.forEach(n => b.appendChild(n)); document.getElementById('ov').classList.add('on'); }
+document.getElementById('ov').onclick = e => { if (e.target.id === 'ov') e.currentTarget.classList.remove('on'); };
+document.getElementById('send').onclick = async () => {
+  const payload = {board: D.title, selected: S.selected, reactions: S.reactions, comments: S.comments, comment: S.comment};
+  try {
+    const r = await fetch('/api/feedback', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+    if (!r.ok) throw new Error(r.status);
+    overlay([el('h2', '', 'Sent'), el('p', '', 'The agent got the feedback. You can go back to the terminal.')]);
+  } catch (e) {
+    const ta = el('textarea'); ta.value = JSON.stringify(payload, null, 2);
+    const cp = el('button', 'send', 'Copy'); cp.onclick = () => { ta.select(); try { navigator.clipboard.writeText(ta.value); } catch (x) { document.execCommand('copy'); } cp.textContent = 'Copied'; };
+    overlay([el('h2', '', 'The board server is not running'), el('p', '', 'Copy the feedback and paste it into the chat with the agent.'), ta, cp]);
+  }
+};
+paint(); stat();
+</script>
+</body>
+</html>

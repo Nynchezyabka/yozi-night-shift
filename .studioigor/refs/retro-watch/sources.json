@@ -1,0 +1,197 @@
+{
+  "title": "Ретро-пиксельная ночная вахта",
+  "text": "Ближайшее к сохранённым концептам направление. Правило: обжитые комнаты, узнаваемые предметы, корни и ретро-панели. Свет: янтарный домашний против сине-фиолетовой ночи. Форма: чёткие пиксельные силуэты и крупные зоны взаимодействия. Возможная реализация: 2D-сцены с пиксельной анимацией.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "пиксель-арт",
+    "ретро-аниме"
+  ],
+  "items": [
+    {
+      "file": "steam-c26fc2eb.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1921980/ss_e3e2cb0292d23ba3f1f4ebc5453ddffc371d04db.1920x1080.jpg?t=1795971300",
+      "page": "https://store.steampowered.com/app/1921980/",
+      "title": "Between Horizons – A Sci-Fi Detective Adventure — screenshot 1",
+      "credit": "DigiTales Interactive",
+      "license": "© DigiTales Interactive — moodboard only",
+      "api": "steam",
+      "query": "Between Horizons – A Sci-Fi Detective Adventure",
+      "generated": false,
+      "note": "Свет и планы: холодные бирюзовые экраны образуют локальные пятна на тёмном рабочем столе; чёрный передний план обрамляет читаемый центр комнаты. Для приёмника сигнала берём контраст и отдельный световой остров, не круглую эмблему, героя или интерфейс. Зелёное общее освещение смягчить, чтобы не получить лабораторию-хоррор.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "c26fc2eba8e6327270248af5727228a7412f0b40"
+    },
+    {
+      "file": "steam-18fb4f86.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_b3512f7576dbdd1e35dd3fb27a04f29174efb00d.1920x1080.jpg?t=1782290198",
+      "page": "https://store.steampowered.com/app/977880/",
+      "title": "Eastward — screenshot 2",
+      "credit": "Pixpil",
+      "license": "© Pixpil — moodboard only",
+      "api": "steam",
+      "query": "Eastward",
+      "generated": false,
+      "note": "Материал и постановка предметов: старый выпуклый телевизор, аппаратура на столике и металлические стеновые секции читаются разными простыми силуэтами; сиреневый верхний свет выделяет место действия на тёплой ржавой стене. Берём масштаб и раздельность интерактивных предметов для радиоуголка; исключить персонажей, плакат и сценическую композицию.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "18fb4f86c02f92932e4f48f370e8fc0b2a2a72cb"
+    },
+    {
+      "file": "steam-ec042cb0.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_2c7516dbcfba035a359a2eb7257356809a3f5eaa.1920x1080.jpg?t=1782290198",
+      "page": "https://store.steampowered.com/app/977880/",
+      "title": "Eastward — screenshot 3",
+      "credit": "Pixpil",
+      "license": "© Pixpil — moodboard only",
+      "api": "steam",
+      "query": "Eastward",
+      "generated": false,
+      "note": "Композиция маршрута: светлая пустая дорожка и широкая центральная лестница отделены от насыщенных деталями фасадов; трубы, решётки и сколотая краска создают обжитой ретро-материал. Берём спокойный проход между комнатами и группировку деталей по краям; не переносить вывески, персонажей и HUD, плотность вывесок для нашего кадра избыточна.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "ec042cb0b23592883728787c75a622236fe2e822"
+    },
+    {
+      "file": "steam-f767607c.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1844080/ss_c58bed0dc54fea404bae349999cf2453af64be2e.1920x1080.jpg?t=1794756481",
+      "page": "https://store.steampowered.com/app/1844080/",
+      "title": "Starwisp Hyperdrive — screenshot 1",
+      "credit": "Ghost Cat Games",
+      "license": "© Ghost Cat Games — moodboard only",
+      "api": "steam",
+      "query": "Starwisp Hyperdrive",
+      "generated": false,
+      "note": "Композиция мостика: срез корпуса работает тёмной рамой, пульты сходятся к единственному креслу, редкие циановые индикаторы читаются в тишине космоса. Берём силуэт рабочих мест и разреженный холодный свет для сигнала, не раскладку кнопок. Поднять яркость пола и добавить тёплую бытовую лампу: исходник слишком тёмный для нашего основного кадра.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "f767607c5f713abceea4ee69c7ec9314b4b54374"
+    },
+    {
+      "file": "steam-bffbf354.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1844080/ss_bb361080d80a1faa8ddd4296c4f07f1410888dfb.1920x1080.jpg?t=1794756481",
+      "page": "https://store.steampowered.com/app/1844080/",
+      "title": "Starwisp Hyperdrive — screenshot 2",
+      "credit": "Ghost Cat Games",
+      "license": "© Ghost Cat Games — moodboard only",
+      "api": "steam",
+      "query": "Starwisp Hyperdrive",
+      "generated": false,
+      "note": "Читаемая каюта: кровать в тёплой охристо-терракотовой нише слева, коврик в центре и холодный терминал справа разделяют сон и связь без подписей. Берём крупные бытовые силуэты, ткань против металла и свободный проход; не копировать кота, персонажа, иконку конверта или планировку буквально.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "bffbf35475c337d1ced24bc8c8f8b332ece60515"
+    },
+    {
+      "file": "steam-5ee5cfd0.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_fc97f011126b32f77cbb66a9dc59e22cc353c2b8.1920x1080.jpg?t=1782290198",
+      "page": "https://store.steampowered.com/app/977880/",
+      "title": "Eastward — screenshot 5",
+      "credit": "Pixpil",
+      "license": "© Pixpil — moodboard only",
+      "api": "steam",
+      "query": "Eastward",
+      "generated": false,
+      "note": "Тёплые домашние окна: небольшое сливочно-жёлтое окно верхнего вагончика и мягкий янтарный круг фонаря собирают жилой остров среди сине-фиолетовых теней. Берём соотношение малого яркого окна и большого спокойного ночного окружения для корабля-Дерева; не усиливать bloom до потери пиксельных границ.",
+      "w": 1280,
+      "h": 720,
+      "sha1": "5ee5cfd0eea2e94a8c406630bb4f115cfb6c633a"
+    },
+    {
+      "file": "steam-41d8eb87.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_c9a1045cf8d4c65cf0bdf38c4b5de7c9a05a0fb9.1920x1080.jpg?t=1782290198",
+      "page": "https://store.steampowered.com/app/977880/",
+      "title": "Eastward — screenshot 7",
+      "credit": "Pixpil",
+      "license": "© Pixpil — moodboard only",
+      "api": "steam",
+      "query": "Eastward",
+      "generated": false,
+      "note": "Силуэт жилого корабля: округлая масса постройки, надстройки-вагончики и тонкая антенна различимы до чтения текстур; охристый корпус сопоставлен с холодными деревьями и далью. Берём иерархию большой уютной массы и малых технических пристроек для корабля-Дерева, не форму зверя, знак, архитектуру или изображённых существ.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "41d8eb87fd9fa81d54f340cf1f361d213b7edf55"
+    },
+    {
+      "file": "gen-17e13056.png",
+      "url": "",
+      "page": "",
+      "title": "Сохранённый концепт проекта",
+      "credit": "Материалы текущего проекта; существующий концепт",
+      "license": "generated for the project",
+      "api": "generated",
+      "query": "",
+      "generated": true,
+      "note": "Ранее сохранённый концепт, не новый кадр игры. Ориентир преемственности: корни, тёплый свет, мятный йози, домашние предметы; камера и реализация выбираются заново.",
+      "w": 1365,
+      "h": 768,
+      "sha1": "17e1305635af9f0dbf27b04588dbd43e4879ff12"
+    },
+    {
+      "file": "gen-658e6e51.png",
+      "url": "",
+      "page": "",
+      "title": "Сохранённый концепт проекта",
+      "credit": "Материалы текущего проекта; существующий концепт",
+      "license": "generated for the project",
+      "api": "generated",
+      "query": "",
+      "generated": true,
+      "note": "Ранее сохранённый концепт, не новый кадр игры. Ориентир преемственности: корни, тёплый свет, мятный йози, домашние предметы; камера и реализация выбираются заново.",
+      "w": 1376,
+      "h": 768,
+      "sha1": "658e6e51fe7845a24dccb1e86d6b9e349b804da3"
+    }
+  ],
+  "pros": [
+    "преемственность с прежними концептами",
+    "читаемые предметы и уютный свет"
+  ],
+  "cons": [
+    "нужна единая пиксельная сетка",
+    "мелкие детали теряются при масштабировании"
+  ],
+  "dropped": [
+    {
+      "file": "steam-760678ba.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1921980/ss_131fc57dbceb1c3260c046672c995735b81432a9.1920x1080.jpg?t=1795971300",
+      "sha1": "760678ba925d5a61b253abdd9a2ab2b36c99f4de"
+    },
+    {
+      "file": "steam-fe5dd895.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1921980/bc055507626a05b63d33beefd1d0fe3a3d2b07ff/ss_bc055507626a05b63d33beefd1d0fe3a3d2b07ff.1920x1080.jpg?t=1795971300",
+      "sha1": "fe5dd8954cfb4f3a1f1e81fec563e19e5ea7de5f"
+    },
+    {
+      "file": "steam-e49d985f.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_5d50545b49db3a8502666b4195d2fabd0e31a29d.1920x1080.jpg?t=1782290198",
+      "sha1": "e49d985f26b953aea113a5e48625bfeaf59c46af"
+    },
+    {
+      "file": "steam-dbaa7d58.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447530/ss_2e423af338f78a728112aefc4dbada0050715ae2.1920x1080.jpg?t=1730740610",
+      "sha1": "dbaa7d58f6bc6d0695b4c40d0d4f9f3796c31988"
+    },
+    {
+      "file": "steam-188d80f3.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447530/ss_200b468aaa011d8bf606e41831447013595927c3.1920x1080.jpg?t=1730740610",
+      "sha1": "188d80f33b9da86e28c2c0dce72af08f5a3ccb20"
+    },
+    {
+      "file": "steam-abfc2dcf.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1844080/ss_ada534048e27e6bcea7a0e158de89f059823db18.1920x1080.jpg?t=1794756481",
+      "sha1": "abfc2dcfa698e3113e4c06e493ade023285d52c2"
+    },
+    {
+      "file": "steam-b154dd25.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_ddd76431b1df70e234494c92370e2391680c98ef.1920x1080.jpg?t=1782290198",
+      "sha1": "b154dd2554771c20bf47e772a9952d753f5bccc8"
+    },
+    {
+      "file": "steam-db6512c2.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_cde0e802a2ce50572e16be8422479d5b54181577.1920x1080.jpg?t=1782290198",
+      "sha1": "db6512c227b746a198e2d42402492acf1f848d0b"
+    }
+  ]
+}
