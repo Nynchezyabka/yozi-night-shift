@@ -84,16 +84,16 @@
           "caption": "Ранее сохранённый концепт, не новый кадр игры. Ориентир преемственности: корни, тёплый свет, мятный йози, домашние предметы; камера и реализация выбираются заново.",
           "source": "",
           "credit": "Материалы текущего проекта; существующий концепт",
-          "license": "generated for the project",
-          "generated": true
+          "license": "Existing project concept; internal reference only",
+          "generated": false
         },
         {
           "src": "../../refs/retro-watch/gen-658e6e51.png",
           "caption": "Ранее сохранённый концепт, не новый кадр игры. Ориентир преемственности: корни, тёплый свет, мятный йози, домашние предметы; камера и реализация выбираются заново.",
           "source": "",
           "credit": "Материалы текущего проекта; существующий концепт",
-          "license": "generated for the project",
-          "generated": true
+          "license": "Existing project concept; internal reference only",
+          "generated": false
         }
       ]
     },
