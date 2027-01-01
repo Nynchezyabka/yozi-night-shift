@@ -1,7 +1,7 @@
 # Technology — Йози: Ночная смена
 
 ENGINE: godot
-ENGINE VERSION: 4.x stable — точную версию проверить и закрепить перед установкой
+ENGINE VERSION: 4.8.stable.official.6b1d9928d
 DIMENSION: 2D
 LANGUAGE: GDScript
 PLATFORMS: Браузер; конкретный сайт или портал не выбран
