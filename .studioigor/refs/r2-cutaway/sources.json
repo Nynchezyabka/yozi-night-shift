@@ -1,0 +1,106 @@
+{
+  "title": "Ракурс: корабль в разрезе",
+  "text": "Проверяем обзор нескольких комнат сбоку в разрезе. Starbound и Spiritfarer показывают только принцип компоновки; прежние концепты — наши детали и свет. Не предлагаем металлический корабль или систему строительства.",
+  "palette": [],
+  "tags": [
+    "cutaway",
+    "pixel",
+    "spaceship"
+  ],
+  "items": [
+    {
+      "file": "steam-a2a840d7.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/211820/ss_af82dfaaa6521c92cb311f7ba54ecf5257bf880e.1920x1080.jpg?t=1782391980",
+      "page": "https://store.steampowered.com/app/211820/",
+      "title": "Starbound — screenshot 3",
+      "credit": "Chucklefish",
+      "license": "© Chucklefish — moodboard only",
+      "api": "steam",
+      "query": "Starbound",
+      "generated": false,
+      "note": "ТОЛЬКО КАМЕРА И МАСШТАБ: корабль целиком, три уровня и связи комнат видны сразу. Для нас — комнаты среди корней, не металлический корпус. Цена обзора: персонажи и домашние предметы мельче.",
+      "w": 1701,
+      "h": 957,
+      "sha1": "a2a840d7584c9098e2b6a4d95f7613ca37ae3bc7"
+    },
+    {
+      "file": "local-17e13056.png",
+      "url": "",
+      "page": "",
+      "title": "Сохранённый концепт проекта",
+      "credit": "Материалы текущего проекта; существующий концепт",
+      "license": "Existing project concept; internal reference only",
+      "api": "project",
+      "query": "",
+      "generated": false,
+      "note": "Общий ориентир всех трёх вариантов: дерево и корни, домашние предметы, тёплые лампы и мятный йози. Прежний концепт, НЕ новая камера. Сравниваем с примерами планировки в этой карточке.",
+      "w": 1365,
+      "h": 768,
+      "sha1": "17e1305635af9f0dbf27b04588dbd43e4879ff12"
+    },
+    {
+      "file": "local-658e6e51.png",
+      "url": "",
+      "page": "",
+      "title": "Сохранённый концепт проекта",
+      "credit": "Материалы текущего проекта; существующий концепт",
+      "license": "Existing project concept; internal reference only",
+      "api": "project",
+      "query": "",
+      "generated": false,
+      "note": "Общий ориентир всех трёх вариантов: дерево и корни, домашние предметы, тёплые лампы и мятный йози. Прежний концепт, НЕ новая камера. Сравниваем с примерами планировки в этой карточке.",
+      "w": 1376,
+      "h": 768,
+      "sha1": "658e6e51fe7845a24dccb1e86d6b9e349b804da3"
+    },
+    {
+      "file": "steam-3b60d646.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/972660/ss_a751970e68bc928538fbc4f52d6090c6ff1d8974.1920x1080.jpg?t=1796057778",
+      "page": "https://store.steampowered.com/app/972660/",
+      "title": "Spiritfarer®: Farewell Edition — screenshot 1",
+      "credit": "Thunder Lotus",
+      "license": "© Thunder Lotus — moodboard only",
+      "api": "steam",
+      "query": "Spiritfarer®: Farewell Edition",
+      "generated": false,
+      "note": "ТОЛЬКО КОМПОЗИЦИЯ: комнаты разного размера складываются в жилой корабль. Не берём интерфейс стройки, сетку, лестничную башню или механику строительства; это пример обзора нескольких помещений.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "3b60d6466c7fd6cbeb923fe3163eb94e60988137"
+    }
+  ],
+  "pros": [
+    "сразу читается корабль-Дерево и его помещения"
+  ],
+  "cons": [
+    "много деталей конкурируют",
+    "тесно на маленьком экране"
+  ],
+  "dropped": [
+    {
+      "file": "steam-c26fc2eb.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1921980/ss_e3e2cb0292d23ba3f1f4ebc5453ddffc371d04db.1920x1080.jpg?t=1795971300",
+      "sha1": "c26fc2eba8e6327270248af5727228a7412f0b40"
+    },
+    {
+      "file": "steam-760678ba.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1921980/ss_131fc57dbceb1c3260c046672c995735b81432a9.1920x1080.jpg?t=1795971300",
+      "sha1": "760678ba925d5a61b253abdd9a2ab2b36c99f4de"
+    },
+    {
+      "file": "steam-fe5dd895.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1921980/bc055507626a05b63d33beefd1d0fe3a3d2b07ff/ss_bc055507626a05b63d33beefd1d0fe3a3d2b07ff.1920x1080.jpg?t=1795971300",
+      "sha1": "fe5dd8954cfb4f3a1f1e81fec563e19e5ea7de5f"
+    },
+    {
+      "file": "steam-c36a979a.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/211820/ss_2dcc1e0c07f7597edc6556b31b8df9902fddac1a.1920x1080.jpg?t=1782391980",
+      "sha1": "c36a979af4698a44985016eb75ab4921e7e61e6f"
+    },
+    {
+      "file": "steam-607f8976.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/211820/ss_c8bb844f59b490bbfee6d179879e47272044ca34.1920x1080.jpg?t=1782391980",
+      "sha1": "607f89763dc01472ee2ace85cfff415a007f40bf"
+    }
+  ]
+}

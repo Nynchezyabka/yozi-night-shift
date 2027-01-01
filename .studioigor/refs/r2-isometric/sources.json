@@ -1,0 +1,106 @@
+{
+  "title": "Ракурс: изометрическая каюта",
+  "text": "Проверяем только вид сверху под углом: две стены и пол. Два кадра Unpacking объясняют камеру, два прежних концепта напоминают, какие материалы, свет и детали сохраняем. Это не готовые экраны нашей игры.",
+  "palette": [],
+  "tags": [
+    "isometric",
+    "pixel",
+    "room"
+  ],
+  "items": [
+    {
+      "file": "steam-1f5b2825.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_b32bfdd3f68e1f9e264bd37e10a464629ca034f8.1920x1080.jpg?t=1789426289",
+      "page": "https://store.steampowered.com/app/1135690/",
+      "title": "Unpacking — screenshot 1",
+      "credit": "Witch Beam",
+      "license": "© Witch Beam — moodboard only",
+      "api": "steam",
+      "query": "Unpacking",
+      "generated": false,
+      "note": "ТОЛЬКО РАКУРС: две стены и пол видны одновременно, предметы образуют отдельные зоны. Не берём голубую палитру, мебель и тесноту; наша каюта остаётся деревянной и тёплой.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "1f5b28256bc2c2b0e3320d2fc474bb73f10f22af"
+    },
+    {
+      "file": "steam-2b653f85.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_9b358510285a4b70e446237de5996bc434415c01.1920x1080.jpg?t=1789426289",
+      "page": "https://store.steampowered.com/app/1135690/",
+      "title": "Unpacking — screenshot 2",
+      "credit": "Witch Beam",
+      "license": "© Witch Beam — moodboard only",
+      "api": "steam",
+      "query": "Unpacking",
+      "generated": false,
+      "note": "ТОЛЬКО ПЛАНИРОВКА: видно, как стол, спальное место и полки занимают глубину комнаты. Высокие предметы могут закрывать йози — это риск ракурса, не образец плотности деталей.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "2b653f85d6ea2e7c7768e604737daa712151eead"
+    },
+    {
+      "file": "local-17e13056.png",
+      "url": "",
+      "page": "",
+      "title": "Сохранённый концепт проекта",
+      "credit": "Материалы текущего проекта; существующий концепт",
+      "license": "Existing project concept; internal reference only",
+      "api": "project",
+      "query": "",
+      "generated": false,
+      "note": "Общий ориентир всех трёх вариантов: дерево и корни, домашние предметы, тёплые лампы и мятный йози. Прежний концепт, НЕ новая камера. Сравниваем с примерами планировки в этой карточке.",
+      "w": 1365,
+      "h": 768,
+      "sha1": "17e1305635af9f0dbf27b04588dbd43e4879ff12"
+    },
+    {
+      "file": "local-658e6e51.png",
+      "url": "",
+      "page": "",
+      "title": "Сохранённый концепт проекта",
+      "credit": "Материалы текущего проекта; существующий концепт",
+      "license": "Existing project concept; internal reference only",
+      "api": "project",
+      "query": "",
+      "generated": false,
+      "note": "Общий ориентир всех трёх вариантов: дерево и корни, домашние предметы, тёплые лампы и мятный йози. Прежний концепт, НЕ новая камера. Сравниваем с примерами планировки в этой карточке.",
+      "w": 1376,
+      "h": 768,
+      "sha1": "658e6e51fe7845a24dccb1e86d6b9e349b804da3"
+    }
+  ],
+  "pros": [
+    "видны планировка и связи между предметами"
+  ],
+  "cons": [
+    "персонажи и подписи могут уменьшиться",
+    "сложнее сценические портреты"
+  ],
+  "dropped": [
+    {
+      "file": "steam-f3a70212.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1314430/807fe80ef76ee10caa28d4eb973fef31145d17a7/ss_807fe80ef76ee10caa28d4eb973fef31145d17a7.1920x1080.jpg?t=1797526557",
+      "sha1": "f3a70212c2571bff0a8be2a4e31b45ae6f2a35d9"
+    },
+    {
+      "file": "steam-150efee8.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1314430/47b2f3d46ca59a1b8f4e6cf0b5e0bd2c777146c6/ss_47b2f3d46ca59a1b8f4e6cf0b5e0bd2c777146c6.1920x1080.jpg?t=1797526557",
+      "sha1": "150efee88b30108ac20dbab9baeb7574f8041649"
+    },
+    {
+      "file": "steam-7737e741.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1314430/4c49ed58962dc81c2443fc6d1980aa16c1adcd72/ss_4c49ed58962dc81c2443fc6d1980aa16c1adcd72.1920x1080.jpg?t=1797526557",
+      "sha1": "7737e741136c3313cd26ec6d71237d1f9d183956"
+    },
+    {
+      "file": "steam-a95401d1.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_1a98b0d5e8111f100b3ececda8f682333337e3cb.1920x1080.jpg?t=1797256555",
+      "sha1": "a95401d1130bbdfcbb986aefb86d885960fbd93f"
+    },
+    {
+      "file": "steam-3907578e.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_6a8c7a510715796a659bd9fd828cc02cf73e11de.1920x1080.jpg?t=1797256555",
+      "sha1": "3907578e7509a43f47de4e8cd8c55a3e48e45863"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "title": "А — Отдельная комната, близко к старому концепту",
+  "text": "Основной ориентир — два прежних концепта. Одна деревянная комната занимает экран; предлагаем свободнее расставить крупные предметы и оставить больше пола вокруг йози. Дополнительные кадры R1 — только свет и силуэт, не готовая новая планировка.",
+  "palette": [],
+  "tags": [
+    "2D pixel",
+    "wide frame",
+    "room"
+  ],
+  "items": [
+    {
+      "file": "local-17e13056.png",
+      "url": "",
+      "page": "",
+      "title": "Сохранённый концепт проекта",
+      "credit": "Материалы текущего проекта; существующий концепт",
+      "license": "Existing project concept; internal reference only",
+      "api": "project",
+      "query": "",
+      "generated": false,
+      "note": "Общий ориентир всех трёх вариантов: дерево и корни, домашние предметы, тёплые лампы и мятный йози. Прежний концепт, НЕ новая камера. Сравниваем с примерами планировки в этой карточке.",
+      "w": 1365,
+      "h": 768,
+      "sha1": "17e1305635af9f0dbf27b04588dbd43e4879ff12"
+    },
+    {
+      "file": "local-658e6e51.png",
+      "url": "",
+      "page": "",
+      "title": "Сохранённый концепт проекта",
+      "credit": "Материалы текущего проекта; существующий концепт",
+      "license": "Existing project concept; internal reference only",
+      "api": "project",
+      "query": "",
+      "generated": false,
+      "note": "Общий ориентир всех трёх вариантов: дерево и корни, домашние предметы, тёплые лампы и мятный йози. Прежний концепт, НЕ новая камера. Сравниваем с примерами планировки в этой карточке.",
+      "w": 1376,
+      "h": 768,
+      "sha1": "658e6e51fe7845a24dccb1e86d6b9e349b804da3"
+    },
+    {
+      "file": "local-5ee5cfd0.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_fc97f011126b32f77cbb66a9dc59e22cc353c2b8.1920x1080.jpg?t=1782290198",
+      "page": "https://store.steampowered.com/app/977880/",
+      "title": "Eastward — screenshot 5",
+      "credit": "Pixpil",
+      "license": "© Pixpil — moodboard only",
+      "api": "steam",
+      "query": "Eastward",
+      "generated": false,
+      "note": "Тёплые домашние окна: небольшое сливочно-жёлтое окно верхнего вагончика и мягкий янтарный круг фонаря собирают жилой остров среди сине-фиолетовых теней. Берём соотношение малого яркого окна и большого спокойного ночного окружения для корабля-Дерева; не усиливать bloom до потери пиксельных границ.",
+      "w": 1280,
+      "h": 720,
+      "sha1": "5ee5cfd0eea2e94a8c406630bb4f115cfb6c633a"
+    },
+    {
+      "file": "local-41d8eb87.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_c9a1045cf8d4c65cf0bdf38c4b5de7c9a05a0fb9.1920x1080.jpg?t=1782290198",
+      "page": "https://store.steampowered.com/app/977880/",
+      "title": "Eastward — screenshot 7",
+      "credit": "Pixpil",
+      "license": "© Pixpil — moodboard only",
+      "api": "steam",
+      "query": "Eastward",
+      "generated": false,
+      "note": "Силуэт жилого корабля: округлая масса постройки, надстройки-вагончики и тонкая антенна различимы до чтения текстур; охристый корпус сопоставлен с холодными деревьями и далью. Берём иерархию большой уютной массы и малых технических пристроек для корабля-Дерева, не форму зверя, знак, архитектуру или изображённых существ.",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "41d8eb87fd9fa81d54f340cf1f361d213b7edf55"
+    }
+  ],
+  "pros": [
+    "йози и домашние предметы крупные",
+    "максимальная преемственность старого концепта"
+  ],
+  "cons": [
+    "структура корабля не видна целиком",
+    "новая расстановка пока не нарисована"
+  ],
+  "dropped": [
+    {
+      "file": "steam-f767607c.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1844080/ss_c58bed0dc54fea404bae349999cf2453af64be2e.1920x1080.jpg?t=1794756481",
+      "sha1": "f767607c5f713abceea4ee69c7ec9314b4b54374"
+    },
+    {
+      "file": "steam-bffbf354.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1844080/ss_bb361080d80a1faa8ddd4296c4f07f1410888dfb.1920x1080.jpg?t=1794756481",
+      "sha1": "bffbf35475c337d1ced24bc8c8f8b332ece60515"
+    },
+    {
+      "file": "steam-abfc2dcf.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1844080/ss_ada534048e27e6bcea7a0e158de89f059823db18.1920x1080.jpg?t=1794756481",
+      "sha1": "abfc2dcfa698e3113e4c06e493ade023285d52c2"
+    },
+    {
+      "file": "steam-e49d985f.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_5d50545b49db3a8502666b4195d2fabd0e31a29d.1920x1080.jpg?t=1782290198",
+      "sha1": "e49d985f26b953aea113a5e48625bfeaf59c46af"
+    },
+    {
+      "file": "steam-18fb4f86.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_b3512f7576dbdd1e35dd3fb27a04f29174efb00d.1920x1080.jpg?t=1782290198",
+      "sha1": "18fb4f86c02f92932e4f48f370e8fc0b2a2a72cb"
+    },
+    {
+      "file": "steam-ec042cb0.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977880/ss_2c7516dbcfba035a359a2eb7257356809a3f5eaa.1920x1080.jpg?t=1782290198",
+      "sha1": "ec042cb0b23592883728787c75a622236fe2e822"
+    },
+    {
+      "file": "steam-3b60d646.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/972660/ss_a751970e68bc928538fbc4f52d6090c6ff1d8974.1920x1080.jpg?t=1796057778",
+      "sha1": "3b60d6466c7fd6cbeb923fe3163eb94e60988137"
+    },
+    {
+      "file": "steam-08e5ec1b.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/972660/ss_6ae155cb7c5f65f46a8f0dc43ba57aff8f57616c.1920x1080.jpg?t=1796057778",
+      "sha1": "08e5ec1b898295bd88f90830016c80f5488690f9"
+    },
+    {
+      "file": "steam-dba315a1.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/972660/ss_cb5c5af0cdef3ec3a5317c162c32e956ec7aa76b.1920x1080.jpg?t=1796057778",
+      "sha1": "dba315a13de176bdb00056643a776b04bb826147"
+    }
+  ]
+}
