@@ -21,7 +21,7 @@ VERIFIED: yes
 ## Commands
 RUN: python3 -m http.server 8780 --bind 127.0.0.1 --directory /home/natasha/projects/yozi-night-shift/build/web
 TEST: godot --headless --path /home/natasha/projects/yozi-night-shift/game -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
-BUILD: mkdir -p /home/natasha/projects/yozi-night-shift/build/web && godot --headless --path /home/natasha/projects/yozi-night-shift/game --export-release Web /home/natasha/projects/yozi-night-shift/build/web/index.html
+BUILD: python3 -I /home/natasha/projects/yozi-night-shift/game/tools/build_web.py --out /home/natasha/projects/yozi-night-shift/build/web-$(date +%s%N)
 CAPTURE: godot --path /home/natasha/projects/yozi-night-shift/game --resolution 1280x720 --fixed-fps 60 --script res://tools/capture.gd -- --out /home/natasha/projects/yozi-night-shift/.studioigor/captures/hello --duration 2 --every 1
 EDITOR: GODOT_AI_DISABLE_TELEMETRY=1 godot --editor --path /home/natasha/projects/yozi-night-shift/game
 
