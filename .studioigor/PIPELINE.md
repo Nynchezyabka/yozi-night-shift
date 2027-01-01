@@ -16,8 +16,8 @@ files:
 
 ## Phase 1 — Idea
 files: CONCEPT.md
-- [ ] interview done, concept slots filled with source tags — check: manual
-- [ ] 3–5 falsifiable pillars and anti-pillars — check: manual
+- [x] interview done, concept slots filled with source tags — check: manual
+- [x] 3–5 falsifiable pillars and anti-pillars — check: manual
 - [x] story skeleton in STORY.md (or decided there is no story) — check: manual
 - [x] draft mechanics in DESIGN.md and scale in SCOPE.md — check: manual
 - [x] game designer proposed signature hooks, the user chose — check: user
