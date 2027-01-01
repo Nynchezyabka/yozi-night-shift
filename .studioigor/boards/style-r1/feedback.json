@@ -1,0 +1,56 @@
+{
+  "submissions": [
+    {
+      "board": "Йози — выбираем визуальное направление",
+      "selected": [],
+      "reactions": {
+        "../../refs/retro-watch/gen-658e6e51.png": "like",
+        "../../refs/retro-watch/steam-c26fc2eb.jpg": "dislike",
+        "../../refs/retro-watch/steam-18fb4f86.jpg": "dislike",
+        "../../refs/retro-watch/steam-ec042cb0.jpg": "dislike",
+        "../../refs/retro-watch/steam-5ee5cfd0.jpg": "like",
+        "../../refs/retro-watch/steam-41d8eb87.jpg": "like",
+        "../../refs/retro-watch/steam-bffbf354.jpg": "dislike",
+        "../../refs/retro-watch/gen-17e13056.png": "like",
+        "../../refs/storybook-cosmos/steam-4db8aa45.jpg": "like",
+        "../../refs/storybook-cosmos/openverse-fe4f5654.jpg": "like",
+        "../../refs/storybook-cosmos/openverse-29564c5e.jpg": "like",
+        "../../refs/ink-and-nebula/steam-804ffb40.jpg": "like",
+        "../../refs/ink-and-nebula/wikimedia-3086426c.jpg": "like",
+        "../../refs/ink-and-nebula/steam-9686284d.jpg": "dislike",
+        "../../refs/ink-and-nebula/steam-af96954b.jpg": "like"
+      },
+      "comments": {
+        "retro-watch": "в целом устраивает старый концепт, возможно добавить другие ракурсы и расположение, но детали нравятся."
+      },
+      "comment": "",
+      "ts": "2027-01-01T22:30:26"
+    }
+  ],
+  "latest": {
+    "board": "Йози — выбираем визуальное направление",
+    "selected": [],
+    "reactions": {
+      "../../refs/retro-watch/gen-658e6e51.png": "like",
+      "../../refs/retro-watch/steam-c26fc2eb.jpg": "dislike",
+      "../../refs/retro-watch/steam-18fb4f86.jpg": "dislike",
+      "../../refs/retro-watch/steam-ec042cb0.jpg": "dislike",
+      "../../refs/retro-watch/steam-5ee5cfd0.jpg": "like",
+      "../../refs/retro-watch/steam-41d8eb87.jpg": "like",
+      "../../refs/retro-watch/steam-bffbf354.jpg": "dislike",
+      "../../refs/retro-watch/gen-17e13056.png": "like",
+      "../../refs/storybook-cosmos/steam-4db8aa45.jpg": "like",
+      "../../refs/storybook-cosmos/openverse-fe4f5654.jpg": "like",
+      "../../refs/storybook-cosmos/openverse-29564c5e.jpg": "like",
+      "../../refs/ink-and-nebula/steam-804ffb40.jpg": "like",
+      "../../refs/ink-and-nebula/wikimedia-3086426c.jpg": "like",
+      "../../refs/ink-and-nebula/steam-9686284d.jpg": "dislike",
+      "../../refs/ink-and-nebula/steam-af96954b.jpg": "like"
+    },
+    "comments": {
+      "retro-watch": "в целом устраивает старый концепт, возможно добавить другие ракурсы и расположение, но детали нравятся."
+    },
+    "comment": "",
+    "ts": "2027-01-01T22:30:26"
+  }
+}
