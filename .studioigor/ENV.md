@@ -22,13 +22,13 @@ VERIFIED: yes
 RUN: python3 -m http.server 8780 --bind 127.0.0.1 --directory /home/natasha/projects/yozi-night-shift/build/web
 TEST: godot --headless --path /home/natasha/projects/yozi-night-shift/game -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 BUILD: python3 -I /home/natasha/projects/yozi-night-shift/game/tools/build_web.py --out /home/natasha/projects/yozi-night-shift/build/web-$(date +%s%N)
-CAPTURE: godot --path /home/natasha/projects/yozi-night-shift/game --resolution 1280x720 --fixed-fps 60 --script res://tools/capture.gd -- --out /home/natasha/projects/yozi-night-shift/.studioigor/captures/hello --duration 2 --every 1
-EDITOR: GODOT_AI_DISABLE_TELEMETRY=1 godot --editor --path /home/natasha/projects/yozi-night-shift/game
+CAPTURE: sh /home/natasha/projects/yozi-night-shift/game/tools/godot_wsl_audio.sh --path /home/natasha/projects/yozi-night-shift/game --resolution 1280x720 --fixed-fps 60 --script res://tools/capture.gd -- --out /home/natasha/projects/yozi-night-shift/.studioigor/captures/hello --duration 2 --every 1
+EDITOR: GODOT_AI_DISABLE_TELEMETRY=1 sh /home/natasha/projects/yozi-night-shift/game/tools/godot_wsl_audio.sh --editor --path /home/natasha/projects/yozi-night-shift/game
 
 ## Pitfalls
 - RUN поднимает локальный сервер, открыть http://localhost:8780/index.html. Перед RUN выполнить BUILD; не запускать второй сервер на том же порту. Browser runtime пока не проверен — HTTP 200 сам по себе не доказывает работу WebGL.
 - Пользователь разрешил GUT/Godot AI (DECISIONS #15) и вручную выполнил импорт и GUT через !. Автоматический режим ранее блокировал эти команды; при повторной блокировке не обходить её.
 - Native capture: 1280×720, два кадра, ошибок скриптов нет; frame_000.png просмотрен. Фон — прежний концепт с явной подписью, не готовый игровой экран.
 - WSL использует Mesa llvmpipe (software), замер короткого capture около 17 fps не является оценкой браузерной производительности.
-- В Linux отсутствуют libasound.so.2 и libpulse.so.0; Godot перешёл на dummy audio. Звук НЕ проверен. Предупреждение V-Sync не помешало кадрам.
+- Системные libasound и libpulse отсутствуют. Библиотеки Ubuntu и зависимости сохранены из официальных пакетов в ~/.local/opt/yozi-wsl-audio; game/tools/godot_wsl_audio.sh добавляет их в LD_LIBRARY_PATH только запущенному Godot. Проверено: PulseAudio context ready, RDPSink, 2 канала, выход 0. Реальное звучание на устройстве пользователь ещё не подтверждал. Открытый ранее редактор остаётся с dummy audio до перезапуска. Предупреждение V-Sync не помешало кадрам.
 - Ещё не проверены: browser runtime и ввод в нём, звук, MCP, LSP. Пользователь ещё не подтвердил, что видит работающую сцену.
