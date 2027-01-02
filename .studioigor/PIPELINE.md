@@ -38,7 +38,7 @@ files: TECH.md
 ## Phase 4 — Environment
 files: ENV.md
 - [x] research of the best engine setup done — check: test -s .studioigor/research/environment.md
-- [ ] full setup installed: engine, CLI, plugin/skills, MCP, tests, linter, export — check: python3 {skill}/scripts/envcheck.py --engine {engine}
+- [ ] full setup installed: engine, CLI, plugin/skills, MCP, tests, linter, export — check: python3 {skill}/scripts/envcheck.py --engine {engine} BLOCKED: envcheck.py требует Homebrew и ищет шаблоны экспорта в macOS-пути на Linux/WSL. Git LFS, Godot, Linux web templates, GUT, gdtoolkit и MCP проверены; исправление скрипта запрещено правилами проекта.
 - [x] editor MCP connected: `claude mcp list` ✔ and a real tool call succeeded — check: manual
 - [x] hello project: TEST and CAPTURE pass (studio.py verify) — check: grep -q "^VERIFIED: yes" .studioigor/ENV.md
 - [x] user saw the project running on their machine — check: user
